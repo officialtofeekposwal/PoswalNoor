@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="next_prayer">Next prayer</string>
+    <string name="prayer_times">Prayer times</string>
+    <string name="back">Back</string>
+    <string name="more_options">More options</string>
+    <string name="menu_alarm">Alarm</string>
+    <string name="menu_adjust">Adjust time</string>
+    <string name="menu_method">Calculation method</string>
+    <string name="menu_location">Location</string>
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="method_karachi">Karachi</string>
+    <string name="method_mwl">Muslim World League</string>
+    <string name="method_umm_al_qura">Umm al-Qura</string>
+    <string name="method_egyptian">Egyptian</string>
+    <string name="method_north_america">North America</string>
+    <string name="asr_standard">Standard Asr</string>
+    <string name="asr_hanafi">Hanafi Asr</string>
+    <string name="settings_summary">%1$s · %2$s</string>
+    <string name="hijri_date">%1$d %2$s %3$d AH</string>
+    <string name="time_left_hours">%1$d h %2$d min left</string>
+    <string name="time_left_minutes">%1$d min left</string>
+    <string name="prototype_note">Prototype with a sample city. Settings: %1$s</string>
+    <string-array name="hijri_months">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabi al-Awwal</item>
+        <item>Rabi al-Thani</item>
+        <item>Jumada al-Awwal</item>
+        <item>Jumada al-Thani</item>
+        <item>Rajab</item>
+        <item>Sha\'ban</item>
+        <item>Ramadan</item>
+        <item>Shawwal</item>
+        <item>Dhu al-Qi\'dah</item>
+        <item>Dhu al-Hijjah</item>
+    </string-array>
+</resources>
