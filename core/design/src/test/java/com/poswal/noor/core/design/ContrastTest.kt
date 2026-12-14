@@ -25,13 +25,13 @@ class ContrastTest {
         LightOnTealSecondary to LightPrimary,
         DarkOnBackground to DarkBackground,
         DarkOnSurfaceSecondary to DarkSurfaceHigh,
-        DarkOnTealSecondary to DarkSurfaceTeal,
+        DarkOnTealSecondary to DarkSurfaceTeal
     )
 
     @Test
     fun outlinesPass() = check(
         3.0f,
         LightOutline to LightSurfaceVariant,
-        DarkOutline to DarkSurfaceHigh,
+        DarkOutline to DarkSurfaceHigh
     )
 }

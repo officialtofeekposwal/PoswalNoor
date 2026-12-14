@@ -17,7 +17,7 @@ data class PoswalExtras(
     val sourceLine: Color,    // "Source: ..." text on normal surfaces
     val link: Color,
     val onSurfaceTeal: Color,          // primary text/icons ON surfaceTeal (fixes unreadable text on teal card)
-    val onSurfaceTealSecondary: Color, // secondary text and SourceLine ON surfaceTeal (>= 4.5:1)
+    val onSurfaceTealSecondary: Color // secondary text and SourceLine ON surfaceTeal (>= 4.5:1)
 )
 
 val LocalPoswalExtras = staticCompositionLocalOf {
@@ -43,7 +43,7 @@ private val DarkScheme = darkColorScheme(
     tertiary = DarkGold, onTertiary = DarkOnGold,
     error = DarkError, onError = DarkOnPrimary,
     errorContainer = DarkErrorContainer, onErrorContainer = DarkError,
-    scrim = Color.Black,
+    scrim = Color.Black
 )
 private val LightScheme = lightColorScheme(
     background = LightBackground, onBackground = LightOnBackground,
@@ -63,7 +63,7 @@ private val LightScheme = lightColorScheme(
     tertiary = LightGoldText, onTertiary = LightOnPrimary,
     error = LightError, onError = LightOnPrimary,
     errorContainer = LightErrorContainer, onErrorContainer = LightError,
-    scrim = Color.Black,
+    scrim = Color.Black
 )
 private val DarkExtras = PoswalExtras(
     DarkGold, DarkGold, DarkSurfaceTeal, DarkOnSurfaceSecondary, DarkPrimary,

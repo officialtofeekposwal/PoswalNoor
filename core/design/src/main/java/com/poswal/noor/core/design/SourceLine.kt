@@ -16,19 +16,19 @@ fun SourceLine(
     modifier: Modifier = Modifier,
     title: String? = null,
     version: String? = null,
-    onTealCard: Boolean = false,
+    onTealCard: Boolean = false
 ) {
     val extras = LocalPoswalExtras.current
     Text(
         text = stringResource(R.string.source_prefix, sourceDetails(publisher, title, version)),
         modifier = modifier,
         style = MaterialTheme.typography.bodySmall,
-        color = if (onTealCard) extras.onSurfaceTealSecondary else extras.sourceLine,
+        color = if (onTealCard) extras.onSurfaceTealSecondary else extras.sourceLine
     )
 }
 
 internal fun sourceDetails(publisher: String, title: String?, version: String?): String = listOfNotNull(
     publisher,
     title?.takeIf { it.isNotBlank() },
-    version?.takeIf { it.isNotBlank() }?.let { "v$it" },
+    version?.takeIf { it.isNotBlank() }?.let { "v$it" }
 ).joinToString(" · ")
