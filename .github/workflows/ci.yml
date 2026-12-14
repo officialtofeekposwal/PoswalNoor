@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Repository check (no data files or secrets)
+        run: ./scripts/check_repo.sh
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Build
+        run: ./gradlew assembleDebug assembleRelease
+      - name: Unit tests
+        run: ./gradlew test
+      - name: Lint
+        run: ./gradlew ktlintCheck lintDebug
+      - name: Permission check
+        run: ./scripts/check_permissions.sh app/build/outputs/apk/release/app-release-unsigned.apk
+      - name: APK size check (under 30 MB)
+        run: |
+          size=$(stat -c%s app/build/outputs/apk/release/app-release-unsigned.apk)
+          echo "Release APK: $size bytes"
+          test "$size" -lt 31457280
+      - uses: actions/upload-artifact@v7
+        with:
+          name: poswalnoor-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 14

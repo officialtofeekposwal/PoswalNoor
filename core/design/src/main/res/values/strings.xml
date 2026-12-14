@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Partnership wording: do not translate or change without the owner's approval. -->
+    <string name="source_prefix" translatable="false">Source: %1$s</string>
+</resources>

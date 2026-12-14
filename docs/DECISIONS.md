@@ -1,0 +1,31 @@
+# Decisions
+
+## 2026-12-14 (owner said "go")
+| Topic | Decision | Why |
+| --- | --- | --- |
+| App ID | `com.poswal.noor` (debug builds add `.debug`) | Owner confirmed |
+| Test fixtures | Made-up placeholder text in git; real API samples stay local | Public repo may not hold data files |
+| Direct API fallback | QuranEnc and HadeethEnc only | The IslamHouse key stays on the Worker |
+| Splash | System splash only | Plan contradicted itself |
+| Countdown | Updates every minute | Plan contradicted itself |
+| Home | City + Hijri, 6 times, card menu: alarm, adjust, method, location | Plan contradicted itself |
+| Themes | Light and Dark only | Master prompt |
+| Reader motion | Only top bar hide and bookmark fill | Master prompt |
+| Bottom bar | Solid translucent fill, no blur in v1.0 | Compose has no built-in backdrop blur |
+| UI font | Noto Sans, after licence check | Covers Hindi and English consistently |
+| Cold start | Gate 2 s, aim 1.5 s | Plan had both |
+| Phase 0 order | 0A (engineering) + font test screen first | 12 hours a week |
+| Static analysis | ktlint and Android lint now; detekt later | The plugin portal listed only an alpha of detekt 2.0 |
+| Kotlin / AGP / Gradle | 2.5.0 / 9.4.0 / 9.8.1 | Within Kotlin's published compatibility range |
+
+## UNVERIFIED (check before relying on)
+- compileSdk 37 is enough for Compose BOM 2026.12.00. One third-party article says Compose 1.13 needs 37.1; the androidx page says the requirement was removed. CI will show.
+- desugar_jdk_libs 2.1.5 is the latest (seen in search results, not on an official page).
+- ktlint-gradle 15.0.1 works with AGP 9.4.
+- Font licences, Play exact-alarm policy, Cloudflare Cache API on the free plan.
+
+## Open
+- Was PoswalNoor v2.0.0 published on Google Play with `com.poswal.noor`? (affects signing key and version code)
+- Code licence for the public repo.
+- `FOREGROUND_SERVICE` and `WAKE_LOCK` added by WorkManager's manifest: review when WorkManager is added.
+- FTS5 availability on old Android versions: test before Phase 2.

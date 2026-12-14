@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+.env
+.idea/
+*.iml
+.kotlin/
+captures/
+*.jks
+*.keystore
+
+# Content data from QuranEnc, HadeethEnc, IslamHouse must never be committed
+*.db
+*.sqlite
+starter-data/
+**/src/main/assets/database/
+**/src/main/assets/starter/

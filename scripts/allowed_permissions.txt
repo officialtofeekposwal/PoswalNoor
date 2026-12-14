@@ -1,0 +1,1 @@
+# One permission per line. Add only with a row in docs/PERMISSIONS.md.
