@@ -19,7 +19,7 @@
 | Kotlin / AGP / Gradle | 2.5.0 / 9.4.0 / 9.8.1 | Within Kotlin's published compatibility range |
 
 ## UNVERIFIED (check before relying on)
-- compileSdk 37 is enough for Compose BOM 2026.12.00. One third-party article says Compose 1.13 needs 37.1; the androidx page says the requirement was removed. CI will show.
+- (resolved 2026-12-14, CI) Compose 1.13.1 needs compileSdk 37.1; compileSdk set to 37.1, targetSdk stays 36.
 - desugar_jdk_libs 2.1.5 is the latest (seen in search results, not on an official page).
 - ktlint-gradle 15.0.1 works with AGP 9.4.
 - Font licences, Play exact-alarm policy, Cloudflare Cache API on the free plan.

@@ -8,6 +8,7 @@ desugar = "2.1.5"
 ktlintPlugin = "15.0.1"
 junit = "4.13.2"
 compileSdk = "37"
+compileSdkMinor = "1"
 targetSdk = "36"
 minSdk = "24"
 

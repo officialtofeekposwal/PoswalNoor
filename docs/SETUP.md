@@ -2,7 +2,7 @@
 
 ## Requirements
 - JDK 17
-- Android Studio with the Android SDK (platform 37, build tools 36 or newer)
+- Android Studio with the Android SDK (platform 37.1, build tools 36 or newer)
 
 ## Build
     git clone <repo-url>
