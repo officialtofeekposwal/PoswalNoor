@@ -1,0 +1,79 @@
+package com.poswal.noor
+
+import android.app.NotificationManager
+import android.content.Context
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import com.poswal.noor.feature.home.R as HomeR
+
+/** Runs on an emulator in English. */
+@RunWith(AndroidJUnit4::class)
+class AppFlowTest {
+    @get:Rule
+    val compose = createAndroidComposeRule<MainActivity>()
+
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+    private val context: Context = instrumentation.targetContext
+
+    private fun text(id: Int): String = context.getString(id)
+
+    private fun shell(command: String) {
+        instrumentation.uiAutomation.executeShellCommand(command).use { pipe ->
+            java.io.FileInputStream(pipe.fileDescriptor).use { it.readBytes() }
+        }
+    }
+
+    private fun waitForText(value: String) {
+        compose.waitUntil(TIMEOUT_MS) { compose.onAllNodesWithText(value).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test
+    fun pickCityThenSeeTimesAndSettings() {
+        waitForText(text(HomeR.string.set_location))
+        compose.onNodeWithText(text(HomeR.string.set_location)).performClick()
+        compose.onNodeWithText(text(HomeR.string.search_city)).performTextInput("Makk")
+        compose.onNodeWithText("Makkah").performClick()
+
+        waitForText(text(HomeR.string.next_prayer))
+        compose.onNodeWithText("Makkah").assertExists()
+        compose.onNodeWithText(text(HomeR.string.prayer_sunrise)).assertExists()
+
+        compose.onNodeWithContentDescription(text(HomeR.string.more_options)).performClick()
+        compose.onNodeWithText(text(HomeR.string.menu_method)).performClick()
+        waitForText(text(HomeR.string.prayer_settings))
+        compose.onNodeWithText(text(HomeR.string.asr_hanafi)).performScrollTo().performClick()
+        compose.onNodeWithText(text(HomeR.string.back)).performScrollTo().performClick()
+
+        waitForText("${text(HomeR.string.method_umm_al_qura)} · ${text(HomeR.string.asr_hanafi)}")
+    }
+
+    @Test
+    fun testAlarmShowsANotification() {
+        val name = context.packageName
+        shell("pm grant $name android.permission.POST_NOTIFICATIONS")
+        shell("appops set $name SCHEDULE_EXACT_ALARM allow")
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.cancelAll()
+
+        PrayerAlarms.test(context)
+
+        compose.waitUntil(ALARM_TIMEOUT_MS) { manager.activeNotifications.isNotEmpty() }
+        assertTrue(manager.activeNotifications.any { it.notification.extras.getString("android.title") == text(HomeR.string.prayer_fajr) })
+    }
+
+    private companion object {
+        const val TIMEOUT_MS = 10_000L
+        const val ALARM_TIMEOUT_MS = 40_000L
+    }
+}
