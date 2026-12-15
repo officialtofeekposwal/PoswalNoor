@@ -11,11 +11,11 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.poswal.noor.feature.home.R as HomeR
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import com.poswal.noor.feature.home.R as HomeR
 
 /** Runs on an emulator in English. */
 @RunWith(AndroidJUnit4::class)
