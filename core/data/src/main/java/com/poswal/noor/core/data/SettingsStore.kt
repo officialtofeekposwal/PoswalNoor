@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
@@ -45,7 +46,11 @@ class SettingsStore(context: Context) {
             asrSchool = SettingsCodec.enumOr(prefs[ASR], AsrSchool.STANDARD),
             hijriAdjustment = (prefs[HIJRI] ?: 0).coerceIn(HijriCalendar.ADJUSTMENT_RANGE),
             adjustmentMinutes = SettingsCodec.decodeAdjustments(prefs[ADJUSTMENTS]),
-            alerts = SettingsCodec.decodeAlerts(prefs[ALERTS])
+            alerts = SettingsCodec.decodeAlerts(prefs[ALERTS]),
+            darkTheme = prefs[DARK],
+            // People who set a place before this setting existed have already started.
+            onboarded = prefs[ONBOARDED] ?: (latitude != null),
+            alertsPrompted = prefs[ALERTS_PROMPTED] ?: false
         )
     }
 
@@ -64,6 +69,9 @@ class SettingsStore(context: Context) {
         prefs[HIJRI] = value.hijriAdjustment
         prefs[ADJUSTMENTS] = SettingsCodec.encodeAdjustments(value.adjustmentMinutes)
         prefs[ALERTS] = SettingsCodec.encodeAlerts(value.alerts)
+        if (value.darkTheme == null) prefs.remove(DARK) else prefs[DARK] = value.darkTheme
+        prefs[ONBOARDED] = value.onboarded
+        prefs[ALERTS_PROMPTED] = value.alertsPrompted
     }
 
     private companion object {
@@ -76,5 +84,8 @@ class SettingsStore(context: Context) {
         val HIJRI = intPreferencesKey("hijri")
         val ADJUSTMENTS = stringPreferencesKey("adjustments")
         val ALERTS = stringPreferencesKey("alerts")
+        val DARK = booleanPreferencesKey("dark")
+        val ONBOARDED = booleanPreferencesKey("onboarded")
+        val ALERTS_PROMPTED = booleanPreferencesKey("alerts_prompted")
     }
 }

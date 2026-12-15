@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more">और</string>
+    <string name="theme">थीम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="privacy">प्राइवेसी</string>
+    <string name="privacy_body">कोई विज्ञापन नहीं, कोई एनालिटिक्स नहीं, कोई अकाउंट नहीं। आपकी लोकेशन सिर्फ़ इसी फ़ोन में, लगभग 1 किमी तक गोल करके रखी जाती है। इंटरनेट सिर्फ़ QuranEnc.com से क़ुरआन का पाठ लाने के लिए इस्तेमाल होता है।</string>
+    <string name="remove_location">मेरी लोकेशन हटाएँ</string>
+    <string name="sources">स्रोत</string>
+    <string name="sources_body">क़ुरआन का पाठ और अनुवाद: QuranEnc.com। हर कार्ड पर अनुवाद का नाम और संस्करण दिखता है। पाठ जैसा मिला वैसा ही दिखाया जाता है।</string>
+    <string name="hijri_note">हिजरी तारीख़ गणना से बनती है और स्थानीय चाँद दिखने से एक दिन अलग हो सकती है।</string>
+</resources>

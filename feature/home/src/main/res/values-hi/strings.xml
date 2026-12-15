@@ -48,6 +48,13 @@
     <string name="allow_exact_alarms">सटीक अलार्म की इजाज़त दें</string>
     <string name="notifications_off">नोटिफ़िकेशन बंद हैं, इसलिए अलर्ट नहीं दिखेंगे।</string>
     <string name="open_notification_settings">नोटिफ़िकेशन सेटिंग खोलें</string>
+    <string name="alerts_prompt">क्या हर नमाज़ के वक़्त अलर्ट चाहिए?</string>
+    <string name="alerts_turn_on">अलर्ट चालू करें</string>
+    <string name="not_now">अभी नहीं</string>
+    <string name="welcome_title">PoswalNoor में आपका स्वागत है</string>
+    <string name="welcome_body">आपकी जगह के नमाज़ के वक़्त, नमाज़ के अलर्ट और अनुवाद के साथ क़ुरआन।</string>
+    <string name="welcome_privacy">कोई विज्ञापन नहीं, कोई एनालिटिक्स नहीं, कोई अकाउंट नहीं। आपकी लोकेशन इसी फ़ोन में रहती है।</string>
+    <string name="get_started">शुरू करें</string>
     <string-array name="hijri_months">
         <item>मुहर्रम</item>
         <item>सफ़र</item>

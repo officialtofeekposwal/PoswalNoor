@@ -44,3 +44,6 @@
 | Default translation | First one QuranEnc lists for the phone language (en, hi, ur) | No translation key is hardcoded or guessed |
 | City list | Small built-in list; the full list comes with the starter bundle | Works without permission or network |
 | Timetable test tolerance | 3 minutes against third-party tables (Delhi, London MWL; Riyadh Umm al-Qura) | Tables are rounded and unofficial; the 1 minute target stays open until an official table is found |
+| Onboarding | One welcome screen, then Home asks for a place; the alert question is a card on Home after a place is set | Plan has 3 screens; permissions still come only when needed |
+| App language | Follows the phone (English, Hindi); no in-app language switch yet. Later: per-app language | Needs an extra library below Android 13 |
+| Theme | Follows the phone until the user picks Light or Dark in More | Plan: device first, then user choice |

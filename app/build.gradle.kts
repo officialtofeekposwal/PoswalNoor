@@ -47,6 +47,7 @@ dependencies {
     implementation(project(":core:data"))
     implementation(project(":core:design"))
     implementation(project(":feature:home"))
+    implementation(project(":feature:more"))
     implementation(project(":feature:quran"))
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

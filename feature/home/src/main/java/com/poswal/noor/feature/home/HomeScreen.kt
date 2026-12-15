@@ -19,6 +19,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,7 +42,10 @@ fun HomeScreen(
     onOpenLocation: () -> Unit,
     modifier: Modifier = Modifier,
     alertsMayBeLate: Boolean = false,
-    onFixAlerts: () -> Unit = {}
+    onFixAlerts: () -> Unit = {},
+    showAlertPrompt: Boolean = false,
+    onEnableAlerts: () -> Unit = {},
+    onDismissAlertPrompt: () -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -59,6 +63,9 @@ fun HomeScreen(
             )
         }
         NextPrayerCard(state, onOpenTimes, onOpenSettings, onOpenLocation)
+        if (showAlertPrompt) {
+            AlertPrompt(onEnableAlerts, onDismissAlertPrompt)
+        }
         if (alertsMayBeLate) {
             Text(text = stringResource(R.string.alerts_may_be_late), style = MaterialTheme.typography.bodyMedium)
             OutlinedButton(onClick = onFixAlerts) { Text(stringResource(R.string.allow_exact_alarms)) }
@@ -151,5 +158,18 @@ fun NoLocationScreen(onOpenLocation: () -> Unit, modifier: Modifier = Modifier) 
     ) {
         Text(text = stringResource(R.string.location_needed), style = MaterialTheme.typography.bodyLarge)
         Button(onClick = onOpenLocation) { Text(stringResource(R.string.set_location)) }
+    }
+}
+
+@Composable
+private fun AlertPrompt(onEnable: () -> Unit, onDismiss: () -> Unit) {
+    Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(text = stringResource(R.string.alerts_prompt), style = MaterialTheme.typography.bodyLarge)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = onEnable) { Text(stringResource(R.string.alerts_turn_on)) }
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.not_now)) }
+            }
+        }
     }
 }

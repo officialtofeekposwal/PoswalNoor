@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="more">More</string>
+    <string name="theme">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="privacy">Privacy</string>
+    <string name="privacy_body">No ads, no analytics, no account. Your location is stored only on this phone, rounded to about 1 km. The internet is used only to load Quran text from QuranEnc.com.</string>
+    <string name="remove_location">Remove my location</string>
+    <string name="sources">Sources</string>
+    <string name="sources_body">Quran text and translations: QuranEnc.com. Each card shows the translation name and version. Text is shown exactly as received.</string>
+    <string name="hijri_note">The Hijri date is calculated and can differ by a day from local moon sighting.</string>
+</resources>

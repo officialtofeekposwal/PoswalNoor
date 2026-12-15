@@ -48,6 +48,13 @@
     <string name="allow_exact_alarms">Allow exact alarms</string>
     <string name="notifications_off">Notifications are off, so alerts cannot show.</string>
     <string name="open_notification_settings">Open notification settings</string>
+    <string name="alerts_prompt">Get an alert at each prayer time?</string>
+    <string name="alerts_turn_on">Turn on alerts</string>
+    <string name="not_now">Not now</string>
+    <string name="welcome_title">Welcome to PoswalNoor</string>
+    <string name="welcome_body">Prayer times for your place, prayer alerts, and the Quran with translations.</string>
+    <string name="welcome_privacy">No ads, no analytics, no account. Your location stays on this phone.</string>
+    <string name="get_started">Get started</string>
     <string-array name="hijri_months">
         <item>Muharram</item>
         <item>Safar</item>

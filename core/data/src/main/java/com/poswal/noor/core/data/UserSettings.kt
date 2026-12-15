@@ -16,7 +16,11 @@ data class UserSettings(
     val asrSchool: AsrSchool = AsrSchool.STANDARD,
     val hijriAdjustment: Int = 0,
     val adjustmentMinutes: Map<Prayer, Int> = emptyMap(),
-    val alerts: Set<Prayer> = emptySet()
+    val alerts: Set<Prayer> = emptySet(),
+    /** null follows the phone until the user picks Light or Dark. */
+    val darkTheme: Boolean? = null,
+    val onboarded: Boolean = false,
+    val alertsPrompted: Boolean = false
 ) {
     fun prayerSettings(): PrayerSettings? = place?.let { PrayerSettings(it.latitude, it.longitude, method, asrSchool, adjustmentMinutes) }
 }

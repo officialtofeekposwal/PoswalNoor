@@ -9,7 +9,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -25,6 +24,7 @@ import com.poswal.noor.core.data.UserSettings
 import com.poswal.noor.core.data.roundCoordinate
 import com.poswal.noor.core.model.Cities
 import com.poswal.noor.core.prayer.MethodDefaults
+import com.poswal.noor.core.prayer.Prayer
 import com.poswal.noor.feature.home.AlertStatus
 import com.poswal.noor.feature.home.HomeScreen
 import com.poswal.noor.feature.home.LocationScreen
@@ -40,10 +40,9 @@ import kotlinx.coroutines.launch
 private enum class Screen { HOME, TIMES, SETTINGS, LOCATION }
 
 @Composable
-internal fun PoswalNoorApp(store: SettingsStore, now: Instant, status: AlertStatus) {
+internal fun PoswalNoorApp(store: SettingsStore, saved: UserSettings, now: Instant, status: AlertStatus) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val saved = remember(store) { store.settings }.collectAsState(initial = null).value ?: return
     var screen by rememberSaveable { mutableStateOf(Screen.HOME) }
     var locationFailed by remember { mutableStateOf(false) }
     val change: ((UserSettings) -> UserSettings) -> Unit = { transform -> scope.launch { store.update(transform) } }
@@ -141,7 +140,15 @@ internal fun PoswalNoorApp(store: SettingsStore, now: Instant, status: AlertStat
             onOpenLocation = openLocation,
             modifier = modifier,
             alertsMayBeLate = saved.alerts.isNotEmpty() && !status.exactAllowed,
-            onFixAlerts = { context.openExactAlarmSettings() }
+            onFixAlerts = { context.openExactAlarmSettings() },
+            showAlertPrompt = !saved.alertsPrompted && saved.alerts.isEmpty(),
+            onEnableAlerts = {
+                change { it.copy(alerts = Prayer.entries.filter(Prayer::isSalah).toSet(), alertsPrompted = true) }
+                if (!status.notificationsAllowed && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+            },
+            onDismissAlertPrompt = { change { it.copy(alertsPrompted = true) } }
         )
     }
 }

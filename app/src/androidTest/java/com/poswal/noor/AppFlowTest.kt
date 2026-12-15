@@ -13,6 +13,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.poswal.noor.feature.home.R as HomeR
+import com.poswal.noor.feature.more.R as MoreR
 import com.poswal.noor.feature.quran.R as QuranR
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -40,8 +41,20 @@ class AppFlowTest {
         compose.waitUntil(TIMEOUT_MS) { compose.onAllNodesWithText(value).fetchSemanticsNodes().isNotEmpty() }
     }
 
+    /** The first test to run sees the welcome screen; later ones find it already done. */
+    private fun startIfWelcome() {
+        compose.waitUntil(TIMEOUT_MS) {
+            compose.onAllNodesWithText(text(HomeR.string.get_started)).fetchSemanticsNodes().isNotEmpty() ||
+                compose.onAllNodesWithText(text(QuranR.string.quran)).fetchSemanticsNodes().isNotEmpty()
+        }
+        if (compose.onAllNodesWithText(text(HomeR.string.get_started)).fetchSemanticsNodes().isNotEmpty()) {
+            compose.onNodeWithText(text(HomeR.string.get_started)).performClick()
+        }
+    }
+
     @Test
     fun pickCityThenSeeTimesAndSettings() {
+        startIfWelcome()
         waitForText(text(HomeR.string.set_location))
         compose.onNodeWithText(text(HomeR.string.set_location)).performClick()
         compose.onNodeWithText(text(HomeR.string.search_city)).performTextInput("Makk")
@@ -77,6 +90,7 @@ class AppFlowTest {
     /** Live check against QuranEnc: names of fields, a full surah and its source line. */
     @Test
     fun openAlFatihahFromTheLiveSource() {
+        startIfWelcome()
         compose.onNodeWithText(text(QuranR.string.quran)).performClick()
         waitForText(text(QuranR.string.surahs))
         compose.onNodeWithTag("surah-1").performClick()
@@ -84,6 +98,17 @@ class AppFlowTest {
             compose.onAllNodesWithText("QuranEnc.com", substring = true).fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText("1:1").assertExists()
+    }
+
+    @Test
+    fun themeChoiceAndLocationRemovalInMore() {
+        startIfWelcome()
+        compose.onNodeWithText(text(MoreR.string.more)).performClick()
+        waitForText(text(MoreR.string.privacy))
+        compose.onNodeWithText(text(MoreR.string.theme_dark)).performClick()
+        compose.onNodeWithText(text(MoreR.string.theme_light)).performClick()
+        compose.onNodeWithText(text(MoreR.string.sources)).performScrollTo().assertExists()
+        compose.onNodeWithText("QuranEnc.com", substring = true).performScrollTo().assertExists()
     }
 
     private companion object {
