@@ -9,9 +9,9 @@ Most important first. "Done" means build, lint, unit tests and emulator tests pa
 | 3 | City choice, coarse location, prayer settings | v1.0 | Done (device location not in an automated test) |
 | 4 | Prayer alerts and rescheduling | v1.0 | Done (restart and clock-change paths untested) |
 | 5 | Quran: surah list, reader, translation choice, cache, bookmarks, last read, share | v1.0 | Done |
-| 6 | Published-timetable tests (Delhi, Makkah, London) | v1.0 | Next |
+| 6 | Published-timetable tests (Delhi, London, Riyadh; 3 min tolerance) | v1.0 | Done (Makkah and official tables still missing) |
 | 7 | Light/Dark screenshot tests, 200% font, TalkBack and RTL checks | v1.0 | Not started |
-| 8 | Onboarding (language, location, alerts), More screen (theme, language, sources, privacy) | v1.0 | Not started |
+| 8 | Welcome screen, alert prompt, More screen (theme, sources, privacy, remove location) | v1.0 | Done (in-app language switch later) |
 | 9 | Juz list (check juz data first), tafsir, reader font sizes, copy, long-press menu | v1.0 | Not started |
 | 10 | Offline download (WorkManager), notes, search (Room), daily ayah on Home | v1.0 | Not started |
 | 11 | Starter bundle and Cloudflare Worker proxy | v1.0 | Needs the owner: terms and deployment |
@@ -20,4 +20,4 @@ Most important first. "Done" means build, lint, unit tests and emulator tests pa
 
 ## Start here next time
 Branch `claude/v1-app`. Android cannot be built in the cloud workspace, so push and read GitHub Actions.
-Start with item 6, then 7 and 8. Pushing was approved by the owner on 2026-12-15 for this branch; `main` is unchanged.
+Start with item 7, then 9. Pushing was approved by the owner on 2026-12-15 for this branch; `main` is unchanged.
