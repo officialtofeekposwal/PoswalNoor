@@ -118,12 +118,13 @@ class RenderingTest {
     }
 
     @Test
-    fun rightToLeftMirrorsTheCard() {
+    fun rightToLeftMirrorsTheLayout() {
         show(dark = false, rtl = true)
         assertNoSideClipping()
         val root = compose.onRoot().fetchSemanticsNode()
-        val title = compose.onNodeWithText(context.getString(HomeR.string.next_prayer)).fetchSemanticsNode()
-        assertTrue("Card title should sit on the right", title.boundsInRoot.center.x > root.size.width / 2f)
+        // English text keeps its own direction, so the mirrored layout is checked with the menu button: end of the card is the left side.
+        val menu = compose.onNodeWithContentDescription(context.getString(HomeR.string.more_options)).fetchSemanticsNode()
+        assertTrue("Menu button should sit on the left", menu.boundsInRoot.center.x < root.size.width / 2f)
     }
 
     @Test
