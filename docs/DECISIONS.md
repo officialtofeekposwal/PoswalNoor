@@ -29,3 +29,10 @@
 - Code licence for the public repo.
 - `FOREGROUND_SERVICE` and `WAKE_LOCK` added by WorkManager's manifest: review when WorkManager is added.
 - FTS5 availability on old Android versions: test before Phase 2.
+
+## 2026-12-15
+| Topic | Decision | Why |
+| --- | --- | --- |
+| CI Java | JDK 21 (bytecode stays 17) | adhan2 tests failed on 17 with UnsupportedClassVersionError |
+| No build machine | Only pure Kotlin that can be compiled and run locally is written | Untested Android code could break a project that builds |
+| Alarm identity | One ID per calculation date and prayer | Rescheduling never creates duplicates |
