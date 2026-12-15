@@ -11,7 +11,7 @@
 | Quran offline with airplane mode, and large surahs (scroll speed) | Only unit tests of the cache and Al-Fatihah online |
 | All 114 surahs and 6236 ayahs from the live source | Only surah 1 is opened |
 | Translation chooser, bookmarks, share | No UI test yet |
-| Light/Dark screenshots, TalkBack, 200% font, RTL | Not done |
+| Golden-image screenshot diffs, a real TalkBack run, Arabic/Urdu screens | Emulator tests check Home in Light/Dark, 200% font and RTL by assertions only; other screens are not covered |
 | Juz start positions | From memory. UNVERIFIED; not used by any screen yet |
 | City coordinates and country-to-method defaults | From memory. UNVERIFIED |
 | Hindi strings | Not reviewed by a second person |

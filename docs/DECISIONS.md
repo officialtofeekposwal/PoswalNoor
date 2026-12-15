@@ -47,3 +47,4 @@
 | Onboarding | One welcome screen, then Home asks for a place; the alert question is a card on Home after a place is set | Plan has 3 screens; permissions still come only when needed |
 | App language | Follows the phone (English, Hindi); no in-app language switch yet. Later: per-app language | Needs an extra library below Android 13 |
 | Theme | Follows the phone until the user picks Light or Dark in More | Plan: device first, then user choice |
+| Screenshot tests | Compose assertions on the emulator (colour, clipping, RTL, touch size), not golden images; Paparazzi not added | Paparazzi with AGP 9.4 and compileSdk 37 is unverified |
