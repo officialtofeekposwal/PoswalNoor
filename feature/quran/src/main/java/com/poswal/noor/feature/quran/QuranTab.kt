@@ -82,12 +82,14 @@ fun QuranTab(modifier: Modifier = Modifier) {
     val surahNames = (names as? Load.Done)?.value.orEmpty()
 
     // First visit: take the first translation the source lists for the phone's language.
+    var firstChoiceFailed by remember { mutableStateOf(false) }
     LaunchedEffect(reading.translation == null, attempt) {
         if (reading.translation == null) {
+            firstChoiceFailed = false
             try {
                 store.choose(repository.translations(language).first())
             } catch (ignored: IOException) {
-                // The reader and the chooser show the retry button.
+                firstChoiceFailed = true
             }
         }
     }
@@ -154,8 +156,7 @@ fun QuranTab(modifier: Modifier = Modifier) {
                     verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    // Without a chosen translation a failed first download would otherwise wait forever.
-                    if (ayahs == Load.Busy && translation != null) {
+                    if (ayahs == Load.Busy && !(translation == null && firstChoiceFailed)) {
                         Text(stringResource(R.string.loading), style = MaterialTheme.typography.bodyLarge)
                     } else {
                         Retry { attempt++ }

@@ -1,13 +1,17 @@
 # Untested
 
-| What | Why it is not tested |
+| What | Why |
 | --- | --- |
-| Gradle build, Android lint, ktlint | Dependency hosts are blocked in the workspace |
-| `PrayerCalculator` and its tests | Needs the adhan2 library |
-| JDK 21 change in CI | CI not run |
-| Code in `:core:model` and `:core:prayer` with the project's Kotlin 2.5.0 | Tested only with the Kotlin 2.0.21 compiler bundled with Gradle (`scripts/test_pure.sh`) |
-| Juz start positions | From memory. UNVERIFIED until checked against two sources |
-| Per-surah ayah counts | From memory; the total is 6236. Not yet compared with QuranEnc |
-| Country to calculation-method defaults | UNVERIFIED |
-| Arabic search matching | Words spelled differently in Uthmani script may not match plain spelling |
-| Emulator UI tests, screenshot tests, alarms on devices | Not written yet |
+| Any real phone, and Android versions other than 14 | Only one emulator image runs in CI |
+| Alarms after restart, time or time zone change, app update, Doze, force stop | No automated test yet |
+| Inexact fallback when exact alarms are refused | The emulator test grants the permission |
+| "Use my location" and its permission dialog | No automated test yet |
+| Prayer times against published timetables | Not written yet |
+| Quran offline with airplane mode, and large surahs (scroll speed) | Only unit tests of the cache and Al-Fatihah online |
+| All 114 surahs and 6236 ayahs from the live source | Only surah 1 is opened |
+| Translation chooser, bookmarks, share | No UI test yet |
+| Light/Dark screenshots, TalkBack, 200% font, RTL | Not done |
+| Juz start positions | From memory. UNVERIFIED; not used by any screen yet |
+| City coordinates and country-to-method defaults | From memory. UNVERIFIED |
+| Hindi strings | Not reviewed by a second person |
+| Arabic search matching | Uthmani spellings may not match plain spelling; no search screen yet |

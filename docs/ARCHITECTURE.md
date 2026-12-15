@@ -2,15 +2,16 @@
 
 MVVM with one-way data flow (StateFlow), repositories, Room as the single source of truth. Details: PLAN.md, "Tech architecture".
 
-| Module | Holds | State |
-| --- | --- | --- |
-| `:app` | Activity, navigation, DI wiring | Shows app name only |
-| `:core:design` | Theme, motion tokens, `SourceLine` | Started |
-| `:core:model` | Plain Kotlin data classes | Empty |
-| `:core:prayer` | Prayer calculation (plain Kotlin) | Empty |
-| `:core:network` | API clients | Empty |
-| `:core:database` | `content.db` and `user.db` | Empty |
-| `:core:data` | Repositories | Empty |
-| `:feature:home`, `:feature:quran`, `:feature:more` | Screens | Empty |
+| Module | Holds |
+| --- | --- |
+| `:app` | Activity, tabs, alarms, device location |
+| `:core:design` | Theme, motion tokens, `SourceLine` |
+| `:core:model` | Quran index, integrity, share text, cities |
+| `:core:prayer` | Prayer calculation, Hijri, alarm planning (plain Kotlin) |
+| `:core:network` | QuranEnc client and parser |
+| `:core:data` | Settings, reading state, Quran cache |
+| `:core:database` | Empty until search and notes |
+| `:feature:home`, `:feature:quran` | Screens |
+| `:feature:more` | Empty |
 
-Data flow: Screen -> ViewModel -> Repository -> Room -> (empty or stale) API -> Room.
+Data flow today: Screen -> Repository -> cached file -> (missing or stale) API -> file. Room and ViewModels come with search and downloads.

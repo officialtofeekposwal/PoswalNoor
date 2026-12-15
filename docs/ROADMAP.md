@@ -1,27 +1,23 @@
 # Roadmap
 
-Most important first. "Done" means build and automated tests passed. "Logic only" means pure Kotlin tested locally, with no app build or screen yet.
+Most important first. "Done" means build, lint, unit tests and emulator tests passed in CI (branch `claude/v1-app`).
 
-## Blockers
-1. No Android build in the cloud workspace: Google Maven, Maven Central and services.gradle.org are blocked.
-2. Pushing a branch and running GitHub Actions was stopped by a safety check. It needs the owner to ask for it by name.
-
-## Order
 | # | Item | Release | State |
 | --- | --- | --- | --- |
-| 1 | CI green (JDK 21 for adhan2) | v1.0 | Edited, not run |
-| 2 | Prayer engine: method defaults, Hijri, 48 h alarm planning | v1.0 | Logic only |
-| 3 | Settings (DataStore), city choice, coarse location, onboarding | v1.0 | Not started |
-| 4 | Alerts: AlarmManager, notifications, reboot and time-change receivers | v1.0 | Not started (planner logic ready) |
-| 5 | Published-timetable tests (Delhi, Makkah, London) | v1.0 | Not started |
-| 6 | Quran core: surah and juz data, integrity, search text, share text | v1.0 | Logic only |
-| 7 | QuranEnc client, Room cache, surah list, reader, SourceLine | v1.0 | Not started |
-| 8 | Bookmarks, notes, progress, offline download, search | v1.0 | Not started |
-| 9 | More screen, Light/Dark screenshot tests, accessibility | v1.0 | Not started |
-| 10 | Hadith, Duas, Tasbih, Qibla, widgets | v1.1 | Not started |
-| 11 | Library, audio, share cards, Calendar | v1.2 | Not started |
+| 1 | CI: build, unit tests, lint, permissions, size, emulator tests | v1.0 | Done |
+| 2 | Prayer engine: method defaults, Hijri, 48 h alarm planning | v1.0 | Done |
+| 3 | City choice, coarse location, prayer settings | v1.0 | Done (device location not in an automated test) |
+| 4 | Prayer alerts and rescheduling | v1.0 | Done (restart and clock-change paths untested) |
+| 5 | Quran: surah list, reader, translation choice, cache, bookmarks, last read, share | v1.0 | Done |
+| 6 | Published-timetable tests (Delhi, Makkah, London) | v1.0 | Next |
+| 7 | Light/Dark screenshot tests, 200% font, TalkBack and RTL checks | v1.0 | Not started |
+| 8 | Onboarding (language, location, alerts), More screen (theme, language, sources, privacy) | v1.0 | Not started |
+| 9 | Juz list (check juz data first), tafsir, reader font sizes, copy, long-press menu | v1.0 | Not started |
+| 10 | Offline download (WorkManager), notes, search (Room), daily ayah on Home | v1.0 | Not started |
+| 11 | Starter bundle and Cloudflare Worker proxy | v1.0 | Needs the owner: terms and deployment |
+| 12 | Hadith, Duas, Tasbih, Qibla, widgets | v1.1 | Not started |
+| 13 | Library, audio, share cards, Calendar | v1.2 | Not started |
 
 ## Start here next time
-1. Get a build machine: either the owner asks to push `claude/v1-app` and run CI, or allows the Maven and Gradle hosts.
-2. Run `./gradlew assembleDebug test ktlintCheck lintDebug` and fix what fails.
-3. Continue with item 3.
+Branch `claude/v1-app`. Android cannot be built in the cloud workspace, so push and read GitHub Actions.
+Start with item 6, then 7 and 8. Pushing was approved by the owner on 2026-12-15 for this branch; `main` is unchanged.
