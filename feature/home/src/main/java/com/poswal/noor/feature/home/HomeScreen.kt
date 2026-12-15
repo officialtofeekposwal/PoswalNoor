@@ -10,12 +10,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,7 +34,15 @@ import com.poswal.noor.core.design.LocalPoswalExtras
 import com.poswal.noor.core.prayer.PrayerTime
 
 @Composable
-fun HomeScreen(state: HomeUiState, onOpenTimes: () -> Unit, modifier: Modifier = Modifier) {
+fun HomeScreen(
+    state: HomeUiState,
+    onOpenTimes: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onOpenLocation: () -> Unit,
+    modifier: Modifier = Modifier,
+    alertsMayBeLate: Boolean = false,
+    onFixAlerts: () -> Unit = {}
+) {
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -43,15 +53,19 @@ fun HomeScreen(state: HomeUiState, onOpenTimes: () -> Unit, modifier: Modifier =
         Column {
             Text(text = state.city, style = MaterialTheme.typography.headlineSmall)
             Text(
-                text = hijriDate(state.date),
+                text = hijriDate(state.date, state.hijriAdjustment),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        NextPrayerCard(state, onOpenTimes)
+        NextPrayerCard(state, onOpenTimes, onOpenSettings, onOpenLocation)
+        if (alertsMayBeLate) {
+            Text(text = stringResource(R.string.alerts_may_be_late), style = MaterialTheme.typography.bodyMedium)
+            OutlinedButton(onClick = onFixAlerts) { Text(stringResource(R.string.allow_exact_alarms)) }
+        }
         PrayerList(state.today, PrayerTime(state.nextPrayer, state.nextTime), state.zone)
         Text(
-            text = stringResource(R.string.prototype_note, settingsSummary(state.settings)),
+            text = settingsSummary(state.settings),
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -59,7 +73,12 @@ fun HomeScreen(state: HomeUiState, onOpenTimes: () -> Unit, modifier: Modifier =
 }
 
 @Composable
-private fun NextPrayerCard(state: HomeUiState, onOpenTimes: () -> Unit) {
+private fun NextPrayerCard(
+    state: HomeUiState,
+    onOpenTimes: () -> Unit,
+    onOpenSettings: () -> Unit,
+    onOpenLocation: () -> Unit
+) {
     val extras = LocalPoswalExtras.current
     Card(
         onClick = onOpenTimes,
@@ -90,14 +109,14 @@ private fun NextPrayerCard(state: HomeUiState, onOpenTimes: () -> Unit) {
                 )
             }
             Box(modifier = Modifier.align(Alignment.Top)) {
-                CardMenu()
+                CardMenu(onOpenSettings, onOpenLocation)
             }
         }
     }
 }
 
 @Composable
-private fun CardMenu() {
+private fun CardMenu(onOpenSettings: () -> Unit, onOpenLocation: () -> Unit) {
     var open by remember { mutableStateOf(false) }
     val label = stringResource(R.string.more_options)
     IconButton(
@@ -107,9 +126,35 @@ private fun CardMenu() {
         Text(text = "⋮", style = MaterialTheme.typography.titleLarge, color = LocalPoswalExtras.current.onSurfaceTeal)
     }
     DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-        // Disabled until each feature exists.
-        listOf(R.string.menu_alarm, R.string.menu_adjust, R.string.menu_method, R.string.menu_location).forEach { item ->
-            DropdownMenuItem(text = { Text(stringResource(item)) }, onClick = { open = false }, enabled = false)
+        listOf(
+            R.string.menu_alarm to onOpenSettings,
+            R.string.menu_adjust to onOpenSettings,
+            R.string.menu_method to onOpenSettings,
+            R.string.menu_location to onOpenLocation
+        ).forEach { (item, action) ->
+            DropdownMenuItem(
+                text = { Text(stringResource(item)) },
+                onClick = {
+                    open = false
+                    action()
+                }
+            )
         }
+    }
+}
+
+/** Shown instead of prayer times until a place is chosen. */
+@Composable
+fun NoLocationScreen(onOpenLocation: () -> Unit, modifier: Modifier = Modifier) {
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(text = stringResource(R.string.location_needed), style = MaterialTheme.typography.bodyLarge)
+        Button(onClick = onOpenLocation) { Text(stringResource(R.string.set_location)) }
     }
 }

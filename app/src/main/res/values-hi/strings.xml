@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alerts_channel">नमाज़ के अलर्ट</string>
+    <string name="prayer_time_now">नमाज़ का वक़्त हो गया है।</string>
+</resources>

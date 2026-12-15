@@ -43,6 +43,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":core:data"))
     implementation(project(":core:design"))
     implementation(project(":feature:home"))
     implementation(platform(libs.compose.bom))

@@ -25,7 +25,29 @@
     <string name="hijri_date">%1$d %2$s %3$d हिजरी</string>
     <string name="time_left_hours">%1$d घंटे %2$d मिनट बाक़ी</string>
     <string name="time_left_minutes">%1$d मिनट बाक़ी</string>
-    <string name="prototype_note">नमूना शहर वाला प्रोटोटाइप। सेटिंग: %1$s</string>
+    <string name="location_needed">नमाज़ के वक़्त देखने के लिए अपनी जगह चुनें।</string>
+    <string name="set_location">जगह चुनें</string>
+    <string name="choose_location">जगह चुनें</string>
+    <string name="search_city">शहर खोजें</string>
+    <string name="use_my_location">मेरी लोकेशन इस्तेमाल करें</string>
+    <string name="location_failed">लोकेशन नहीं मिली। कोई शहर चुनें।</string>
+    <string name="my_location">मेरी लोकेशन</string>
+    <string name="no_city_found">कोई शहर नहीं मिला</string>
+    <string name="prayer_settings">नमाज़ सेटिंग</string>
+    <string name="calculation_method">गणना का तरीक़ा</string>
+    <string name="asr_method">अस्र की गणना</string>
+    <string name="hijri_adjustment">हिजरी तारीख़ में बदलाव</string>
+    <string name="hijri_note">गणना वाली तारीख़ स्थानीय चाँद से अलग हो सकती है।</string>
+    <string name="adjust_and_alerts">वक़्त में बदलाव और अलर्ट</string>
+    <string name="minutes_value">%1$+d मिनट</string>
+    <string name="one_minute_earlier">%1$s एक मिनट पहले</string>
+    <string name="one_minute_later">%1$s एक मिनट बाद</string>
+    <string name="alert_for">%1$s का अलर्ट</string>
+    <string name="test_alarm">10 सेकंड में टेस्ट अलार्म</string>
+    <string name="alerts_may_be_late">इस फ़ोन पर नमाज़ के अलर्ट देर से आ सकते हैं।</string>
+    <string name="allow_exact_alarms">सटीक अलार्म की इजाज़त दें</string>
+    <string name="notifications_off">नोटिफ़िकेशन बंद हैं, इसलिए अलर्ट नहीं दिखेंगे।</string>
+    <string name="open_notification_settings">नोटिफ़िकेशन सेटिंग खोलें</string>
     <string-array name="hijri_months">
         <item>मुहर्रम</item>
         <item>सफ़र</item>

@@ -28,6 +28,7 @@ android {
 }
 
 dependencies {
+    api(project(":core:data"))
     api(project(":core:prayer"))
     implementation(project(":core:design"))
     implementation(platform(libs.compose.bom))

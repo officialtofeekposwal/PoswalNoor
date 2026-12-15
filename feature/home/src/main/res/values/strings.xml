@@ -25,7 +25,29 @@
     <string name="hijri_date">%1$d %2$s %3$d AH</string>
     <string name="time_left_hours">%1$d h %2$d min left</string>
     <string name="time_left_minutes">%1$d min left</string>
-    <string name="prototype_note">Prototype with a sample city. Settings: %1$s</string>
+    <string name="location_needed">Set your location to see prayer times.</string>
+    <string name="set_location">Set location</string>
+    <string name="choose_location">Choose location</string>
+    <string name="search_city">Search city</string>
+    <string name="use_my_location">Use my location</string>
+    <string name="location_failed">Could not get the location. Choose a city.</string>
+    <string name="my_location">My location</string>
+    <string name="no_city_found">No city found</string>
+    <string name="prayer_settings">Prayer settings</string>
+    <string name="calculation_method">Calculation method</string>
+    <string name="asr_method">Asr calculation</string>
+    <string name="hijri_adjustment">Hijri date adjustment</string>
+    <string name="hijri_note">The calculated date can differ from local moon sighting.</string>
+    <string name="adjust_and_alerts">Adjust time and alerts</string>
+    <string name="minutes_value">%1$+d min</string>
+    <string name="one_minute_earlier">%1$s one minute earlier</string>
+    <string name="one_minute_later">%1$s one minute later</string>
+    <string name="alert_for">Alert for %1$s</string>
+    <string name="test_alarm">Test alarm in 10 seconds</string>
+    <string name="alerts_may_be_late">Prayer alerts may be late on this phone.</string>
+    <string name="allow_exact_alarms">Allow exact alarms</string>
+    <string name="notifications_off">Notifications are off, so alerts cannot show.</string>
+    <string name="open_notification_settings">Open notification settings</string>
     <string-array name="hijri_months">
         <item>Muharram</item>
         <item>Safar</item>

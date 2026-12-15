@@ -39,7 +39,7 @@ fun PrayerTimesScreen(state: HomeUiState, onBack: () -> Unit, modifier: Modifier
             style = MaterialTheme.typography.bodyLarge
         )
         Text(
-            text = hijriDate(state.date),
+            text = hijriDate(state.date, state.hijriAdjustment),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )

@@ -16,10 +16,11 @@ data class HomeUiState(
     val today: List<PrayerTime>,
     val nextPrayer: Prayer,
     val nextTime: Instant,
-    val minutesLeft: Long
+    val minutesLeft: Long,
+    val hijriAdjustment: Int = 0
 )
 
-fun homeUiState(now: Instant, city: String, zone: ZoneId, settings: PrayerSettings): HomeUiState {
+fun homeUiState(now: Instant, city: String, zone: ZoneId, settings: PrayerSettings, hijriAdjustment: Int = 0): HomeUiState {
     val date = now.atZone(zone).toLocalDate()
     val next = PrayerCalculator.nextPrayer(now, zone, settings)
     return HomeUiState(
@@ -30,6 +31,7 @@ fun homeUiState(now: Instant, city: String, zone: ZoneId, settings: PrayerSettin
         today = PrayerCalculator.timesFor(date, settings),
         nextPrayer = next.prayer,
         nextTime = next.time,
-        minutesLeft = PrayerCalculator.minutesUntil(now, next.time)
+        minutesLeft = PrayerCalculator.minutesUntil(now, next.time),
+        hijriAdjustment = hijriAdjustment
     )
 }
