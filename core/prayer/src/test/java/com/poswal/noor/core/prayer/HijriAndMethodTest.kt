@@ -1,9 +1,9 @@
 package com.poswal.noor.core.prayer
 
+import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
-import java.time.LocalDate
 
 class HijriAndMethodTest {
     private val date = LocalDate.of(2026, 12, 15)

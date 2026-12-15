@@ -1,13 +1,13 @@
 package com.poswal.noor.core.prayer
 
-import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
-import org.junit.Test
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
 
 /** Behaviour tests. Comparison with published timetables is still to be added. */
 class PrayerCalculatorTest {
