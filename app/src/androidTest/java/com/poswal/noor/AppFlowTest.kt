@@ -107,8 +107,9 @@ class AppFlowTest {
         waitForText(text(MoreR.string.privacy))
         compose.onNodeWithText(text(MoreR.string.theme_dark)).performClick()
         compose.onNodeWithText(text(MoreR.string.theme_light)).performClick()
-        compose.onNodeWithText(text(MoreR.string.sources)).performScrollTo().assertExists()
-        compose.onNodeWithText("QuranEnc.com", substring = true).performScrollTo().assertExists()
+        // The column scrolls, so off-screen items are still in the tree.
+        compose.onNodeWithText(text(MoreR.string.sources)).assertExists()
+        assertTrue(compose.onAllNodesWithText("QuranEnc.com", substring = true).fetchSemanticsNodes().isNotEmpty())
     }
 
     private companion object {
