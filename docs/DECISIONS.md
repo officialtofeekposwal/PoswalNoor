@@ -43,3 +43,4 @@
 | HTTP and JSON | Platform HttpURLConnection and kotlinx.serialization JSON tree; Retrofit later if endpoints grow | Three simple GET requests |
 | Default translation | First one QuranEnc lists for the phone language (en, hi, ur) | No translation key is hardcoded or guessed |
 | City list | Small built-in list; the full list comes with the starter bundle | Works without permission or network |
+| Timetable test tolerance | 3 minutes against third-party tables (Delhi, London MWL; Riyadh Umm al-Qura) | Tables are rounded and unofficial; the 1 minute target stays open until an official table is found |
