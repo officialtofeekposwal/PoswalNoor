@@ -88,4 +88,4 @@ jobs:
         run: |
           tail -30 emulator.log || true
           "$ANDROID_HOME/platform-tools/adb" get-state || exit 0
-          "$ANDROID_HOME/platform-tools/adb" logcat -d -t 2000 | grep -E 'AndroidRuntime|TestRunner|com\.poswal' | tail -80
+          "$ANDROID_HOME/platform-tools/adb" logcat -d | grep -E 'TestRunner: (failed|[A-Za-z.]*(Exception|Error|Timeout))|E TestRunner: [a-z]+\.[A-Za-z.]*:' | grep -v ' at ' | head -20
