@@ -33,9 +33,9 @@ import com.poswal.noor.feature.home.PrayerTimesScreen
 import com.poswal.noor.feature.home.SettingsScreen
 import com.poswal.noor.feature.home.cityName
 import com.poswal.noor.feature.home.homeUiState
-import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
+import kotlinx.coroutines.launch
 
 private enum class Screen { HOME, TIMES, SETTINGS, LOCATION }
 

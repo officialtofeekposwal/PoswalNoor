@@ -18,8 +18,7 @@ data class UserSettings(
     val adjustmentMinutes: Map<Prayer, Int> = emptyMap(),
     val alerts: Set<Prayer> = emptySet()
 ) {
-    fun prayerSettings(): PrayerSettings? =
-        place?.let { PrayerSettings(it.latitude, it.longitude, method, asrSchool, adjustmentMinutes) }
+    fun prayerSettings(): PrayerSettings? = place?.let { PrayerSettings(it.latitude, it.longitude, method, asrSchool, adjustmentMinutes) }
 }
 
 /** Location is kept to two decimals (about 1 km). */

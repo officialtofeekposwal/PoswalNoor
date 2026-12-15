@@ -73,12 +73,7 @@ fun HomeScreen(
 }
 
 @Composable
-private fun NextPrayerCard(
-    state: HomeUiState,
-    onOpenTimes: () -> Unit,
-    onOpenSettings: () -> Unit,
-    onOpenLocation: () -> Unit
-) {
+private fun NextPrayerCard(state: HomeUiState, onOpenTimes: () -> Unit, onOpenSettings: () -> Unit, onOpenLocation: () -> Unit) {
     val extras = LocalPoswalExtras.current
     Card(
         onClick = onOpenTimes,

@@ -1,10 +1,10 @@
 package com.poswal.noor.core.model
 
+import java.time.ZoneId
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.ZoneId
 
 class CityTest {
     @Test

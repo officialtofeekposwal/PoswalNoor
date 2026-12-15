@@ -15,13 +15,13 @@ import com.poswal.noor.core.prayer.AlarmPlanner
 import com.poswal.noor.core.prayer.Prayer
 import com.poswal.noor.core.prayer.PrayerCalculator
 import com.poswal.noor.feature.home.prayerNameRes
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
 
 private const val ACTION_PRAYER = "com.poswal.noor.PRAYER_ALARM"
 private const val EXTRA_PRAYER = "prayer"
