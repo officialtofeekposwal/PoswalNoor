@@ -9,6 +9,7 @@ The owner writes Hinglish; reply in simple Hinglish, code and commit messages in
 ## Commands
 - Build: `./gradlew assembleDebug`
 - Tests: `./gradlew test`
+- Without network: `./scripts/test_pure.sh` (plain-Kotlin code only)
 - Lint: `./gradlew ktlintCheck lintDebug`
 - Repo check: `./scripts/check_repo.sh`
 
