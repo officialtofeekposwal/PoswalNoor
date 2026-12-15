@@ -6,6 +6,7 @@
 | Alarms after restart, time or time zone change, app update, Doze, force stop | No automated test yet |
 | Inexact fallback when exact alarms are refused | The emulator test grants the permission |
 | "Use my location" and its permission dialog | No automated test yet |
+| Makkah prayer times | No Makkah timetable found; the Saudi table read matched Riyadh (Umm al-Qura passes there) |
 | Prayer times against official timetables | Tested only against third-party calculated tables (2 min tolerance) |
 | Quran offline with airplane mode, and large surahs (scroll speed) | Only unit tests of the cache and Al-Fatihah online |
 | All 114 surahs and 6236 ayahs from the live source | Only surah 1 is opened |

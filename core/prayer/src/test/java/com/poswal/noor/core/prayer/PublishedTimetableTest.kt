@@ -8,7 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Compares with third-party timetables read on 2026-12-14 (truecalendar.com for Delhi and London, edarabia.com for Makkah).
+ * Compares with third-party timetables read on 2026-12-14 (truecalendar.com for Delhi and London, edarabia.com for Saudi Arabia, which matches Riyadh and not Makkah).
  * These are calculated tables, not official ones, rounded to the minute, so the tolerance is 2 minutes.
  */
 class PublishedTimetableTest {
@@ -53,9 +53,9 @@ class PublishedTimetableTest {
     )
 
     @Test
-    fun makkahUmmAlQura() = check(
+    fun riyadhUmmAlQura() = check(
         "Asia/Riyadh",
-        PrayerSettings(21.4225, 39.8262, Method.UMM_AL_QURA, AsrSchool.STANDARD),
+        PrayerSettings(24.7136, 46.6753, Method.UMM_AL_QURA, AsrSchool.STANDARD),
         listOf(
             Row(LocalDate.of(2026, 12, 1), "04:59", "06:22", "11:44", "14:46", "17:05", "18:35"),
             Row(LocalDate.of(2026, 12, 15), "05:08", "06:31", "11:50", "14:49", "17:08", "18:38"),
