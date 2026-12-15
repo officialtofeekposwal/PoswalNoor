@@ -16,14 +16,18 @@ class PublishedTimetableTest {
 
     private fun check(zone: String, settings: PrayerSettings, rows: List<Row>) {
         val prayers = listOf(Prayer.FAJR, Prayer.SUNRISE, Prayer.DHUHR, Prayer.ASR, Prayer.MAGHRIB, Prayer.ISHA)
+        val problems = mutableListOf<String>()
         rows.forEach { row ->
             val calculated = PrayerCalculator.timesFor(row.date, settings).associate { it.prayer to it.time.atZone(ZoneId.of(zone)) }
             prayers.forEachIndexed { index, prayer ->
                 val expected = row.date.atTime(LocalTime.parse(row.times[index])).atZone(ZoneId.of(zone))
                 val minutes = Duration.between(expected, calculated.getValue(prayer)).abs().toMinutes()
-                assertTrue("${row.date} $prayer: expected ${row.times[index]}, got ${calculated.getValue(prayer)}", minutes <= TOLERANCE)
+                if (minutes > TOLERANCE) {
+                    problems += "${row.date} $prayer expected ${row.times[index]} got ${calculated.getValue(prayer).toLocalTime()}"
+                }
             }
         }
+        assertTrue(problems.joinToString("; "), problems.isEmpty())
     }
 
     @Test
