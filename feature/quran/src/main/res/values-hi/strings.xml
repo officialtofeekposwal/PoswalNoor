@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quran">क़ुरआन</string>
+    <string name="surahs">सूरतें</string>
+    <string name="surah_number">सूरह %1$d</string>
+    <string name="ayah_count">%1$d आयतें</string>
+    <string name="continue_reading">%1$d:%2$d से आगे पढ़ें</string>
+    <string name="bookmarks">बुकमार्क</string>
+    <string name="bookmark">बुकमार्क करें</string>
+    <string name="remove_bookmark">बुकमार्क हटाएँ</string>
+    <string name="share">शेयर करें</string>
+    <string name="back">वापस</string>
+    <string name="choose_translation">अनुवाद चुनें</string>
+    <string name="loading">लोड हो रहा है…</string>
+    <string name="load_failed">लोड नहीं हुआ। इंटरनेट जाँचें।</string>
+    <string name="retry">दोबारा कोशिश करें</string>
+</resources>

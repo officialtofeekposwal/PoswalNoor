@@ -39,4 +39,7 @@
 | Settings | DataStore 1.2.0; not backed up, so location stays on the device | PLAN.md data table |
 | DI and navigation | Manual wiring and a screen enum for now; Hilt and Navigation come when screens need them | Fewer moving parts while there are four screens |
 | Alarm refresh | Refilled on app start, every alarm and system changes; no WorkManager yet | The 48 h window refills itself |
+| Quran cache | Source responses kept as files per translation version; Room comes with search | Text stays untouched and no code generator is needed yet |
+| HTTP and JSON | Platform HttpURLConnection and kotlinx.serialization JSON tree; Retrofit later if endpoints grow | Three simple GET requests |
+| Default translation | First one QuranEnc lists for the phone language (en, hi, ur) | No translation key is hardcoded or guessed |
 | City list | Small built-in list; the full list comes with the starter bundle | Works without permission or network |

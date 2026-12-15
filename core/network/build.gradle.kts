@@ -20,3 +20,9 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 }
+
+dependencies {
+    api(project(":core:model"))
+    implementation(libs.kotlinx.serialization.json)
+    testImplementation(libs.junit)
+}

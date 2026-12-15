@@ -24,6 +24,7 @@ android {
 
 dependencies {
     api(project(":core:model"))
+    implementation(project(":core:network"))
     api(project(":core:prayer"))
     api(libs.datastore.preferences)
     coreLibraryDesugaring(libs.desugar)

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quran">Quran</string>
+    <string name="surahs">Surahs</string>
+    <string name="surah_number">Surah %1$d</string>
+    <string name="ayah_count">%1$d ayahs</string>
+    <string name="continue_reading">Continue from %1$d:%2$d</string>
+    <string name="bookmarks">Bookmarks</string>
+    <string name="bookmark">Bookmark</string>
+    <string name="remove_bookmark">Remove bookmark</string>
+    <string name="share">Share</string>
+    <string name="back">Back</string>
+    <string name="choose_translation">Choose translation</string>
+    <string name="loading">Loading…</string>
+    <string name="load_failed">Could not load. Check your internet.</string>
+    <string name="retry">Retry</string>
+</resources>

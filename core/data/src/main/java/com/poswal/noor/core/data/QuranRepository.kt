@@ -1,0 +1,70 @@
+package com.poswal.noor.core.data
+
+import com.poswal.noor.core.model.AyahText
+import com.poswal.noor.core.model.SurahIntegrity
+import com.poswal.noor.core.model.Translation
+import com.poswal.noor.core.network.QuranEncApi
+import com.poswal.noor.core.network.QuranEncParser
+import java.io.File
+import java.io.IOException
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+private val REFRESH_AFTER_MS = TimeUnit.DAYS.toMillis(7)
+
+/**
+ * Cache first. Responses are stored exactly as received, one file per translation version and surah,
+ * so versions never mix. A response is saved only after it parses and is complete.
+ */
+class QuranRepository(
+    private val directory: File,
+    private val fetch: (String) -> String = QuranEncApi::fetch,
+    private val now: () -> Long = System::currentTimeMillis
+) {
+    suspend fun translations(language: String): List<Translation> = withContext(Dispatchers.IO) {
+        cached("translations_$language.json", QuranEncApi.translationsUrl(language), REFRESH_AFTER_MS) { json ->
+            QuranEncParser.translations(json).ifEmpty { throw IOException("No translations") }
+        }
+    }
+
+    suspend fun surah(translation: Translation, surah: Int): List<AyahText> = withContext(Dispatchers.IO) {
+        val name = "${safe(translation.key)}/${safe(translation.version)}/$surah.json"
+        cached(name, QuranEncApi.surahUrl(translation.key, surah), maxAge = null) { json ->
+            QuranEncParser.surah(json).also {
+                if (!SurahIntegrity.isComplete(surah, it)) throw IOException("Incomplete surah $surah")
+            }
+        }
+    }
+
+    suspend fun surahNames(language: String): Map<Int, String> = withContext(Dispatchers.IO) {
+        cached("names_$language.json", QuranEncApi.surahNamesUrl(language), maxAge = null) { json ->
+            QuranEncParser.surahNames(json).ifEmpty { throw IOException("No names") }
+        }
+    }
+
+    private fun safe(part: String): String = part.replace(Regex("[^A-Za-z0-9_.-]"), "_").trimStart('.')
+
+    /** A stale file is still used when the network or the new response fails. */
+    private fun <T> cached(name: String, url: String, maxAge: Long?, parse: (String) -> T): T {
+        val file = File(directory, name)
+        val old = if (file.isFile) runCatching { parse(file.readText()) }.getOrNull() else null
+        if (old != null && (maxAge == null || now() - file.lastModified() < maxAge)) return old
+        return try {
+            val body = fetch(url)
+            val value = parse(body)
+            save(file, body)
+            value
+        } catch (error: IOException) {
+            old ?: throw error
+        }
+    }
+
+    private fun save(file: File, body: String) {
+        val parent = file.parentFile ?: return
+        parent.mkdirs()
+        val temp = File(parent, "${file.name}.part")
+        temp.writeText(body)
+        if (!temp.renameTo(file)) temp.delete()
+    }
+}

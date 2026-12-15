@@ -42,7 +42,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             PoswalNoorTheme {
                 Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    PoswalNoorApp(store, now, status)
+                    Tabs(store, now, status)
                 }
             }
         }

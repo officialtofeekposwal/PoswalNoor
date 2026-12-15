@@ -3,4 +3,5 @@
     <string name="app_name" translatable="false">PoswalNoor</string>
     <string name="alerts_channel">Prayer alerts</string>
     <string name="prayer_time_now">It is prayer time.</string>
+    <string name="tab_home">Home</string>
 </resources>

@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -12,6 +13,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.poswal.noor.feature.home.R as HomeR
+import com.poswal.noor.feature.quran.R as QuranR
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -72,8 +74,21 @@ class AppFlowTest {
         assertTrue(manager.activeNotifications.any { it.notification.extras.getString("android.title") == text(HomeR.string.prayer_fajr) })
     }
 
+    /** Live check against QuranEnc: names of fields, a full surah and its source line. */
+    @Test
+    fun openAlFatihahFromTheLiveSource() {
+        compose.onNodeWithText(text(QuranR.string.quran)).performClick()
+        waitForText(text(QuranR.string.surahs))
+        compose.onNodeWithTag("surah-1").performClick()
+        compose.waitUntil(NETWORK_TIMEOUT_MS) {
+            compose.onAllNodesWithText("QuranEnc.com", substring = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("1:1").assertExists()
+    }
+
     private companion object {
         const val TIMEOUT_MS = 10_000L
         const val ALARM_TIMEOUT_MS = 40_000L
+        const val NETWORK_TIMEOUT_MS = 60_000L
     }
 }

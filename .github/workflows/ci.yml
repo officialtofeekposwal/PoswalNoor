@@ -77,6 +77,11 @@ jobs:
           "$adb" shell input keyevent 82
       - name: UI tests
         run: ./gradlew connectedDebugAndroidTest
+      - name: Count UI tests that ran
+        run: |
+          total=$(grep -rhoE '<testsuite [^>]*tests="[0-9]+"' app/build/outputs/androidTest-results | grep -oE 'tests="[0-9]+"' | grep -oE '[0-9]+' | paste -sd+ | bc)
+          echo "UI tests run: $total"
+          test "$total" -gt 0
       - name: Show app log on failure
         if: failure()
         timeout-minutes: 2
