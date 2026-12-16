@@ -3,7 +3,7 @@
 Branch: `claude/v1-app`. Ye file plain markdown hai. Antigravity ko paste ya attach karein (uska input format UNVERIFIED hai, `docs/DECISIONS.md` dekhein).
 
 ## 1. Kya ho gaya (Done)
-Sab kuch: **BUILT, NOT TESTED**.
+Sab kuch: **BUILT, NOT TESTED**. Sirf itna pata hai: GitHub Actions ka Build step (`assembleDebug assembleRelease`, run 49771080130, commit 726fafa) compile hua. Test, lint aur emulator ke results Claude ne nahi padhe.
 
 | Feature | Files | Status |
 | --- | --- | --- |
@@ -81,7 +81,7 @@ Ek file `ANTIGRAVITY_REPORT.md`:
 
 ## 7. Known risks
 Code test nahi hua, isliye pehle yahan dekhein:
-1. **Compile**: `ReaderScreen` ka signature badla (naye `AyahActions`, `savedFont`, `onFontSaved`); `combinedClickable`, `AlertDialog` aur `getSystemService(ClipboardManager::class.java)` pehli baar use hue. Build step fail ho to pehle yahi.
+1. **Compile**: `ReaderScreen` ka signature badla (naye `AyahActions`, `savedFont`, `onFontSaved`); `combinedClickable`, `AlertDialog` aur `getSystemService(ClipboardManager::class.java)` pehli baar use hue. Build step ek baar compile ho chuka hai (upar), lekin runtime behaviour koi nahi dekha.
 2. **Purane tests (Antigravity ke) jo toot sakte hain**: `AppFlowTest` ka Quran flow (`surah-1`, `onNodeWithText("1:1")`, `QuranEnc.com` text): ayah card ab clickable hai, to uske andar ka text ek merged node ban jaata hai; ayah ke Bookmark/Share buttons hata diye gaye (ab ⋮ menu me). `PrayerAlarms.reschedule` ka `now: Instant` parameter `clock: Clock` ban gaya (kisi caller ne use nahi kiya tha). Claude ne inhe edit nahi kiya.
 3. **Selected card ka contrast**: selected ayah `surfaceVariant` par hai; `SourceLine` ka rang (`extras.sourceLine`) us par check nahi hua, khaaskar Dark.
 4. **200% font**: Reader ke top row me do TextButtons aur list ke chips ek Row me hain; chhote screen par clip ho sakte hain.
