@@ -6,11 +6,13 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.poswal.noor.core.model.AyahRef
 import com.poswal.noor.core.model.QuranIndex
+import com.poswal.noor.core.model.ReaderFont
 import com.poswal.noor.core.model.Translation
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -20,7 +22,12 @@ private val Context.readingFile by preferencesDataStore(
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() }
 )
 
-data class Reading(val translation: Translation? = null, val lastRead: AyahRef? = null, val bookmarks: List<AyahRef> = emptyList())
+data class Reading(
+    val translation: Translation? = null,
+    val lastRead: AyahRef? = null,
+    val bookmarks: List<AyahRef> = emptyList(),
+    val font: ReaderFont = ReaderFont()
+)
 
 fun ayahRefOrNull(text: String?): AyahRef? {
     val surah = text?.substringBefore(":")?.toIntOrNull() ?: return null
@@ -28,7 +35,7 @@ fun ayahRefOrNull(text: String?): AyahRef? {
     return AyahRef(surah, ayah).takeIf { QuranIndex.isValid(it) }
 }
 
-/** Chosen translation, last read position and bookmarks. */
+/** Chosen translation, last read position, bookmarks and reader text sizes. */
 class ReadingStore(context: Context) {
     private val store = context.applicationContext.readingFile
 
@@ -48,6 +55,13 @@ class ReadingStore(context: Context) {
         store.edit { it[LAST_READ] = "${ref.surah}:${ref.ayah}" }
     }
 
+    suspend fun setFont(font: ReaderFont) {
+        store.edit {
+            it[ARABIC_SP] = font.arabic
+            it[TRANSLATION_SP] = font.translation
+        }
+    }
+
     suspend fun toggleBookmark(ref: AyahRef) {
         store.edit {
             val value = "${ref.surah}:${ref.ayah}"
@@ -65,7 +79,8 @@ class ReadingStore(context: Context) {
                 Translation(key, prefs[LANGUAGE].orEmpty(), prefs[TITLE].orEmpty(), prefs[VERSION].orEmpty(), prefs[RTL] ?: false)
             },
             lastRead = ayahRefOrNull(prefs[LAST_READ]),
-            bookmarks = prefs[BOOKMARKS].orEmpty().mapNotNull(::ayahRefOrNull).sortedWith(compareBy({ it.surah }, { it.ayah }))
+            bookmarks = prefs[BOOKMARKS].orEmpty().mapNotNull(::ayahRefOrNull).sortedWith(compareBy({ it.surah }, { it.ayah })),
+            font = ReaderFont.of(prefs[ARABIC_SP], prefs[TRANSLATION_SP])
         )
     }
 
@@ -77,5 +92,7 @@ class ReadingStore(context: Context) {
         val RTL = booleanPreferencesKey("translation_rtl")
         val LAST_READ = stringPreferencesKey("last_read")
         val BOOKMARKS = stringSetPreferencesKey("bookmarks")
+        val ARABIC_SP = intPreferencesKey("arabic_sp")
+        val TRANSLATION_SP = intPreferencesKey("translation_sp")
     }
 }

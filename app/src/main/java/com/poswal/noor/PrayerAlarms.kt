@@ -15,7 +15,7 @@ import com.poswal.noor.core.prayer.AlarmPlanner
 import com.poswal.noor.core.prayer.Prayer
 import com.poswal.noor.core.prayer.PrayerCalculator
 import com.poswal.noor.feature.home.prayerNameRes
-import java.time.Instant
+import java.time.Clock
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.CoroutineScope
@@ -34,16 +34,17 @@ object PrayerAlarms {
     fun canBeExact(context: Context): Boolean =
         Build.VERSION.SDK_INT < Build.VERSION_CODES.S || context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
 
-    fun reschedule(context: Context, settings: UserSettings, now: Instant = Instant.now()) {
-        cancelAll(context, LocalDate.now())
+    /** [clock] is only replaced by tests, so alarms can be planned for any moment without waiting. */
+    fun reschedule(context: Context, settings: UserSettings, clock: Clock = Clock.systemDefaultZone()) {
+        cancelAll(context, LocalDate.now(clock))
         val place = settings.place ?: return
         val prayerSettings = settings.prayerSettings() ?: return
-        AlarmPlanner.plan(now, ZoneId.of(place.zoneId), settings.alerts) { PrayerCalculator.timesFor(it, prayerSettings) }
+        AlarmPlanner.plan(clock.instant(), ZoneId.of(place.zoneId), settings.alerts) { PrayerCalculator.timesFor(it, prayerSettings) }
             .forEach { set(context, it.id, it.prayer, it.time.toEpochMilli()) }
     }
 
-    fun test(context: Context) {
-        set(context, TEST_ALARM_ID, Prayer.FAJR, System.currentTimeMillis() + TEST_DELAY_MS)
+    fun test(context: Context, clock: Clock = Clock.systemDefaultZone()) {
+        set(context, TEST_ALARM_ID, Prayer.FAJR, clock.millis() + TEST_DELAY_MS)
     }
 
     private fun set(context: Context, id: Int, prayer: Prayer, atMillis: Long) {

@@ -48,3 +48,25 @@
 | App language | Follows the phone (English, Hindi); no in-app language switch yet. Later: per-app language | Needs an extra library below Android 13 |
 | Theme | Follows the phone until the user picks Light or Dark in More | Plan: device first, then user choice |
 | Screenshot tests | Compose assertions on the emulator (colour, clipping, RTL, touch size), not golden images; Paparazzi not added | Paparazzi with AGP 9.4 and compileSdk 37 is unverified |
+
+## 2026-12-16 (role split: Claude builds, Antigravity tests)
+| Topic | Decision | Why |
+| --- | --- | --- |
+| Roles | Claude builds and fixes; Antigravity writes and runs every test and gives `ANTIGRAVITY_REPORT.md`; the owner carries `brief.md` and the report between them | Owner's addendum |
+| "Done" | A feature is done only when Antigravity's report shows its release-gate rows as PASS. The roadmap's old "Done = CI passed" is replaced for new work | Addendum wins over the roadmap |
+| Old tests | Tests of roadmap items 1, 6 and 7 belong to Antigravity. Claude does not edit them. If a change could break one, `brief.md` section 7 says so | Owner decision |
+| CI | Claude reads only the Build step of GitHub Actions to fix compile errors. Test and lint results come from the Antigravity report | Owner decision |
+| ECC | Installed by the owner on his machine. Testing parts stay off: `tdd-workflow`, `tdd-guide`, `/kotlin-test`, `kotlin-testing`, `verification-loop`, `/security-scan` runs. `silent-failure-hunter` stays on | Owner decision |
+| Antigravity input | UNVERIFIED how it takes input. `brief.md` is plain markdown; the owner pastes or attaches it | Addendum rule: do not invent its features |
+| Juz data | 29 of 30 starts agree between Wikipedia and alquran.cloud. Juz 14 differs: alquran.cloud and myislam.org say 15:1, Wikipedia says 15:2. **15:1 kept, owner to decide.** The numbers are typed by hand; no data file was copied. Licence of the sources UNVERIFIED | Rule: do not guess |
+| Tafsir | Keys `hindi_mokhtasar` and `urdu_saadi` come from PLAN.md and are UNVERIFIED (the live list could not be read from the workspace). The menu item shows only when the language's source list contains the key. English has no tafsir key | Wrong key must hide the item, not show a wrong text |
+| Reader menu | Tap selects an ayah and shows ⋮. Long-press opens the same menu. Bookmark and Share come first. TalkBack gets the same actions as custom actions | PLAN.md: long-press shortcut, nothing depends on a gesture alone |
+| Text size | Arabic 20-44 sp (default 28), translation 14-24 sp (default 16); line height 1.8 and 1.5. Line spacing and theme in the sheet are not built (theme is in More) | PLAN.md reader settings |
+| Test tags | New tags follow `screen_element`. `surah-N` keeps its old name | An existing test uses it |
+| Clock | `PrayerAlarms.reschedule` and `test` take a `Clock` (default: system). The old `now: Instant` parameter is gone; no caller used it. `MainActivity` still uses `Instant.now()` for the UI clock | Testable alarms without waiting |
+
+## Later (scope freeze)
+- First 3 days hint for the long-press shortcut (needs a first-run date in the store).
+- Line spacing setting in the reader.
+- Show a tafsir for several ayahs at once, and a tafsir language chooser.
+

@@ -22,7 +22,8 @@ object QuranIndex {
         5, 4, 5, 6
     )
 
-    // UNVERIFIED: to be cross-checked against two sources (docs/UNTESTED.md).
+    // Cross-checked 2026-12-16 against Wikipedia "Juz'" and alquran.cloud/juzs: juz 1-13 and 15-30 agree.
+    // Juz 14 is DISPUTED: alquran.cloud and myislam.org say 15:1, Wikipedia says 15:2. 15:1 is kept (docs/DECISIONS.md).
     private val juzStarts = listOf(
         1 to 1, 2 to 142, 2 to 253, 3 to 93, 4 to 24, 4 to 148, 5 to 82, 6 to 111, 7 to 88, 8 to 41,
         9 to 93, 11 to 6, 12 to 53, 15 to 1, 17 to 1, 18 to 75, 21 to 1, 23 to 1, 25 to 21, 27 to 56,

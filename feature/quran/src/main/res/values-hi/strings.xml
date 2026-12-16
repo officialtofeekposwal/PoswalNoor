@@ -14,4 +14,17 @@
     <string name="loading">लोड हो रहा है…</string>
     <string name="load_failed">लोड नहीं हुआ। इंटरनेट जाँचें।</string>
     <string name="retry">दोबारा कोशिश करें</string>
+    <string name="juz">पारा</string>
+    <string name="juz_number">पारा %1$d</string>
+    <string name="juz_starts">%1$s %2$d:%3$d से शुरू</string>
+    <string name="more_options">और विकल्प</string>
+    <string name="copy">कॉपी करें</string>
+    <string name="copied">कॉपी हो गया</string>
+    <string name="tafsir">तफ़्सीर</string>
+    <string name="tafsir_title">%1$d:%2$d की तफ़्सीर</string>
+    <string name="text_size">अक्षर का आकार</string>
+    <string name="arabic_size">अरबी: %1$d sp</string>
+    <string name="translation_size">अनुवाद: %1$d sp</string>
+    <string name="done">हो गया</string>
+    <string name="ayah_description">%1$s, आयत %2$d</string>
 </resources>

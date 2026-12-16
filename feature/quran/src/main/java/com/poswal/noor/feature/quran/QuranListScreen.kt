@@ -3,12 +3,14 @@ package com.poswal.noor.feature.quran
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -29,17 +31,35 @@ fun QuranListScreen(
     reading: Reading,
     onOpen: (AyahRef) -> Unit,
     onChooseTranslation: () -> Unit,
+    showJuz: Boolean,
+    onShowJuz: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(modifier = modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         item {
             Column {
                 Heading(stringResource(R.string.quran))
-                TextButton(onClick = onChooseTranslation) {
+                TextButton(onClick = onChooseTranslation, modifier = Modifier.testTag("quran_chooseTranslation")) {
                     Text(reading.translation?.title ?: stringResource(R.string.choose_translation))
                 }
                 reading.lastRead?.let { ref ->
-                    TextButton(onClick = { onOpen(ref) }) { Text(stringResource(R.string.continue_reading, ref.surah, ref.ayah)) }
+                    TextButton(onClick = { onOpen(ref) }, modifier = Modifier.testTag("quran_continueReading")) {
+                        Text(stringResource(R.string.continue_reading, ref.surah, ref.ayah))
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FilterChip(
+                        selected = !showJuz,
+                        onClick = { onShowJuz(false) },
+                        label = { Text(stringResource(R.string.surahs)) },
+                        modifier = Modifier.testTag("quran_tab_surahs")
+                    )
+                    FilterChip(
+                        selected = showJuz,
+                        onClick = { onShowJuz(true) },
+                        label = { Text(stringResource(R.string.juz)) },
+                        modifier = Modifier.testTag("quran_tab_juz")
+                    )
                 }
             }
         }
@@ -49,13 +69,26 @@ fun QuranListScreen(
                 Entry("${surahName(names, ref.surah)} ${ref.surah}:${ref.ayah}", null, Modifier) { onOpen(ref) }
             }
         }
-        item { Heading(stringResource(R.string.surahs)) }
-        items((1..QuranIndex.SURAH_COUNT).toList(), key = { it }) { surah ->
-            Entry(
-                title = "$surah. ${surahName(names, surah)}",
-                detail = stringResource(R.string.ayah_count, QuranIndex.ayahCount(surah)),
-                modifier = Modifier.testTag("surah-$surah")
-            ) { onOpen(AyahRef(surah, 1)) }
+        if (showJuz) {
+            item { Heading(stringResource(R.string.juz)) }
+            items((1..QuranIndex.JUZ_COUNT).toList(), key = { "juz-$it" }) { juz ->
+                val start = QuranIndex.juzStart(juz)
+                Entry(
+                    title = stringResource(R.string.juz_number, juz),
+                    detail = stringResource(R.string.juz_starts, surahName(names, start.surah), start.surah, start.ayah),
+                    modifier = Modifier.testTag("quran_juz_$juz")
+                ) { onOpen(start) }
+            }
+        } else {
+            item { Heading(stringResource(R.string.surahs)) }
+            // The tag "surah-N" is older than the naming scheme and is used by an existing test; do not rename it.
+            items((1..QuranIndex.SURAH_COUNT).toList(), key = { it }) { surah ->
+                Entry(
+                    title = "$surah. ${surahName(names, surah)}",
+                    detail = stringResource(R.string.ayah_count, QuranIndex.ayahCount(surah)),
+                    modifier = Modifier.testTag("surah-$surah")
+                ) { onOpen(AyahRef(surah, 1)) }
+            }
         }
     }
 }

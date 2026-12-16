@@ -1,6 +1,6 @@
 # Roadmap
 
-Most important first. "Done" means build, lint, unit tests and emulator tests passed in CI (branch `claude/v1-app`).
+Most important first. "Done" for items 1-8 means build, lint, unit tests and emulator tests passed in CI (branch `claude/v1-app`). From item 9 on, "Done" means the release-gate rows are PASS in `ANTIGRAVITY_REPORT.md`.
 
 | # | Item | Release | State |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ Most important first. "Done" means build, lint, unit tests and emulator tests pa
 | 6 | Published-timetable tests (Delhi, London, Riyadh; 3 min tolerance) | v1.0 | Done (Makkah and official tables still missing) |
 | 7 | Light/Dark, 200% font, RTL and touch-size render tests (Home only) | v1.0 | Done (no golden images, no real TalkBack run, other screens not covered) |
 | 8 | Welcome screen, alert prompt, More screen (theme, sources, privacy, remove location) | v1.0 | Done (in-app language switch later) |
-| 9 | Juz list (check juz data first), tafsir, reader font sizes, copy, long-press menu | v1.0 | Not started |
+| 9 | Juz list (check juz data first), tafsir, reader font sizes, copy, long-press menu | v1.0 | Built, not tested (2026-12-16). Waiting for Antigravity report |
 | 10 | Offline download (WorkManager), notes, search (Room), daily ayah on Home | v1.0 | Not started |
 | 11 | Starter bundle and Cloudflare Worker proxy | v1.0 | Needs the owner: terms and deployment |
 | 12 | Hadith, Duas, Tasbih, Qibla, widgets | v1.1 | Not started |
@@ -20,4 +20,4 @@ Most important first. "Done" means build, lint, unit tests and emulator tests pa
 
 ## Start here next time
 Branch `claude/v1-app`. Android cannot be built in the cloud workspace, so push and read GitHub Actions.
-Start with item 9. Pushing was approved by the owner on 2026-12-15 for this branch; `main` is unchanged.
+Item 9 is built; fix what `ANTIGRAVITY_REPORT.md` lists, then start item 10. Pushing was approved by the owner on 2026-12-15 for this branch; `main` is unchanged.

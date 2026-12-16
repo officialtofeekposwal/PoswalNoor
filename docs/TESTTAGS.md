@@ -1,0 +1,38 @@
+# Test tags
+
+Naming: `screen_element`, plus `_N` for repeated items (N = number). Every tag is set with `Modifier.testTag`.
+Icons and buttons without visible text also have a `contentDescription` (it is what TalkBack reads).
+
+## Quran list (`QuranListScreen.kt`)
+| Tag | What |
+| --- | --- |
+| `quran_tab_surahs` | Chip: show the surah list |
+| `quran_tab_juz` | Chip: show the juz list |
+| `quran_chooseTranslation` | Button with the chosen translation's title |
+| `quran_continueReading` | Button "Continue from S:A" (only when a last position exists) |
+| `surah-N` | Surah row, N = 1..114. Old name, kept because an existing test uses it |
+| `quran_juz_N` | Juz row, N = 1..30. Opens the surah at the juz start ayah |
+
+## Reader (`ReaderScreen.kt`)
+| Tag | What |
+| --- | --- |
+| `reader_back` | Back button |
+| `reader_textSize` | Opens the text size dialog |
+| `reader_ayah_N` | Ayah card, N = ayah number. Tap selects, long-press opens the menu |
+| `reader_menu_N` | The ⋮ button, only on the selected ayah. contentDescription "More options" |
+| `reader_action_bookmark`, `reader_action_share`, `reader_action_copy`, `reader_action_tafsir` | Menu items. Tafsir exists only when the language has a tafsir in the source list |
+| `reader_fontDialog` | The text size dialog |
+| `reader_arabicSlider`, `reader_translationSlider` | Sliders (Arabic 20-44 sp, translation 14-24 sp) |
+| `reader_fontDone` | Closes the dialog and saves the sizes |
+
+TalkBack: each ayah card also offers the same four actions as custom accessibility actions (no action needs a gesture).
+
+## Tafsir dialog (`QuranTab.kt`)
+| Tag | What |
+| --- | --- |
+| `tafsir_dialog` | The dialog |
+| `tafsir_text` | The tafsir text of one ayah, as received |
+| `tafsir_close` | Close button |
+
+## Not yet tagged
+Home, Prayer times, Settings, Location, Welcome and More screens were written before this scheme. Older tests find them by text.

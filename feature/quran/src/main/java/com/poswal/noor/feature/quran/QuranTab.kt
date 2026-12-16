@@ -1,7 +1,11 @@
 package com.poswal.noor.feature.quran
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -9,6 +13,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,12 +34,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.dp
 import com.poswal.noor.core.data.QuranRepository
 import com.poswal.noor.core.data.Reading
 import com.poswal.noor.core.data.ReadingStore
+import com.poswal.noor.core.design.SourceLine
+import com.poswal.noor.core.model.AyahRef
 import com.poswal.noor.core.model.ShareText
+import com.poswal.noor.core.model.Translation
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.launch
@@ -62,6 +75,7 @@ private fun <T> load(vararg keys: Any?, block: suspend () -> T): Load<T> = produ
 @Composable
 fun QuranTab(modifier: Modifier = Modifier) {
     val context = LocalContext.current
+    val copiedLabel = stringResource(R.string.copied)
     val scope = rememberCoroutineScope()
     val repository = remember { QuranRepository(File(context.filesDir, "quran")) }
     val store = remember { ReadingStore(context) }
@@ -75,11 +89,17 @@ fun QuranTab(modifier: Modifier = Modifier) {
     var choosing by rememberSaveable { mutableStateOf(false) }
     var chooserLanguage by rememberSaveable { mutableStateOf(language) }
     var attempt by rememberSaveable { mutableStateOf(0) }
+    var showJuz by rememberSaveable { mutableStateOf(false) }
+    var tafsirSurah by rememberSaveable { mutableStateOf(0) }
+    var tafsirAyah by rememberSaveable { mutableStateOf(1) }
 
     BackHandler(enabled = choosing || openSurah != 0) { if (choosing) choosing = false else openSurah = 0 }
 
     val names = load(language, attempt) { repository.surahNames(language) }
     val surahNames = (names as? Load.Done)?.value.orEmpty()
+
+    // Null while loading, when offline without a cache, or when the language has no tafsir: the menu item stays hidden.
+    val tafsirSource = (load(language, attempt) { repository.tafsir(language) } as? Load.Done)?.value
 
     // First visit: take the first translation the source lists for the phone's language.
     var firstChoiceFailed by remember { mutableStateOf(false) }
@@ -128,12 +148,24 @@ fun QuranTab(modifier: Modifier = Modifier) {
                 openAyah = it.ayah
             },
             onChooseTranslation = { choosing = true },
+            showJuz = showJuz,
+            onShowJuz = { showJuz = it },
             modifier = modifier
         )
         else -> {
             val surah = openSurah
             val ayahs = if (translation == null) Load.Busy else load(translation, surah, attempt) { repository.surah(translation, surah) }
             if (ayahs is Load.Done && translation != null) {
+                val openTafsir: (AyahRef) -> Unit = { ref ->
+                    tafsirSurah = ref.surah
+                    tafsirAyah = ref.ayah
+                }
+                val actions = AyahActions(
+                    onBookmark = { scope.launch { store.toggleBookmark(it) } },
+                    onShare = { ref, ayah -> context.share(ShareText.ayah(ref, ayah, shareSource(translation))) },
+                    onCopy = { ref, ayah -> context.copyText(ShareText.ayah(ref, ayah, shareSource(translation)), copiedLabel) },
+                    onTafsir = openTafsir.takeIf { tafsirSource != null }
+                )
                 ReaderScreen(
                     title = surahName(surahNames, surah),
                     surah = surah,
@@ -141,12 +173,13 @@ fun QuranTab(modifier: Modifier = Modifier) {
                     ayahs = ayahs.value,
                     translation = translation,
                     bookmarks = reading.bookmarks,
+                    savedFont = reading.font,
+                    actions = actions,
+                    onFontSaved = { scope.launch { store.setFont(it) } },
                     onPosition = {
                         openAyah = it.ayah
                         scope.launch { store.setLastRead(it) }
                     },
-                    onBookmark = { scope.launch { store.toggleBookmark(it) } },
-                    onShare = { ref, ayah -> context.share(ShareText.ayah(ref, ayah, shareSource(translation))) },
                     onBack = { openSurah = 0 },
                     modifier = modifier
                 )
@@ -166,6 +199,10 @@ fun QuranTab(modifier: Modifier = Modifier) {
             }
         }
     }
+
+    if (tafsirSurah != 0 && tafsirSource != null) {
+        TafsirDialog(repository, tafsirSource, tafsirSurah, tafsirAyah) { tafsirSurah = 0 }
+    }
 }
 
 @Composable
@@ -176,7 +213,48 @@ private fun Retry(onRetry: () -> Unit) {
     }
 }
 
+private fun Context.copyText(text: String, confirmation: String) {
+    getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("ayah", text))
+    // Android 13 and newer show their own "copied" confirmation.
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) Toast.makeText(this, confirmation, Toast.LENGTH_SHORT).show()
+}
+
 private fun Context.share(text: String) {
     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
     startActivity(Intent.createChooser(send, null))
+}
+
+/** One ayah of the tafsir, shown exactly as received with its source line. */
+@Composable
+private fun TafsirDialog(repository: QuranRepository, source: Translation, surah: Int, ayah: Int, onClose: () -> Unit) {
+    var attempt by remember { mutableStateOf(0) }
+    val loaded = load(source, surah, attempt) { repository.surah(source, surah).firstOrNull { it.ayah == ayah } }
+    AlertDialog(
+        onDismissRequest = onClose,
+        modifier = Modifier.testTag("tafsir_dialog"),
+        title = { Text(stringResource(R.string.tafsir_title, surah, ayah)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                when (loaded) {
+                    Load.Busy -> Text(stringResource(R.string.loading))
+                    Load.Failed -> Retry { attempt++ }
+                    is Load.Done -> {
+                        val item = loaded.value
+                        if (item == null) {
+                            Text(stringResource(R.string.load_failed))
+                        } else {
+                            val direction = if (source.rightToLeft) TextDirection.Rtl else TextDirection.Ltr
+                            val style = MaterialTheme.typography.bodyLarge.copy(textDirection = direction, textAlign = TextAlign.Start)
+                            Text(text = item.translation, modifier = Modifier.testTag("tafsir_text"), style = style)
+                            if (item.footnotes.isNotBlank()) Text(text = item.footnotes, style = style)
+                            SourceLine(publisher = "QuranEnc.com", title = source.title, version = source.version)
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onClose, modifier = Modifier.testTag("tafsir_close")) { Text(stringResource(R.string.done)) }
+        }
+    )
 }

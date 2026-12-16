@@ -2,6 +2,7 @@ package com.poswal.noor.core.data
 
 import com.poswal.noor.core.model.AyahText
 import com.poswal.noor.core.model.SurahIntegrity
+import com.poswal.noor.core.model.TafsirSources
 import com.poswal.noor.core.model.Translation
 import com.poswal.noor.core.network.QuranEncApi
 import com.poswal.noor.core.network.QuranEncParser
@@ -26,6 +27,12 @@ class QuranRepository(
         cached("translations_$language.json", QuranEncApi.translationsUrl(language), REFRESH_AFTER_MS) { json ->
             QuranEncParser.translations(json).ifEmpty { throw IOException("No translations") }
         }
+    }
+
+    /** The tafsir for a language, only if the source list itself contains its key. Null means: hide the menu item. */
+    suspend fun tafsir(language: String): Translation? {
+        val key = TafsirSources.keyFor(language) ?: return null
+        return translations(language).firstOrNull { it.key == key }
     }
 
     suspend fun surah(translation: Translation, surah: Int): List<AyahText> = withContext(Dispatchers.IO) {

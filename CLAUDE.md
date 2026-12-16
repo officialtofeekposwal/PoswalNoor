@@ -25,4 +25,14 @@ The owner writes Hinglish; reply in simple Hinglish, code and commit messages in
 - Ask before adding a dependency outside the plan's list.
 
 ## Done means
-Clean-clone build, tests, lint, Light and Dark screenshot tests, TalkBack labels, 200% font scale, RTL for Arabic/Urdu, release-gate rows updated.
+Clean-clone build, tests, lint, Light and Dark screenshot tests, TalkBack labels, 200% font scale, RTL for Arabic/Urdu, release-gate rows updated. These are checked by Antigravity, not by Claude (see Roles).
+
+## Roles (since 2026-12-16)
+- Claude builds and fixes. Claude never runs or writes tests, lint, benchmarks or emulator runs, and never says "works" or "passes": only "built, not tested".
+- Antigravity writes and runs all tests and returns `ANTIGRAVITY_REPORT.md`. The owner carries `brief.md` and the report between them.
+- Tests of roadmap items 1, 6 and 7 belong to Antigravity: do not edit them; list possible breakage in `brief.md` section 7.
+- Every interactive element gets a `testTag` (`screen_element`) and is listed in `docs/TESTTAGS.md`. Icons and buttons get a `contentDescription`.
+- Logic stays out of composables. Time comes from an injected `Clock`.
+- Forbidden ECC parts: `tdd-workflow`, `tdd-guide`, `/kotlin-test`, `kotlin-testing`, `verification-loop`, `/security-scan` runs.
+- Phase end: write `brief.md` (format in the owner's addendum), keep the old one in `docs/briefs/`.
+
