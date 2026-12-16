@@ -29,6 +29,15 @@ private const val CHANNEL = "prayer_alerts"
 private const val TEST_ALARM_ID = 1
 private const val TEST_DELAY_MS = 10_000L
 
+/** The same actions as the receiver's intent filter in AndroidManifest.xml. Keep the two lists equal. */
+private val RESCHEDULE_ACTIONS = setOf(
+    Intent.ACTION_BOOT_COMPLETED,
+    Intent.ACTION_MY_PACKAGE_REPLACED,
+    Intent.ACTION_TIME_CHANGED,
+    Intent.ACTION_TIMEZONE_CHANGED,
+    AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED
+)
+
 /** Schedules the next 48 hours. Every run first clears its own earlier alarms, so it is safe to repeat. */
 object PrayerAlarms {
     fun canBeExact(context: Context): Boolean =
@@ -117,6 +126,7 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
 /** Restart, clock, time zone, app update and exact-alarm permission changes. */
 class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action !in RESCHEDULE_ACTIONS) return
         rescheduleInBackground(context)
     }
 }

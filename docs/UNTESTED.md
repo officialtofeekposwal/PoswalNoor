@@ -21,4 +21,4 @@
 | Copy to clipboard on Android 12 and older | A toast is shown there; not tried |
 | New Hindi strings (juz, tafsir, text size, menu) | Not reviewed by a second person |
 | Alarm `Clock` change | Built, not tested; same code paths as before with the system clock |
-
+| `RescheduleReceiver` ignores any action outside the five in the manifest | Built 2026-12-16 after the lint finding; not tested. Keep the code list and the manifest filter equal |
