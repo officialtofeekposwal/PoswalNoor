@@ -29,6 +29,25 @@ class ContrastTest {
     )
 
     @Test
+    fun selectedAyahCardOnSurfaceAndSourceLinePass() {
+        val lightOnSurface = ratio(LightOnBackground, LightSurfaceVariant)
+        val lightSourceLine = ratio(LightOnSurfaceSecondary, LightSurfaceVariant)
+        val darkOnSurface = ratio(DarkOnBackground, DarkSurfaceHigh)
+        val darkSourceLine = ratio(DarkOnSurfaceSecondary, DarkSurfaceHigh)
+        println(
+            "CONTRAST_MEASUREMENTS: lightOnSurface=$lightOnSurface, " +
+                "lightSourceLine=$lightSourceLine, darkOnSurface=$darkOnSurface, darkSourceLine=$darkSourceLine"
+        )
+        check(
+            4.5f,
+            LightOnBackground to LightSurfaceVariant,
+            LightOnSurfaceSecondary to LightSurfaceVariant,
+            DarkOnBackground to DarkSurfaceHigh,
+            DarkOnSurfaceSecondary to DarkSurfaceHigh
+        )
+    }
+
+    @Test
     fun outlinesPass() = check(
         3.0f,
         LightOutline to LightSurfaceVariant,

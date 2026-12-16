@@ -97,7 +97,7 @@ class AppFlowTest {
         compose.waitUntil(NETWORK_TIMEOUT_MS) {
             compose.onAllNodesWithText("QuranEnc.com", substring = true).fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithText("1:1").assertExists()
+        compose.onNodeWithText("1:1", useUnmergedTree = true).assertExists()
     }
 
     @Test
