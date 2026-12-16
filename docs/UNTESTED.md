@@ -16,9 +16,11 @@
 | City coordinates and country-to-method defaults | From memory. UNVERIFIED |
 | Hindi strings | Not reviewed by a second person |
 | Arabic search matching | Uthmani spellings may not match plain spelling; no search screen yet |
-| Juz list, Surah/Juz chips, reader menu, long-press, copy, text size dialog | Built 2026-12-16, not tested; no compiler run in the cloud workspace |
+| Juz list, Surah/Juz chips, reader menu, long-press, copy, text size dialog | Antigravity 2026-12-16: 3 UI tests pass on one API 34 emulator. Not checked: a real phone, TalkBack speech order, small screens |
 | Tafsir | Keys from the plan, UNVERIFIED. The shape of a tafsir response is unknown (the parser needs `arabic_text` and one row per ayah) |
 | Copy to clipboard on Android 12 and older | A toast is shown there; not tried |
 | New Hindi strings (juz, tafsir, text size, menu) | Not reviewed by a second person |
 | Alarm `Clock` change | Built, not tested; same code paths as before with the system clock |
-| `RescheduleReceiver` ignores any action outside the five in the manifest | Built 2026-12-16 after the lint finding; not tested. Keep the code list and the manifest filter equal |
+| `RescheduleReceiver` action filter | Unknown and null actions: 0 alarms (emulator test). The 5 real system actions cannot be sent by an app or shell on a normal emulator; the filter is checked only through `shouldReschedule` |
+| Cold start, scroll jank, cache load | Cold start measured only with `am start -W -S` on a 2.4 GB emulator, debug APK: 2144, 1150, 1073 ms (the first run is above 2000 ms). No Macrobenchmark module, no real low-end phone; jank and cache load not measured |
+| Hindi UI strings, tafsir keys | Unchanged: no second reader; live list not read |

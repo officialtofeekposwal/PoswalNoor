@@ -70,3 +70,9 @@
 - Line spacing setting in the reader.
 - Show a tafsir for several ayahs at once, and a tafsir language chooser.
 
+## 2026-12-16 (after Antigravity report 2)
+| Topic | Decision | Why |
+| --- | --- | --- |
+| Receiver check | The action filter is `shouldReschedule(action)`, an internal function | The 5 system actions cannot be sent in a test; the function can be called directly |
+| Macrobenchmark | Not scaffolded yet. Needs a `:benchmark` module and `androidx.benchmark:benchmark-macro-junit4` + UiAutomator (dependencies outside the list in CLAUDE.md). Waiting for the owner's yes and a real phone | Rule: ask before adding a dependency; emulator numbers do not count |
+

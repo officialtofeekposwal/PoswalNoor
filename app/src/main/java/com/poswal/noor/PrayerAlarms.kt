@@ -38,6 +38,9 @@ private val RESCHEDULE_ACTIONS = setOf(
     AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED
 )
 
+/** True only for the five system actions above; null and every other action are ignored. */
+internal fun shouldReschedule(action: String?): Boolean = action in RESCHEDULE_ACTIONS
+
 /** Schedules the next 48 hours. Every run first clears its own earlier alarms, so it is safe to repeat. */
 object PrayerAlarms {
     fun canBeExact(context: Context): Boolean =
@@ -126,7 +129,7 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
 /** Restart, clock, time zone, app update and exact-alarm permission changes. */
 class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action !in RESCHEDULE_ACTIONS) return
+        if (!shouldReschedule(intent.action)) return
         rescheduleInBackground(context)
     }
 }
