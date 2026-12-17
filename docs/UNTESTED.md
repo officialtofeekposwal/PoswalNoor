@@ -26,3 +26,5 @@
 | Hindi UI strings, tafsir keys | Unchanged: no second reader; live list not read |
 | Daily ayah card on Home | Antigravity 2026-12-17 (API 34 emulator, commit b3a0453): 3 UI tests pass (Ready, Retry on a missing translation, +1 day, Light/Dark, 200% font, Urdu RTL, long placeholder ayah, Share >= 48dp). NOT checked: fresh-install "choose a translation" line (DataStore carries over between tests), a real airplane-mode toggle, real-phone TalkBack, the real 2:282 text. Hindi strings not reviewed |
 | `DailyAyah` and `QuranIndex.ayahAt` | Unit tests pass (62 of 62 on 2026-12-17), including 6,236 different ayahs in 6,236 days |
+| Notes (Room `user.db`, KSP 2.3.16, Room 2.8.5), note dialog, note under the ayah | Built 2026-12-17, not tested. KSP with AGP 9.4 + Kotlin 2.5.0 is UNVERIFIED until the Build step passes. Schema JSON not committed yet. Hindi strings not reviewed |
+| Auto Backup of `user.db` | Not checked: the write-ahead log (`user.db-wal`) may not be copied |

@@ -27,4 +27,12 @@
     <string name="translation_size">Translation: %1$d sp</string>
     <string name="done">Done</string>
     <string name="ayah_description">%1$s, ayah %2$d</string>
+    <string name="note_add">Add note</string>
+    <string name="note_edit">Edit note</string>
+    <string name="note_title">Note for %1$d:%2$d</string>
+    <string name="note_hint">Your note</string>
+    <string name="note_save">Save</string>
+    <string name="note_delete">Delete note</string>
+    <string name="note_cancel">Cancel</string>
+    <string name="note_label">Note: %1$s</string>
 </resources>

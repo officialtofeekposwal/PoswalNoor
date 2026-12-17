@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.poswal.noor.core.data.QuranRepository
 import com.poswal.noor.core.data.Reading
 import com.poswal.noor.core.data.ReadingStore
+import com.poswal.noor.core.data.RoomNoteStore
 import com.poswal.noor.core.design.SourceLine
 import com.poswal.noor.core.model.AyahRef
 import com.poswal.noor.core.model.ShareText
@@ -78,6 +79,7 @@ fun QuranTab(modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
     val repository = remember { QuranRepository(QuranRepository.cacheDir(context.filesDir)) }
     val store = remember { ReadingStore(context) }
+    val noteStore = remember { RoomNoteStore.create(context) }
     val reading: Reading = remember(store) { store.reading }.collectAsState(initial = null).value ?: return
 
     val deviceLanguage = LocalConfiguration.current.locales[0].language
@@ -91,11 +93,14 @@ fun QuranTab(modifier: Modifier = Modifier) {
     var showJuz by rememberSaveable { mutableStateOf(false) }
     var tafsirSurah by rememberSaveable { mutableStateOf(0) }
     var tafsirAyah by rememberSaveable { mutableStateOf(1) }
+    var noteSurah by rememberSaveable { mutableStateOf(0) }
+    var noteAyah by rememberSaveable { mutableStateOf(1) }
 
     BackHandler(enabled = choosing || openSurah != 0) { if (choosing) choosing = false else openSurah = 0 }
 
     val names = load(language, attempt) { repository.surahNames(language) }
     val surahNames = (names as? Load.Done)?.value.orEmpty()
+    val notes = remember(noteStore, openSurah) { noteStore.observeSurah(openSurah) }.collectAsState(initial = emptyMap()).value
 
     // Null while loading, when offline without a cache, or when the language has no tafsir: the menu item stays hidden.
     val tafsirSource = (load(language, attempt) { repository.tafsir(language) } as? Load.Done)?.value
@@ -163,7 +168,11 @@ fun QuranTab(modifier: Modifier = Modifier) {
                     onBookmark = { scope.launch { store.toggleBookmark(it) } },
                     onShare = { ref, ayah -> context.share(ShareText.ayah(ref, ayah, shareSource(translation))) },
                     onCopy = { ref, ayah -> context.copyText(ShareText.ayah(ref, ayah, shareSource(translation)), copiedLabel) },
-                    onTafsir = openTafsir.takeIf { tafsirSource != null }
+                    onTafsir = openTafsir.takeIf { tafsirSource != null },
+                    onNote = { ref ->
+                        noteSurah = ref.surah
+                        noteAyah = ref.ayah
+                    }
                 )
                 ReaderScreen(
                     title = surahName(surahNames, surah),
@@ -180,7 +189,8 @@ fun QuranTab(modifier: Modifier = Modifier) {
                         scope.launch { store.setLastRead(it) }
                     },
                     onBack = { openSurah = 0 },
-                    modifier = modifier
+                    modifier = modifier,
+                    notes = notes
                 )
             } else {
                 Column(
@@ -201,6 +211,20 @@ fun QuranTab(modifier: Modifier = Modifier) {
 
     if (tafsirSurah != 0 && tafsirSource != null) {
         TafsirDialog(repository, tafsirSource, tafsirSurah, tafsirAyah) { tafsirSurah = 0 }
+    }
+
+    if (noteSurah != 0 && noteSurah == openSurah) {
+        val ref = AyahRef(noteSurah, noteAyah)
+        val existing = notes[noteAyah]?.text.orEmpty()
+        val saveNote: (String) -> Unit = { text ->
+            scope.launch { noteStore.save(ref, text) }
+            noteSurah = 0
+        }
+        val deleteNote: () -> Unit = {
+            scope.launch { noteStore.delete(ref) }
+            noteSurah = 0
+        }
+        NoteDialog(ref, existing, saveNote, deleteNote.takeIf { existing.isNotEmpty() }) { noteSurah = 0 }
     }
 }
 

@@ -27,4 +27,12 @@
     <string name="translation_size">अनुवाद: %1$d sp</string>
     <string name="done">हो गया</string>
     <string name="ayah_description">%1$s, आयत %2$d</string>
+    <string name="note_add">नोट जोड़ें</string>
+    <string name="note_edit">नोट बदलें</string>
+    <string name="note_title">%1$d:%2$d के लिए नोट</string>
+    <string name="note_hint">आपका नोट</string>
+    <string name="note_save">सेव करें</string>
+    <string name="note_delete">नोट हटाएँ</string>
+    <string name="note_cancel">रद्द करें</string>
+    <string name="note_label">नोट: %1$s</string>
 </resources>

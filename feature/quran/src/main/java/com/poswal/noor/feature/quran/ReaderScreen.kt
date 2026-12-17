@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.sp
 import com.poswal.noor.core.design.SourceLine
 import com.poswal.noor.core.model.AyahRef
 import com.poswal.noor.core.model.AyahText
+import com.poswal.noor.core.model.Note
 import com.poswal.noor.core.model.ReaderFont
 import com.poswal.noor.core.model.ShareText
 import com.poswal.noor.core.model.Translation
@@ -64,7 +65,9 @@ class AyahActions(
     val onShare: (AyahRef, AyahText) -> Unit,
     val onCopy: (AyahRef, AyahText) -> Unit,
     /** Null when the language has no tafsir: the menu item is then hidden. */
-    val onTafsir: ((AyahRef) -> Unit)?
+    val onTafsir: ((AyahRef) -> Unit)?,
+    /** Null hides the note item. */
+    val onNote: ((AyahRef) -> Unit)? = null
 )
 
 /** Text is shown exactly as received. Every card carries its source. */
@@ -81,7 +84,8 @@ fun ReaderScreen(
     onFontSaved: (ReaderFont) -> Unit,
     onPosition: (AyahRef) -> Unit,
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    notes: Map<Int, Note> = emptyMap()
 ) {
     val list = rememberLazyListState(initialFirstVisibleItemIndex = (startAyah - 1).coerceIn(0, ayahs.lastIndex))
     LaunchedEffect(list, surah) {
@@ -110,6 +114,7 @@ fun ReaderScreen(
                     translation = translation,
                     font = font,
                     bookmarked = ref in bookmarks,
+                    note = notes[ayah.ayah],
                     selected = selected == ayah.ayah,
                     menuOpen = menuAyah == ayah.ayah,
                     actions = actions,
@@ -140,6 +145,7 @@ private fun AyahCard(
     translation: Translation,
     font: ReaderFont,
     bookmarked: Boolean,
+    note: Note?,
     selected: Boolean,
     menuOpen: Boolean,
     actions: AyahActions,
@@ -149,6 +155,7 @@ private fun AyahCard(
 ) {
     val haptic = LocalHapticFeedback.current
     val bookmarkLabel = stringResource(if (bookmarked) R.string.remove_bookmark else R.string.bookmark)
+    val noteLabel = stringResource(if (note == null) R.string.note_add else R.string.note_edit)
     val shareLabel = stringResource(R.string.share)
     val copyLabel = stringResource(R.string.copy)
     val tafsirLabel = stringResource(R.string.tafsir)
@@ -173,6 +180,14 @@ private fun AyahCard(
                 true
             }
         )
+        actions.onNote?.let { openNote ->
+            add(
+                CustomAccessibilityAction(noteLabel) {
+                    openNote(ref)
+                    true
+                }
+            )
+        }
         actions.onTafsir?.let { openTafsir ->
             add(
                 CustomAccessibilityAction(tafsirLabel) {
@@ -210,6 +225,7 @@ private fun AyahCard(
                         ref = ref,
                         ayah = ayah,
                         bookmarkLabel = bookmarkLabel,
+                        noteLabel = noteLabel,
                         open = menuOpen,
                         actions = actions,
                         onOpen = onOpenMenu,
@@ -247,6 +263,13 @@ private fun AyahCard(
                 )
             }
             SourceLine(publisher = PUBLISHER, title = translation.title, version = translation.version)
+            if (note != null) {
+                Text(
+                    text = stringResource(R.string.note_label, note.text),
+                    modifier = Modifier.fillMaxWidth().testTag("reader_note_${ref.ayah}"),
+                    style = MaterialTheme.typography.bodyMedium.copy(textDirection = TextDirection.Content, textAlign = TextAlign.Start)
+                )
+            }
         }
     }
 }
@@ -256,6 +279,7 @@ private fun AyahMenu(
     ref: AyahRef,
     ayah: AyahText,
     bookmarkLabel: String,
+    noteLabel: String,
     open: Boolean,
     actions: AyahActions,
     onOpen: () -> Unit,
@@ -273,6 +297,9 @@ private fun AyahMenu(
             MenuEntry(bookmarkLabel, "reader_action_bookmark", onClose) { actions.onBookmark(ref) }
             MenuEntry(stringResource(R.string.share), "reader_action_share", onClose) { actions.onShare(ref, ayah) }
             MenuEntry(stringResource(R.string.copy), "reader_action_copy", onClose) { actions.onCopy(ref, ayah) }
+            actions.onNote?.let { openNote ->
+                MenuEntry(noteLabel, "reader_action_note", onClose) { openNote(ref) }
+            }
             actions.onTafsir?.let { openTafsir ->
                 MenuEntry(stringResource(R.string.tafsir), "reader_action_tafsir", onClose) { openTafsir(ref) }
             }

@@ -25,7 +25,19 @@ Icons and buttons without visible text also have a `contentDescription` (it is w
 | `reader_arabicSlider`, `reader_translationSlider` | Sliders (Arabic 20-44 sp, translation 14-24 sp) |
 | `reader_fontDone` | Closes the dialog and saves the sizes |
 
-TalkBack: each ayah card also offers the same four actions as custom accessibility actions (no action needs a gesture).
+| `reader_action_note` | Menu item "Add note" or "Edit note" |
+| `reader_note_N` | The note text under ayah N (only when a note exists) |
+
+TalkBack: each ayah card also offers the same actions as custom accessibility actions (no action needs a gesture).
+
+## Note dialog (`NoteDialog.kt`)
+| Tag | What |
+| --- | --- |
+| `note_dialog` | The dialog |
+| `note_input` | Text field (at most 2,000 characters; a counter shows the length) |
+| `note_save` | Save. A blank text deletes the note |
+| `note_delete` | Delete note (only when a note exists) |
+| `note_cancel` | Cancel |
 
 ## Tafsir dialog (`QuranTab.kt`)
 | Tag | What |

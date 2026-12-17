@@ -98,3 +98,23 @@
 | KSP | UNVERIFIED for Kotlin 2.5.0 + AGP 9.4.0 (built-in Kotlin). A maintainer says KSP 2.3.1 works with AGP 9.0; one third-party page lists 2.3.12 as newer. Whether the plugin works with built-in Kotlin was not stated. Only the CI Build step can settle it | github.com/google/ksp/issues/2615 |
 | FTS5 | UNVERIFIED how Room 2.8 or Room 3 declares FTS5 and whether the phone's own SQLite has it on API 24-33. Plan wants FTS5 per language | not checked |
 
+## 2026-12-17 (item 10, slice 2: notes, with Room)
+Owner chose: Room 2.8.5, and adding the KSP plugin.
+
+| Topic | Decision | Why |
+| --- | --- | --- |
+| Versions | Room 2.8.5, KSP 2.3.16 (latest on 2026-12-16; its notes mention AGP built-in Kotlin fixes and a minimum Kotlin Gradle Plugin 2.2.10). **UNVERIFIED** with AGP 9.4.0 + Kotlin 2.5.0 until the CI Build step passes | Owner's choice; only a build settles it |
+| KSP | New dependency outside the plan's list, approved by the owner (needed by Room's compiler) | Rule: ask before adding |
+| WorkManager | Not added yet (needed only for offline download, slice 4) | One slice at a time |
+| `user.db` | Room database `UserDatabase`, file name `user.db` (already in `backup_rules.xml` and `data_extraction_rules.xml`). Version 1, one table `note`. Schema JSON is exported to `core/database/schemas/` and must be committed for later migration tests | PLAN.md: two databases, user data backed up |
+| Note key | Primary key is (kind, ref), e.g. ("quran", "2:255"), not a generated `id` as in PLAN.md. One note per ayah, replace on save | Natural key; simpler, no duplicate rows |
+| Note rules | Trimmed; blank text = delete; at most 2,000 characters (`NoteRules`) | Keep the table small and the dialog simple |
+| Bookmarks, progress | Stay in DataStore for now. Moving them into `user.db` is a later, separate step | Not needed for notes; avoids a data move |
+| Store | `NoteStore` interface, `RoomNoteStore` (real), `InMemoryNoteStore` (for development and tests only, never used by the app) | Testable without a device |
+| UI | "Add note / Edit note" in the ayah menu; the note is shown under the ayah card; dialog with delete | PLAN.md: notes in Quran, Saved screen later |
+| Reader API | `AyahActions.onNote` and `ReaderScreen(notes = ...)` have defaults, so existing callers still compile | Existing tests construct these |
+
+## Later (scope freeze), added 2026-12-17 (notes)
+- "Saved" screen in More listing bookmarks and notes, with export (Markdown, JSON) and "delete all".
+- Notes on hadith (after v1.1).
+- Backup: Room uses a write-ahead log, so recent notes may sit in `user.db-wal`; check what Auto Backup copies and checkpoint before backup.
