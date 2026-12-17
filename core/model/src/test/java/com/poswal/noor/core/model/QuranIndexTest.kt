@@ -39,6 +39,19 @@ class QuranIndexTest {
     }
 
     @Test
+    fun ayahAtCoversAllPositionsAndRejectsBounds() {
+        assertEquals(AyahRef(1, 1), QuranIndex.ayahAt(0))
+        assertEquals(AyahRef(1, 7), QuranIndex.ayahAt(6))
+        assertEquals(AyahRef(2, 1), QuranIndex.ayahAt(7))
+        assertEquals(AyahRef(114, 6), QuranIndex.ayahAt(QuranIndex.totalAyahs - 1))
+        assertThrows(IllegalArgumentException::class.java) { QuranIndex.ayahAt(-1) }
+        assertThrows(IllegalArgumentException::class.java) { QuranIndex.ayahAt(QuranIndex.totalAyahs) }
+        for (p in 0 until QuranIndex.totalAyahs) {
+            assertTrue("Invalid ref at $p", QuranIndex.isValid(QuranIndex.ayahAt(p)))
+        }
+    }
+
+    @Test
     fun rejectsWhatDoesNotExist() {
         assertFalse(QuranIndex.isValid(AyahRef(1, 8)))
         assertFalse(QuranIndex.isValid(AyahRef(115, 1)))
