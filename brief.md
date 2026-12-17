@@ -3,7 +3,7 @@
 Pehle briefs: `docs/briefs/`. Antigravity ki pichhli report: commit `b3a0453`, sab PASS (emulator). Open gates abhi bhi: Macrobenchmark real phone, real-phone TalkBack, Hindi review. Plain markdown.
 
 ## 1. Kya ho gaya (Done)
-Sab kuch: **BUILT, NOT TESTED** (Build step ka natija neeche likha hai).
+Sab kuch: **BUILT, NOT TESTED**. Sirf itna pata hai: GitHub Actions ka Build step commit `ee99ef5` par compile hua (KSP + Room ke saath). Test, lint, emulator ke results Claude ne nahi padhe.
 
 | Feature | Files | Status |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Sab kuch: **BUILT, NOT TESTED** (Build step ka natija neeche likha hai).
 - "Saved" screen (bookmarks + notes list, export, delete all) nahi bana: `docs/DECISIONS.md` "Later".
 - Bookmarks aur reading progress DataStore me hi hain, `user.db` me nahi gaye.
 - Schema JSON (`core/database/schemas/`) repo me nahi hai: pehli build isse banati hai.
-- **UNVERIFIED:** KSP 2.3.16 AGP 9.4.0 + Kotlin 2.5.0 ke saath; Auto Backup me `user.db-wal` ka copy hona; FTS5 ka tareeka; naye Hindi strings.
+- **UNVERIFIED:** Auto Backup me `user.db-wal` ka copy hona; FTS5 ka tareeka; naye Hindi strings.
 
 ## 3. Aage kya karenge (Next)
 - Slice 3: search (FTS5, Arabic harakat hata ke alag column, Hindi/Urdu tokenizer), phir slice 4: offline download (WorkManager 2.12.0, Wi-Fi only, resume). Rough 10-15 ghante (guess).
@@ -55,7 +55,7 @@ Commands sirf likhe hain; Claude ne chalaye nahi.
 - Release-gate rows: Functional (bookmarks/notes), Accessibility, Security aur privacy (data device par, koi naya permission nahi).
 
 ## 7. Known risks
-1. **Build/KSP (sabse bada):** KSP 2.3.16 + AGP 9.4.0 built-in Kotlin + Kotlin 2.5.0 ka combination verify nahi hua. Agar `:core:database:kspDebugKotlin` ya plugin resolve fail ho to pehle yahi.
+1. **KSP/Room:** Build step me compile ho gaya, lekin runtime par Room ka kaam (database banna, query, restart ke baad data) kisi ne nahi dekha. Release build (`assembleRelease`, R8) bhi CI ke Build step me nahi chala: Room aur R8 ke rules wahan dekhein.
 2. **Schema JSON** commit na ho to migration test baad me nahi ban sakte.
 3. **Purane tests:** `AyahActions` aur `ReaderScreen` ke naye parameters default wale hain, isliye `QuranJuzReaderTest` compile hona chahiye. `QuranTab` ab `RoomNoteStore.create` se Room kholta hai: pehli baar database banne me chhota delay ho sakta hai (cold start / reader khulna).
 4. **Room singleton:** `UserDatabase.get` ek hi instance deta hai; androidTest me in-memory DB alag banani hogi.

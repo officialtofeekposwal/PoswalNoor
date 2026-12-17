@@ -103,7 +103,7 @@ Owner chose: Room 2.8.5, and adding the KSP plugin.
 
 | Topic | Decision | Why |
 | --- | --- | --- |
-| Versions | Room 2.8.5, KSP 2.3.16 (latest on 2026-12-16; its notes mention AGP built-in Kotlin fixes and a minimum Kotlin Gradle Plugin 2.2.10). **UNVERIFIED** with AGP 9.4.0 + Kotlin 2.5.0 until the CI Build step passes | Owner's choice; only a build settles it |
+| Versions | Room 2.8.5, KSP 2.3.16 (latest on 2026-12-16; its notes mention AGP built-in Kotlin fixes and a minimum Kotlin Gradle Plugin 2.2.10). The CI Build step compiled with AGP 9.4.0 + Kotlin 2.5.0 on commit ee99ef5 (2026-12-17); nothing else is tested | Owner's choice; only a build settles it |
 | KSP | New dependency outside the plan's list, approved by the owner (needed by Room's compiler) | Rule: ask before adding |
 | WorkManager | Not added yet (needed only for offline download, slice 4) | One slice at a time |
 | `user.db` | Room database `UserDatabase`, file name `user.db` (already in `backup_rules.xml` and `data_extraction_rules.xml`). Version 1, one table `note`. Schema JSON is exported to `core/database/schemas/` and must be committed for later migration tests | PLAN.md: two databases, user data backed up |
