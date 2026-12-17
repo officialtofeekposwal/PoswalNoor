@@ -34,5 +34,16 @@ TalkBack: each ayah card also offers the same four actions as custom accessibili
 | `tafsir_text` | The tafsir text of one ayah, as received |
 | `tafsir_close` | Close button |
 
+## Home daily ayah (`DailyAyahCard.kt`)
+| Tag | What |
+| --- | --- |
+| `home_dailyAyah` | The card. Shown on Home below the prayer list |
+| `home_dailyAyahChoose` | One line shown when no translation is chosen yet |
+| `home_dailyAyahArabic`, `home_dailyAyahTranslation` | The ayah text, as received |
+| `home_dailyAyahShare` | Share button (shares the whole ayah with reference and source line) |
+| `home_dailyAyahRetry` | Retry, only after a failed load |
+
+The reference label "S:A" has contentDescription "Daily ayah, S:A".
+
 ## Not yet tagged
 Home, Prayer times, Settings, Location, Welcome and More screens were written before this scheme. Older tests find them by text.

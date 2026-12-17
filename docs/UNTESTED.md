@@ -12,7 +12,7 @@
 | All 114 surahs and 6236 ayahs from the live source | Only surah 1 is opened |
 | Translation chooser, bookmarks, share | No UI test yet |
 | Golden-image screenshot diffs, a real TalkBack run, Arabic/Urdu screens | Emulator tests check Home in Light/Dark, 200% font and RTL by assertions only; other screens are not covered |
-| Juz start positions | Checked 2026-12-16 against Wikipedia and alquran.cloud: 29 agree, juz 14 differs (15:1 or 15:2). No test of the juz list screen yet |
+| Juz start positions | Checked 2026-12-16 against Wikipedia and alquran.cloud: 29 agree, juz 14 differs between sources; owner chose 15:1 (closed 2026-12-16), checked against quran.com API and alquran.cloud API by Antigravity. No test of the juz list screen yet |
 | City coordinates and country-to-method defaults | From memory. UNVERIFIED |
 | Hindi strings | Not reviewed by a second person |
 | Arabic search matching | Uthmani spellings may not match plain spelling; no search screen yet |
@@ -24,3 +24,6 @@
 | `RescheduleReceiver` action filter | Unknown and null actions: 0 alarms (emulator test). The 5 real system actions cannot be sent by an app or shell on a normal emulator; the filter is checked only through `shouldReschedule` |
 | Cold start, scroll jank, cache load | Cold start measured only with `am start -W -S` on a 2.4 GB emulator, debug APK: 2144, 1150, 1073 ms (the first run is above 2000 ms). No Macrobenchmark module, no real low-end phone; jank and cache load not measured |
 | Hindi UI strings, tafsir keys | Unchanged: no second reader; live list not read |
+| Daily ayah card on Home | Built 2026-12-17, not tested. Offline behaviour, long ayahs (2:282), 200% font, RTL and Dark not looked at. Hindi strings not reviewed |
+| `DailyAyah` and `QuranIndex.ayahAt` | Built, not tested. The claim "every ayah once in 6,236 days" is reasoning, not a test result |
+

@@ -45,7 +45,8 @@ fun HomeScreen(
     onFixAlerts: () -> Unit = {},
     showAlertPrompt: Boolean = false,
     onEnableAlerts: () -> Unit = {},
-    onDismissAlertPrompt: () -> Unit = {}
+    onDismissAlertPrompt: () -> Unit = {},
+    dailyAyah: @Composable () -> Unit = {}
 ) {
     Column(
         modifier = modifier
@@ -71,6 +72,7 @@ fun HomeScreen(
             OutlinedButton(onClick = onFixAlerts) { Text(stringResource(R.string.allow_exact_alarms)) }
         }
         PrayerList(state.today, PrayerTime(state.nextPrayer, state.nextTime), state.zone)
+        dailyAyah()
         Text(
             text = settingsSummary(state.settings),
             style = MaterialTheme.typography.bodySmall,

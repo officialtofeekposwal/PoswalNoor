@@ -13,7 +13,7 @@ Most important first. "Done" for items 1-8 means build, lint, unit tests and emu
 | 7 | Light/Dark, 200% font, RTL and touch-size render tests (Home only) | v1.0 | Done (no golden images, no real TalkBack run, other screens not covered) |
 | 8 | Welcome screen, alert prompt, More screen (theme, sources, privacy, remove location) | v1.0 | Done (in-app language switch later) |
 | 9 | Juz list (check juz data first), tafsir, reader font sizes, copy, long-press menu | v1.0 | Built. Antigravity 2026-12-16 (API 34 emulator): build, 56 unit tests, 15 UI tests, lint, permissions, secrets, APK size PASS. Open: Macrobenchmark on real phones, real TalkBack, Hindi review, juz 14 decision. Not done until those PASS |
-| 10 | Offline download (WorkManager), notes, search (Room), daily ayah on Home | v1.0 | Not started |
+| 10 | Offline download (WorkManager), notes, search (Room), daily ayah on Home | v1.0 | Slice 1 (daily ayah on Home) built 2026-12-17, not tested. Notes, search, offline download not started |
 | 11 | Starter bundle and Cloudflare Worker proxy | v1.0 | Needs the owner: terms and deployment |
 | 12 | Hadith, Duas, Tasbih, Qibla, widgets | v1.1 | Not started |
 | 13 | Library, audio, share cards, Calendar | v1.2 | Not started |

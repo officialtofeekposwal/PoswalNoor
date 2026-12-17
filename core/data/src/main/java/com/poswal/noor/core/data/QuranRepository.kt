@@ -1,5 +1,6 @@
 package com.poswal.noor.core.data
 
+import com.poswal.noor.core.model.AyahRef
 import com.poswal.noor.core.model.AyahText
 import com.poswal.noor.core.model.SurahIntegrity
 import com.poswal.noor.core.model.TafsirSources
@@ -34,6 +35,9 @@ class QuranRepository(
         val key = TafsirSources.keyFor(language) ?: return null
         return translations(language).firstOrNull { it.key == key }
     }
+
+    /** One ayah, read from its surah (cache first). Null if the surah does not contain it. */
+    suspend fun ayah(translation: Translation, ref: AyahRef): AyahText? = surah(translation, ref.surah).firstOrNull { it.ayah == ref.ayah }
 
     suspend fun surah(translation: Translation, surah: Int): List<AyahText> = withContext(Dispatchers.IO) {
         val name = "${safe(translation.key)}/${safe(translation.version)}/$surah.json"
@@ -73,5 +77,10 @@ class QuranRepository(
         val temp = File(parent, "${file.name}.part")
         temp.writeText(body)
         if (!temp.renameTo(file)) temp.delete()
+    }
+
+    companion object {
+        /** One folder for the Quran cache, shared by the Quran tab and the Home daily ayah. */
+        fun cacheDir(filesDir: File): File = File(filesDir, "quran")
     }
 }

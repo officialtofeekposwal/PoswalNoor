@@ -58,7 +58,7 @@
 | CI | Claude reads only the Build step of GitHub Actions to fix compile errors. Test and lint results come from the Antigravity report | Owner decision |
 | ECC | Installed by the owner on his machine. Testing parts stay off: `tdd-workflow`, `tdd-guide`, `/kotlin-test`, `kotlin-testing`, `verification-loop`, `/security-scan` runs. `silent-failure-hunter` stays on | Owner decision |
 | Antigravity input | UNVERIFIED how it takes input. `brief.md` is plain markdown; the owner pastes or attaches it | Addendum rule: do not invent its features |
-| Juz data | 29 of 30 starts agree between Wikipedia and alquran.cloud. Juz 14 differs: alquran.cloud and myislam.org say 15:1, Wikipedia says 15:2. **15:1 kept, owner to decide.** Antigravity (2026-12-16) measured quran.com API and alquran.cloud API: both 15:1. Wikipedia alone says 15:2. The numbers are typed by hand; no data file was copied. Licence of the sources UNVERIFIED | Rule: do not guess |
+| Juz data | 29 of 30 starts agree between Wikipedia and alquran.cloud. Juz 14 differs: alquran.cloud and myislam.org say 15:1, Wikipedia says 15:2. **15:1 kept. CLOSED: owner confirmed 15:1 on 2026-12-16.** Antigravity (2026-12-16) measured quran.com API and alquran.cloud API: both 15:1. Wikipedia alone says 15:2. The numbers are typed by hand; no data file was copied. Licence of the sources UNVERIFIED | Rule: do not guess |
 | Tafsir | Keys `hindi_mokhtasar` and `urdu_saadi` come from PLAN.md and are UNVERIFIED (the live list could not be read from the workspace). The menu item shows only when the language's source list contains the key. English has no tafsir key | Wrong key must hide the item, not show a wrong text |
 | Reader menu | Tap selects an ayah and shows ⋮. Long-press opens the same menu. Bookmark and Share come first. TalkBack gets the same actions as custom actions | PLAN.md: long-press shortcut, nothing depends on a gesture alone |
 | Text size | Arabic 20-44 sp (default 28), translation 14-24 sp (default 16); line height 1.8 and 1.5. Line spacing and theme in the sheet are not built (theme is in More) | PLAN.md reader settings |
@@ -75,4 +75,17 @@
 | --- | --- | --- |
 | Receiver check | The action filter is `shouldReschedule(action)`, an internal function | The 5 system actions cannot be sent in a test; the function can be called directly |
 | Macrobenchmark | Not scaffolded yet. Needs a `:benchmark` module and `androidx.benchmark:benchmark-macro-junit4` + UiAutomator (dependencies outside the list in CLAUDE.md). Waiting for the owner's yes and a real phone | Rule: ask before adding a dependency; emulator numbers do not count |
+
+## 2026-12-17 (item 10, slice 1: daily ayah)
+| Topic | Decision | Why |
+| --- | --- | --- |
+| Item 10 order | Four parts, one slice at a time: (1) daily ayah on Home, (2) notes, (3) search, (4) offline download. Parts 2-4 need Room and WorkManager, which are in the plan's list but not yet in `libs.versions.toml`; their versions and the KSP setup for AGP 9.4 / Kotlin 2.5.0 must be checked first (UNVERIFIED) | One PR-sized feature at a time; no guessing versions |
+| Daily ayah choice | `DailyAyah.refFor(date)`: position = (epoch day x 1009) mod 6,236, then `QuranIndex.ayahAt`. Depends only on the date, so no network to choose. Every ayah appears once in 6,236 days | Plan says only "daily ayah card" |
+| Daily ayah text | Whole ayah, never shortened (Quran text unmodified), so a long ayah makes a tall card. Uses the translation chosen in the Quran tab and the same cache folder. No translation chosen: one line asking to choose one (no starter bundle yet) | Rules in CLAUDE.md |
+| Date | The date of the chosen city (`HomeUiState.date`), so it changes at local midnight | Same date as the Hijri line |
+| Wiring | `HomeScreen` takes a `dailyAyah` slot (default empty), the app fills it. Older Home tests are unaffected | Lower risk for existing tests |
+| Shared bits | `ShareText.source(translation)` and `QURAN_PUBLISHER` moved to `:core:model`; `shareSource` in `:feature:quran` stays (a test imports it) and calls it. `QuranRepository.cacheDir` is the one cache folder | Avoid two copies of the source line |
+
+## Later (scope freeze), added 2026-12-17
+- Daily ayah: surah name on the card, tap to open the reader at that ayah, a "skip" for ayahs that are only separate letters.
 

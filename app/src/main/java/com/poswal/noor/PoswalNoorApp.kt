@@ -26,6 +26,7 @@ import com.poswal.noor.core.model.Cities
 import com.poswal.noor.core.prayer.MethodDefaults
 import com.poswal.noor.core.prayer.Prayer
 import com.poswal.noor.feature.home.AlertStatus
+import com.poswal.noor.feature.home.DailyAyahCard
 import com.poswal.noor.feature.home.HomeScreen
 import com.poswal.noor.feature.home.LocationScreen
 import com.poswal.noor.feature.home.NoLocationScreen
@@ -148,7 +149,8 @@ internal fun PoswalNoorApp(store: SettingsStore, saved: UserSettings, now: Insta
                     notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
                 }
             },
-            onDismissAlertPrompt = { change { it.copy(alertsPrompted = true) } }
+            onDismissAlertPrompt = { change { it.copy(alertsPrompted = true) } },
+            dailyAyah = { DailyAyahCard(state.date) }
         )
     }
 }

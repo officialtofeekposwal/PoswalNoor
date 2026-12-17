@@ -46,7 +46,6 @@ import com.poswal.noor.core.design.SourceLine
 import com.poswal.noor.core.model.AyahRef
 import com.poswal.noor.core.model.ShareText
 import com.poswal.noor.core.model.Translation
-import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.launch
 
@@ -77,7 +76,7 @@ fun QuranTab(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val copiedLabel = stringResource(R.string.copied)
     val scope = rememberCoroutineScope()
-    val repository = remember { QuranRepository(File(context.filesDir, "quran")) }
+    val repository = remember { QuranRepository(QuranRepository.cacheDir(context.filesDir)) }
     val store = remember { ReadingStore(context) }
     val reading: Reading = remember(store) { store.reading }.collectAsState(initial = null).value ?: return
 

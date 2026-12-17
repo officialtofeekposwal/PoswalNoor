@@ -50,10 +50,11 @@ import com.poswal.noor.core.design.SourceLine
 import com.poswal.noor.core.model.AyahRef
 import com.poswal.noor.core.model.AyahText
 import com.poswal.noor.core.model.ReaderFont
+import com.poswal.noor.core.model.ShareText
 import com.poswal.noor.core.model.Translation
 import kotlin.math.roundToInt
 
-private const val PUBLISHER = "QuranEnc.com"
+private const val PUBLISHER = ShareText.QURAN_PUBLISHER
 private const val ARABIC_LINE_HEIGHT = 1.8f
 private const val TRANSLATION_LINE_HEIGHT = 1.5f
 
@@ -326,4 +327,4 @@ private fun FontDialog(font: ReaderFont, onChange: (ReaderFont) -> Unit, onDone:
 }
 
 /** The source line used in shared text. */
-fun shareSource(translation: Translation): String = "$PUBLISHER · ${translation.title} · v${translation.version}"
+fun shareSource(translation: Translation): String = ShareText.source(translation)

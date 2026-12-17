@@ -69,4 +69,11 @@
         <item>Dhu al-Qi\'dah</item>
         <item>Dhu al-Hijjah</item>
     </string-array>
+    <string name="daily_ayah">Daily ayah</string>
+    <string name="daily_ayah_description">Daily ayah, %1$d:%2$d</string>
+    <string name="daily_ayah_choose">Choose a translation in the Quran tab to see the daily ayah.</string>
+    <string name="daily_ayah_loading">Loading…</string>
+    <string name="daily_ayah_failed">Could not load the ayah. Check your connection.</string>
+    <string name="daily_ayah_retry">Retry</string>
+    <string name="daily_ayah_share">Share</string>
 </resources>
