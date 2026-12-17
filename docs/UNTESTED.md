@@ -24,6 +24,5 @@
 | `RescheduleReceiver` action filter | Unknown and null actions: 0 alarms (emulator test). The 5 real system actions cannot be sent by an app or shell on a normal emulator; the filter is checked only through `shouldReschedule` |
 | Cold start, scroll jank, cache load | Cold start measured only with `am start -W -S` on a 2.4 GB emulator, debug APK: 2144, 1150, 1073 ms (the first run is above 2000 ms). No Macrobenchmark module, no real low-end phone; jank and cache load not measured |
 | Hindi UI strings, tafsir keys | Unchanged: no second reader; live list not read |
-| Daily ayah card on Home | Built 2026-12-17, not tested. Offline behaviour, long ayahs (2:282), 200% font, RTL and Dark not looked at. Hindi strings not reviewed |
-| `DailyAyah` and `QuranIndex.ayahAt` | Built, not tested. The claim "every ayah once in 6,236 days" is reasoning, not a test result |
-
+| Daily ayah card on Home | Antigravity 2026-12-17 (API 34 emulator, commit b3a0453): 3 UI tests pass (Ready, Retry on a missing translation, +1 day, Light/Dark, 200% font, Urdu RTL, long placeholder ayah, Share >= 48dp). NOT checked: fresh-install "choose a translation" line (DataStore carries over between tests), a real airplane-mode toggle, real-phone TalkBack, the real 2:282 text. Hindi strings not reviewed |
+| `DailyAyah` and `QuranIndex.ayahAt` | Unit tests pass (62 of 62 on 2026-12-17), including 6,236 different ayahs in 6,236 days |

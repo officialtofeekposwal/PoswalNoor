@@ -89,3 +89,12 @@
 ## Later (scope freeze), added 2026-12-17
 - Daily ayah: surah name on the card, tap to open the reader at that ayah, a "skip" for ayahs that are only separate letters.
 
+## 2026-12-17 (versions checked for item 10 slices 2-4; read from the official pages, not built)
+| Library | Finding | Source |
+| --- | --- | --- |
+| Room 2.x | Stable 2.8.5 (page date 2026-09-09). Needs KSP (recommended), Kotlin 2.0 or newer, minSdk 23. Page does not name a KSP version | developer.android.com/jetpack/androidx/releases/room |
+| Room 3 | New package `androidx.room3`, KMP-first. Stable 3.0.3 (2026-09-09), alpha 3.1.0-alpha04. KSP only, coroutines only, a `SQLiteDriver` is required, `schemaDirectory` required. Not a drop-in for 2.x | developer.android.com/jetpack/androidx/releases/room3 |
+| WorkManager | Stable 2.12.0 (2026-09-23). minSdk raised to 24 (ours is 24), needs compileSdk 33+ (ours 37). `work-runtime-ktx` is empty since 2.9.0; `work-runtime` is enough | developer.android.com/jetpack/androidx/releases/work |
+| KSP | UNVERIFIED for Kotlin 2.5.0 + AGP 9.4.0 (built-in Kotlin). A maintainer says KSP 2.3.1 works with AGP 9.0; one third-party page lists 2.3.12 as newer. Whether the plugin works with built-in Kotlin was not stated. Only the CI Build step can settle it | github.com/google/ksp/issues/2615 |
+| FTS5 | UNVERIFIED how Room 2.8 or Room 3 declares FTS5 and whether the phone's own SQLite has it on API 24-33. Plan wants FTS5 per language | not checked |
+
