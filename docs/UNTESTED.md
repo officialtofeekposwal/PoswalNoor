@@ -38,3 +38,8 @@
 | QuranEnc terms for fetching all surahs from every phone | UNVERIFIED. Owner to read the terms |
 | Hindi strings of the download block | Not reviewed by a second person |
 | Quran list with the new download block | The 23 older emulator tests still passed (25/25 with the 2 new ones) on 2026-12-18 |
+| Search (slice 3): `ContentDatabase`, `SearchRepository`, `SearchText`, `SearchQuery`, `SearchScreen`, Quran list "Search" button | Built 2026-12-19, not tested at all. Not known: that it compiles (Build step only), that Hindi and Urdu words match, search time on a low-end phone, memory while indexing 114 surahs, a corrupt or empty `content.db`, an index built while a download is still running |
+| Arabic search matching | Now built: the search column drops harakat; typing plain Arabic should find Uthmani text. Not tested |
+| Hindi strings of the search screen | Not reviewed by a second person |
+| `content.db` schema JSON | Not generated here. Must be committed after a build |
+

@@ -42,4 +42,18 @@
     <string name="download_cancel">डाउनलोड रद्द करें</string>
     <string name="download_stopped">डाउनलोड रुक गया। %1$d / %2$d सूरतें सेव हैं</string>
     <string name="download_done">ऑफ़लाइन पढ़ने के लिए सेव है</string>
+    <string name="search">खोजें</string>
+    <string name="search_title">क़ुरआन में खोजें</string>
+    <string name="search_hint">अरबी शब्द या अनुवाद</string>
+    <string name="search_pick_translation">पहले अनुवाद चुनें।</string>
+    <string name="search_preparing">खोज तैयार हो रही है… %1$d / %2$d सूरतें</string>
+    <string name="search_index_failed">इस फ़ोन पर खोज तैयार नहीं हो सकी।</string>
+    <string name="search_nothing_saved">इस फ़ोन पर अभी कोई सूरह सेव नहीं है। खोजने के लिए अनुवाद डाउनलोड करें या कोई सूरह खोलें।</string>
+    <string name="search_partial">इस फ़ोन पर सेव %1$d / %2$d सूरतों में खोज रहे हैं।</string>
+    <string name="search_type_more">कम से कम 2 अक्षर लिखें।</string>
+    <string name="search_searching">खोज रहे हैं…</string>
+    <string name="search_failed">खोज नहीं हो सकी। दोबारा कोशिश करें।</string>
+    <string name="search_no_results">कोई नतीजा नहीं मिला।</string>
+    <string name="search_results">%1$d नतीजे</string>
+    <string name="search_results_more">पहले %1$d नतीजे दिखाए गए हैं। और सटीक शब्द लिखें।</string>
 </resources>

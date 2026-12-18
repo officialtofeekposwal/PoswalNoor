@@ -9,6 +9,7 @@ Icons and buttons without visible text also have a `contentDescription` (it is w
 | `quran_tab_surahs` | Chip: show the surah list |
 | `quran_tab_juz` | Chip: show the juz list |
 | `quran_chooseTranslation` | Button with the chosen translation's title |
+| `quran_search` | Button "Search": opens the search screen |
 | `quran_continueReading` | Button "Continue from S:A" (only when a last position exists) |
 | `surah-N` | Surah row, N = 1..114. Old name, kept because an existing test uses it |
 | `quran_juz_N` | Juz row, N = 1..30. Opens the surah at the juz start ayah |
@@ -56,6 +57,16 @@ TalkBack: each ayah card also offers the same actions as custom accessibility ac
 | `home_dailyAyahRetry` | Retry, only after a failed load |
 
 The reference label "S:A" has contentDescription "Daily ayah, S:A".
+
+## Search (`SearchScreen.kt`)
+| Tag | What |
+| --- | --- |
+| `search_back` | Back button (to the Quran list) |
+| `search_input` | Search box (disabled until a translation is chosen) |
+| `search_status` | One line under the box (preparing, type more, searching, results count, no results, errors). Announced politely by TalkBack |
+| `search_partial` | Extra line "Searching the N of 114 surahs saved on this phone" (only when 1 to 113 surahs are saved) |
+| `search_retry` | Retry button, only after the index or the search failed |
+| `search_result_S_A` | A result card for ayah S:A. Tap opens the reader at that ayah. Shows Arabic, translation and the source line |
 
 ## Not yet tagged
 Home, Prayer times, Settings, Location, Welcome and More screens were written before this scheme. Older tests find them by text.

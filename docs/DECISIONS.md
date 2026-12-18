@@ -149,3 +149,32 @@ Measured by Antigravity 2026-12-18: `english_rwwad` 1.0.22 is 114 files, 5,492,7
 Owner decided 2026-12-18: `WAKE_LOCK` (merged by WorkManager) is allowed; `FOREGROUND_SERVICE` is removed in the manifest.
 Later (scope freeze): a "use mobile data" choice; delete a download; storage size on a Downloads screen; downloading the tafsir; Quran text in the Arabic column for search.
 
+## Search (slice 3), built 2026-12-19 (not tested)
+Antigravity's permission recheck on `06fac09` was clean (report `5a55aae`, Ready YES), so slice 3 started. ECC `/ecc:plan` is not available in the cloud workspace; the plan below was written by hand.
+
+| Topic | Decision | Why |
+| --- | --- | --- |
+| Which database | The index goes in a new `content.db` (`ContentDatabase`, version 1), **not** in `user.db` version 2 as the owner's note said | PLAN.md puts `search_fts` in `content.db`; `user.db` is the only backed-up file and a derived index would bloat the backup and need migrations on the user's notes. `content.db` is rebuilt from the cache, so a version change just drops it. Easy to move if the owner disagrees. **Owner to confirm** |
+| FTS type | `@Fts4` with `unicode61`, external content table `search_ayah`, no new library | Owner decision 2026-12-18 |
+| Columns | `arabic_norm` (`SearchText.normalize`: no harakat or Quranic marks, alef variants to alef, alef maqsura and Persian yeh to Arabic yeh, Persian kaf to Arabic kaf) and `translation_norm` (the same function; it only touches Arabic-script letters, so English and Hindi are unchanged) | Plan: separate search column, original text never touched. `ArabicSearchText` is unchanged (its tests stay valid); `SearchText` adds the yeh and kaf mapping |
+| Query | Each typed word becomes a quoted prefix phrase `"word"*`, all words must match, at most 8 words, at least 2 characters in all (`SearchQuery.match`). Double quotes are removed | The tokenizer splits the phrase itself, the same way as the index, so no tokenizer rule is repeated and no typed character can break MATCH syntax |
+| What is searched | Saved surahs only (downloaded, or opened once). The screen says "Searching N of 114 surahs saved" when fewer than 114 | Honest scope; no network in search |
+| When indexed | Each time the search screen opens (`SearchRepository.sync`): skip surahs already marked, index saved ones, one transaction per surah, old versions of the same translation dropped. Not run in `DownloadWorker` | No new background work; no `FOREGROUND_SERVICE` risk |
+| Text of a hit | Read from the cache file when shown (`QuranRepository.cachedSurah`, never the network). Up to 50 hits, "more" flag when there were more | One copy of the text (2026-12-18 decision) |
+| Order | Quran order, no ranking | Simple first version |
+| Result card | Reference, Arabic, translation, `SourceLine`; tap opens the reader at the ayah; Back from the reader goes to the Quran list | Rule: `SourceLine` on every card |
+
+UNVERIFIED (do not rely on these; Antigravity's tests settle them):
+- That unicode61 keeps Hindi words whole. SQLite's docs say letters and numbers are token characters; Devanagari vowel signs are marks and may split a word. The query builder is written so a split word still matches itself (phrase), but ranking and false matches are unknown.
+- That `fallbackToDestructiveMigration(true)` and `@Fts4(contentEntity ...)` compile and behave as expected on Room 2.8.5. Only the Build step can show the first.
+- FTS4 `unicode61` on the phone's own SQLite for API 24-33 (it should exist since SQLite 3.7.13).
+- Search speed on a low-end phone (plan target 300 ms).
+- The `content.db` schema JSON could not be generated here (no build). It must be committed after a build.
+
+Later (scope freeze), added 2026-12-19:
+- Highlight the matched words in a result; rank by relevance.
+- Return to the search results from the reader.
+- Search inside Hindi or Urdu tafsir; search the footnotes.
+- Index while downloading (so search is ready when the download ends), and refresh the index when the screen is open during a download.
+- Alef/ya/ta marbuta spelling variants beyond the four mappings above, and spelling-correction.
+

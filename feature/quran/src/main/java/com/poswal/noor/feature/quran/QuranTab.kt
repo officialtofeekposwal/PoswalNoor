@@ -43,6 +43,7 @@ import com.poswal.noor.core.data.QuranRepository
 import com.poswal.noor.core.data.Reading
 import com.poswal.noor.core.data.ReadingStore
 import com.poswal.noor.core.data.RoomNoteStore
+import com.poswal.noor.core.data.SearchRepository
 import com.poswal.noor.core.design.SourceLine
 import com.poswal.noor.core.model.AyahRef
 import com.poswal.noor.core.model.ShareText
@@ -80,6 +81,7 @@ fun QuranTab(modifier: Modifier = Modifier) {
     val repository = remember { QuranRepository(QuranRepository.cacheDir(context.filesDir)) }
     val store = remember { ReadingStore(context) }
     val noteStore = remember { RoomNoteStore.create(context) }
+    val searchRepository = remember { SearchRepository.create(context, repository) }
     val reading: Reading = remember(store) { store.reading }.collectAsState(initial = null).value ?: return
 
     val deviceLanguage = LocalConfiguration.current.locales[0].language
@@ -91,12 +93,19 @@ fun QuranTab(modifier: Modifier = Modifier) {
     var chooserLanguage by rememberSaveable { mutableStateOf(language) }
     var attempt by rememberSaveable { mutableStateOf(0) }
     var showJuz by rememberSaveable { mutableStateOf(false) }
+    var searching by rememberSaveable { mutableStateOf(false) }
     var tafsirSurah by rememberSaveable { mutableStateOf(0) }
     var tafsirAyah by rememberSaveable { mutableStateOf(1) }
     var noteSurah by rememberSaveable { mutableStateOf(0) }
     var noteAyah by rememberSaveable { mutableStateOf(1) }
 
-    BackHandler(enabled = choosing || openSurah != 0) { if (choosing) choosing = false else openSurah = 0 }
+    BackHandler(enabled = choosing || searching || openSurah != 0) {
+        when {
+            choosing -> choosing = false
+            searching -> searching = false
+            else -> openSurah = 0
+        }
+    }
 
     val names = load(language, attempt) { repository.surahNames(language) }
     val surahNames = (names as? Load.Done)?.value.orEmpty()
@@ -148,6 +157,18 @@ fun QuranTab(modifier: Modifier = Modifier) {
                 }
             }
         }
+        searching -> SearchScreen(
+            translation = translation,
+            search = searchRepository,
+            names = surahNames,
+            onOpen = {
+                searching = false
+                openSurah = it.surah
+                openAyah = it.ayah
+            },
+            onBack = { searching = false },
+            modifier = modifier
+        )
         openSurah == 0 -> QuranListScreen(
             names = surahNames,
             reading = reading,
@@ -159,7 +180,8 @@ fun QuranTab(modifier: Modifier = Modifier) {
             showJuz = showJuz,
             onShowJuz = { showJuz = it },
             modifier = modifier,
-            downloadSection = downloadSection
+            downloadSection = downloadSection,
+            onSearch = { searching = true }
         )
         else -> {
             val surah = openSurah

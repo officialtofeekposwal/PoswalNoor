@@ -42,4 +42,18 @@
     <string name="download_cancel">Cancel download</string>
     <string name="download_stopped">Download stopped. %1$d of %2$d surahs saved</string>
     <string name="download_done">Saved for offline use</string>
+    <string name="search">Search</string>
+    <string name="search_title">Search the Quran</string>
+    <string name="search_hint">Arabic word or translation</string>
+    <string name="search_pick_translation">Choose a translation first.</string>
+    <string name="search_preparing">Preparing search… %1$d of %2$d surahs</string>
+    <string name="search_index_failed">Search could not be prepared on this phone.</string>
+    <string name="search_nothing_saved">No surahs are saved on this phone yet. Download the translation, or open a surah, to search it.</string>
+    <string name="search_partial">Searching the %1$d of %2$d surahs saved on this phone.</string>
+    <string name="search_type_more">Type at least 2 letters.</string>
+    <string name="search_searching">Searching…</string>
+    <string name="search_failed">Search failed. Try again.</string>
+    <string name="search_no_results">No results.</string>
+    <string name="search_results">%1$d results</string>
+    <string name="search_results_more">First %1$d results shown. Be more specific to narrow them down.</string>
 </resources>

@@ -48,6 +48,13 @@ class QuranRepository(
         }
     }
 
+    /** A surah from the saved file only. Never uses the network. Null when it is not saved or the file cannot be read. */
+    suspend fun cachedSurah(translation: Translation, surah: Int): List<AyahText>? = withContext(Dispatchers.IO) {
+        val file = File(directory, surahFileName(translation, surah))
+        if (!file.isFile) return@withContext null
+        runCatching { QuranEncParser.surah(file.readText()) }.getOrNull()?.takeIf { SurahIntegrity.isComplete(surah, it) }
+    }
+
     /** True when this surah of this translation version is already saved on the phone. Saved files are always complete. */
     fun isCached(translation: Translation, surah: Int): Boolean = File(directory, surahFileName(translation, surah)).isFile
 
