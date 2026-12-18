@@ -1,53 +1,79 @@
 # ANTIGRAVITY_REPORT.md
 
 **Repo:** `https://github.com/officialtofeekposwal/PoswalNoor-v3`  
-**App Commit Hash Tested:** `b3a0453` (branch `claude/v1-app`)  
-**Date:** 2026-12-17  
+**App Branch / Commit Tested:** `claude/v1-app` (`f98cbb1`)  
+**Date:** 2026-12-18  
 
 ---
 
 ## Summary: Ready for Next Phase?
-**NO** — Tasks 1–12 PASS on the API 34 emulator (`poswalnoor_api34`); **Macrobenchmark on 2 low-end phones, real-phone TalkBack walkthrough, and Hindi string review remain open.**
+**NO.**
+
+- **FAIL in Task 1 (`ktlintCheck`):** 8 `standard:class-signature` ktlint violations in Claude's new app code (`NoteStore.kt` and `NoteEntity.kt`) fail CI lint (`ktlintCheck`).
+- **Remaining open items:** Release-build (R8) note persistence could not be installed/tested because `app-release-unsigned.apk` has no signing certificate (`INSTALL_PARSE_FAILED_NO_CERTIFICATES`), `bmgr` backup on `poswalnoor_api34` is disabled (`Backup is not allowed`), and prior-round gates (Macrobenchmark on 2 low-end phones, real-phone TalkBack walkthrough, Hindi string review) remain open.
+- **All functional & test suites PASS:** 65/65 unit tests PASS, `lintDebug` 0 errors, **23/23 `connectedDebugAndroidTest` PASS** on `poswalnoor_api34` (including `RoomNoteStoreTest` 3/3 and `NotesTest` 2/2).
 
 ---
 
 ## Device / Emulator Used
-- **Emulator:** `poswalnoor_api34` (`emulator-5554`, `sdk_gphone64_x86_64`)
-- **Android Version:** Android 14 (API 34)
-- **RAM:** ~2.42 GB (`2534120 kB`)
+- **Emulator:** `poswalnoor_api34` (`emulator-5554`, `sdk_gphone64_x86_64`, `system-images;android-34;google_apis;x86_64`)
+- **Android Version:** 14 (API 34)
+- **RAM:** `2534120 kB` (~2.42 GB)
+- **Host:** Windows 10.0.26300, OpenJDK 21.0.12.1
 
 ---
 
-## Test Results Table (Tasks 1–12 from `brief.md` Section 4)
+## Test Results Table (Slice 2: Notes with Room, Tasks 1–14)
 
-| Task | Test / Gate | Status | Measured Value | Target | Notes |
+| # | Task | Status | Measured Value | Target | Notes |
 | --- | --- | --- | --- | --- | --- |
-| **1** | Build + lint + unit (`assembleDebug assembleRelease test ktlintCheck lintDebug`) | **PASS** | 0 build errors; **62/62** unit tests PASS across 19 XML files (0 failures, 0 errors, 0 skipped); 0 ktlint errors; `app/build/reports/lint-results-debug.sarif`: **0 errors**, **17 warnings** (`IconLauncherShape`: 5, `IconDuplicates`: 5, `AndroidGradlePluginVersion`: 2, `OldTargetApi`: 2, `InlinedApi`: 1, `GradleDependency`: 1, `NewerVersionAvailable`: 1) | 0 errors; all 56+ existing tests PASS | Includes new unit tests in `core/model`, `core/data`, and `core/design` |
-| **2** | `QuranIndex.ayahAt` unit test | **PASS** | Included in 62/62 JVM unit tests PASS (`QuranIndexTest.kt`: `ayahAt(0)=1:1`, `ayahAt(6)=1:7`, `ayahAt(7)=2:1`, `ayahAt(totalAyahs-1)=114:6`, `-1` & `totalAyahs` throw `IllegalArgumentException`, `isValid(ayahAt(p))` for all 6,236 positions) | All PASS | `core/model/src/test/java/com/poswal/noor/core/model/QuranIndexTest.kt` |
-| **3** | `DailyAyah` unit test | **PASS** | Included in 62/62 JVM unit tests PASS (`DailyAyahTest.kt`: valid ref for all dates, 6,236 unique ayahs over 6,236 consecutive days, day 6,236 == day 0, deterministic same-date output, no crash on 1969 & 2100 dates) | All PASS | `core/model/src/test/java/com/poswal/noor/core/model/DailyAyahTest.kt` |
-| **4** | `ShareText.source` + `QuranRepository.ayah` | **PASS** | Included in 62/62 JVM unit tests PASS (`ShareTextTest.kt`, `QuranRepositoryAyahTest.kt`: `QuranEnc.com · <title> · v<version>`, fake `fetch` placeholder text, cache avoids repeat network call, missing ayah returns `null`) | PASS | Made-up placeholder text only; no real Quran data files |
-| **5** | Home UI states (`home_dailyAyah*`) | **PASS (Emulator) / PARTIAL (Live & Fresh Install)** | `HomeDailyAyahTest`: **3/3 PASS** (7.727s) — Ready state renders `home_dailyAyahArabic`, `home_dailyAyahTranslation`, `SourceLine`, `home_dailyAyahShare`; missing uncached translation renders `home_dailyAyahRetry` | Exact placeholder match, no crash | **NOT RUN:** fresh-install `home_dailyAyahChoose` state (because `ReadingStore` DataStore persists across tests in one instrumentation process) and `DailyAyahCard` live-network `Failed` -> `Retry` recovery on real airplane-mode toggle |
-| **6** | Date change (+1 day) | **PASS** | `HomeDailyAyahTest.readyStateDateChangeTalkBackAndLightDarkWorkWithCachedPlaceholder` advances `activeDate` by +1 day and verifies deterministic Arabic & translation update | Ayah updates deterministically per `DailyAyah.refFor` | Verified in Compose instrumentation test |
-| **7** | Light + Dark rendering | **PASS** | `HomeDailyAyahTest` verifies Light and Dark with `assertNoSideClipping()`; `RenderingTest`: **6/6 PASS** (12.651s) | No text clipping or overlap | Verified via Compose semantics bounds |
-| **8** | Long ayah (`2:282`) + 200% font | **PASS** | `HomeDailyAyahTest.longAyah2_282At200PercentFontAndRtlDoesNotClipAndShareIs48dp` verifies `2:282` at `fontScale = 2f`, no side clipping, `home_dailyAyahShare` height >= 48dp | Home scrolls, card not clipped, Share button >= 48dp | Verified with placeholder long text |
-| **9** | 200% font + RTL (`ar`, `ur`) + contrast | **PASS** | `HomeDailyAyahTest` verifies `ur` RTL + 200% font with `assertNoSideClipping()`. `ContrastTest` (`TEST-com.poswal.noor.core.design.ContrastTest.xml`): `DAILY_CARD_CONTRAST` (`lightOnSurface=15.949556`, `lightSourceLine=6.306555`, `darkOnSurface=13.8825245`, `darkSourceLine=5.3233013`); `CONTRAST_MEASUREMENTS` (`lightOnSurface=12.936778`, `lightSourceLine=5.1152835`, `darkOnSurface=12.235108`, `darkSourceLine=4.691594`) | No clipping; Arabic/Urdu RTL; contrast >= 4.5:1 | All measured contrast ratios exceed 4.5:1 |
-| **10** | TalkBack labels | **PARTIAL (Semantics) / NOT RUN (Real Phone)** | `HomeDailyAyahTest` verifies `ContentDescription` `"Daily ayah, ${ref1.surah}:${ref1.ayah}"` and `home_dailyAyahShare` >= 48dp | `"Daily ayah, S:A"` + Share label + real-device walkthrough | **NOT RUN:** real physical phone TalkBack walkthrough |
-| **11** | Regression (`connectedDebugAndroidTest`) | **PASS** | `TEST-poswalnoor_api34(AVD) - 14.xml`: **18/18 tests PASS**, 0 failures, 0 errors, 0 skipped (`AppFlowTest`: 4/4 in 30.547s; `HomeDailyAyahTest`: 3/3 in 7.727s; `PrayerAlarmsClockTest`: 2/2 in 1.638s; `QuranJuzReaderTest`: 3/3 in 6.989s; `RenderingTest`: 6/6 in 12.651s) | 15/15 existing + 3/3 new PASS | Run on `poswalnoor_api34` (`emulator-5554`) |
-| **12** | Permissions, secrets, repo, APK size | **PASS** | Release APK (`app/build/outputs/apk/release/app-release-unsigned.apk`): **2,041,715 bytes**. `aapt2 dump permissions` (`com.poswal.noor`): `INTERNET`, `ACCESS_COARSE_LOCATION`, `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`, `com.poswal.noor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`. Repo check (`git ls-files` + `git grep` secrets): **NONE**. Release APK `classes*.dex` (`classes.dex` 2,605,200 B, `classes2.dex` 262,280 B) secret scan: **NONE** | 0 new permissions; 0 secrets; 0 data files; APK < 31,457,280 bytes | Verified via `aapt2.exe` (build-tools 36.0.0) and dex/repo scans |
+| 1 | `assembleDebug assembleRelease test ktlintCheck lintDebug` | **FAIL (`ktlintCheck`) / PASS (build, unit, lint)** | `assembleDebug` + `assembleRelease`: 0 errors; `test`: **65/65 PASS** (0 failures, 0 errors, 0 skipped); `lintDebug`: 0 errors (17 warnings/info); `ktlintCheck`: **8 errors** in app code | 0 errors across build, unit tests, lint, ktlint | See FAIL details below (`NoteStore.kt`, `NoteEntity.kt`) |
+| 2 | Schema JSON (`core/database/schemas/.../1.json`) | **PASS** | Generated & committed: `version: 1`, `tableName: "note"`, 4 columns (`kind`, `ref`, `text`, `updated_at`), `primaryKey: ["kind", "ref"]` | Valid v1 schema JSON committed | Fixture only |
+| 3 | `NoteRules` unit test (`NoteRulesTest`) | **PASS** | Included in 65/65 unit tests PASS | `clean` trim/blank/2000 ok, 2001 throws `IllegalArgumentException` | `core/model/src/test/.../NoteRulesTest.kt` |
+| 4 | `InMemoryNoteStore` unit test (`InMemoryNoteStoreTest`) | **PASS** | Included in 65/65 unit tests PASS | Prefix isolation, update, blank=delete, delete, invalid ref throws, fake `now` | `core/data/src/test/.../InMemoryNoteStoreTest.kt` |
+| 5 | `RoomNoteStore` / `NoteDao` androidTest (`RoomNoteStoreTest`) | **PASS** | **3/3 PASS** in `0.328s` on `emulator-5554` | In-memory `NoteDao` prefix/update/delete, two instances on same DB file, `RoomNoteStore.create(context)` | Added `androidTestImplementation(project(":core:database"))` in `app/build.gradle.kts` |
+| 6 | Reader UI: note add/edit/delete/blank-delete/restart | **PASS (Debug) / NOT RUN (Release R8)** | `NotesTest` **2/2 PASS** in `12.090s`; `RoomNoteStoreTest` file persistence PASS; Release APK install failed (`INSTALL_PARSE_FAILED_NO_CERTIFICATES`) | Persist, delete hides `reader_note_1`, counter accurate, R8 release check | `app-release-unsigned.apk` is unsigned |
+| 7 | Surah isolation (`reader_note_N` across surahs) | **PASS** | Verified in `NotesTest#addEditDeleteBlankDeleteAndSurahIsolation` (Surah 2 vs Surah 1) & `RoomNoteStoreTest` (`2:` vs `20:`) | No cross-surah mixing | PASS |
+| 8 | Screenshot / UI Light + Dark (`note_dialog`, `reader_note_N`) | **PASS** | `NotesTest` Light & Dark assertions PASS | No clipping or overlap | Compose UI assertions on `emulator-5554` |
+| 9 | 200% font scale, RTL (`ar`, `ur`), 2,000-char note | **PASS** | `NotesTest#longNote2000Chars200PercentFontAndRtlInDarkDoNotClip` PASS | No clipping, dialog scrolls, RTL direction | Tested with `fontScale = 2f`, `LayoutDirection.Rtl`, `Dark`, 2,000-char placeholder |
+| 10 | Contrast (`reader_note_N` `onSurface` on `surface` & `surfaceVariant`) | **PASS** | `surface`: Light **15.95:1**, Dark **13.88:1**; `surfaceVariant`: Light **12.94:1**, Dark **12.24:1** | >= 4.5:1 | Measured in `ContrastTest` |
+| 11 | TalkBack labels & custom actions | **PASS (Semantics)** | `NotesTest` verifies `Add note` / `Edit note` custom actions & dialog tags; `reader_note_N` tagged | No unlabeled controls | Real physical phone TalkBack walkthrough still open |
+| 12 | Regression (`connectedDebugAndroidTest`) | **PASS** | **23/23 PASS** (`AppFlowTest` 4/4 in 40.605s, `HomeDailyAyahTest` 3/3 in 9.383s, `NotesTest` 2/2 in 12.090s, `PrayerAlarmsClockTest` 2/2 in 2.249s, `QuranJuzReaderTest` 3/3 in 9.311s, `RenderingTest` 6/6 in 9.005s, `RoomNoteStoreTest` 3/3 in 0.328s) | 18+ existing + new tests PASS | Updated `AppFlowTest` (`waitForText(Quran)` before click to remove race) |
+| 13 | Backup (`bmgr` + `backup_rules.xml`) | **NOT RUN** | `bmgr enabled` -> `Backup Manager currently disabled`; `bmgr backupnow com.poswal.noor.debug` -> `Backup is not allowed` | Verify `user.db` / `user.db-wal` backup | `backup_rules.xml` includes `user.db` only (does not list `user.db-wal`) |
+| 14 | Permission, secret, repo, APK size | **PASS** | 5 allowed permissions + `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` (0 `USE_EXACT_ALARM`); 0 repo secrets; 0 secrets in 2 DEX files; 0 forbidden files; APK **2,098,744 bytes** (~2.00 MB) | 0 extra permissions, 0 secrets, 0 data files, APK < 31,457,280 bytes | Measured on `app-release-unsigned.apk` |
+
+---
+
+## Every FAIL (with Details)
+
+1. **`ktlintCheck` failed on `NoteStore.kt` (3 violations) — Minor / CI-gate blocker**
+   - **Steps to reproduce:** Run `.\gradlew.bat ktlintCheck` on `claude/v1-app` (`f98cbb1`).
+   - **Log / Report path:** `core/data/build/reports/ktlint/ktlintMainSourceSetCheck/ktlintMainSourceSetCheck.txt`
+   - **Suspected file:** `core/data/src/main/java/com/poswal/noor/core/data/NoteStore.kt` (lines 38–39: `standard:class-signature` — `No whitespace expected between opening parenthesis and first parameter name`, `Single whitespace expected before parameter`, `No whitespace expected between last parameter and closing parenthesis`).
+   - **Severity:** Minor (breaks CI `ktlintCheck` gate).
+
+2. **`ktlintCheck` failed on `NoteEntity.kt` (5 violations) — Minor / CI-gate blocker**
+   - **Steps to reproduce:** Run `.\gradlew.bat ktlintCheck` on `claude/v1-app` (`f98cbb1`).
+   - **Log / Report path:** `core/database/build/reports/ktlint/ktlintMainSourceSetCheck/ktlintMainSourceSetCheck.txt`
+   - **Suspected file:** `core/database/src/main/java/com/poswal/noor/core/database/NoteEntity.kt` (lines 9–12: `standard:class-signature` — 5 formatting errors on primary constructor parameters).
+   - **Severity:** Minor (breaks CI `ktlintCheck` gate).
 
 ---
 
 ## Commands Actually Run
 ```powershell
-Set-Location D:\Desktop\PoswalNoor\PoswalNoor-v3
-.\gradlew.bat assembleDebug assembleRelease test ktlintCheck lintDebug --console=plain
-D:\Android\Sdk\emulator\emulator.exe -avd poswalnoor_api34 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
-.\gradlew.bat connectedDebugAndroidTest --console=plain
-D:\Android\Sdk\build-tools\36.0.0\aapt2.exe dump permissions app\build\outputs\apk\release\app-release-unsigned.apk
+Set-Location "D:\Desktop\PoswalNoor\PoswalNoor-v3"
+git checkout claude/v1-app; git pull --rebase
+.\gradlew.bat assembleDebug assembleRelease test lintDebug ktlintCheck --continue --console=plain
+.\gradlew.bat test :app:ktlintCheck --console=plain
+.\gradlew.bat :app:ktlintCheck connectedDebugAndroidTest --console=plain
+D:\Android\Sdk\build-tools\36.0.0\aapt2.exe dump permissions "app\build\outputs\apk\release\app-release-unsigned.apk"
+adb install -r "app\build\outputs\apk\release\app-release-unsigned.apk"
+adb shell bmgr enabled
+adb shell bmgr backupnow com.poswal.noor.debug
 ```
 
 ### Could NOT Run (with Reason)
-- **Real physical phone TalkBack walkthrough:** No physical Android device attached.
-- **Macrobenchmark on 2 low-end phones:** No Macrobenchmark module exists in the repository and no physical low-end phones are attached.
-- **Fresh-install `home_dailyAyahChoose` state:** `ReadingStore` DataStore persists across tests within a single instrumentation process (`HomeDailyAyahTest`), so the fresh-install no-translation state was not isolated in that run.
-- **`DailyAyahCard` live-network `Failed` -> `Retry` recovery on real airplane-mode toggle:** Tested via missing uncached translation key (`nonexistent_test_key_000`) showing `home_dailyAyahRetry` rather than toggling real device airplane mode mid-test.
+- **Task 6 on Release APK (R8 on):** `adb install -r app\build\outputs\apk\release\app-release-unsigned.apk` failed with `INSTALL_PARSE_FAILED_NO_CERTIFICATES` because the release APK is unsigned.
+- **Task 13 (`bmgr` backup test):** `Backup Manager currently disabled` / `Backup is not allowed` on `poswalnoor_api34` emulator.
+- **Prior-round open items:** Macrobenchmark on 2 physical low-end phones, real-phone TalkBack walkthrough, and Hindi string review by a second reader.
