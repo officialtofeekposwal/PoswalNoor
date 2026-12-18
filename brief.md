@@ -3,11 +3,11 @@
 Pehle briefs: `docs/briefs/` (purana: `brief_2026-12-18_offline_download.md`). Antigravity ki taaza report (`2104c1b`, `e18d713` par): 71/71 unit, 25/25 emulator tests, real download, resume, offline reader, release (R8) sab PASS. Sirf Task 2 FAIL: WorkManager ne `WAKE_LOCK` aur `FOREGROUND_SERVICE` merge kiye. Verdict: NO. Plain markdown.
 
 ## 1. Kya ho gaya (Done)
-Sab kuch: **BUILT, NOT TESTED**. Sirf itna pata hai: GitHub Actions ka Build step commit `69e7ca3` par success hone par neeche "Next" mein likha hai.
+Sab kuch: **BUILT, NOT TESTED**. Sirf itna pata hai: GitHub Actions ka Build step (`assembleDebug assembleRelease`) commit `06fac09` par success hai (isme `69e7ca3` ka manifest fix bhi hai).
 
 | Kya | Files | Status |
 | --- | --- | --- |
-| `FOREGROUND_SERVICE` manifest se hata di (`tools:node="remove"`), kyunki PLAN: foreground service kabhi nahi | `app/src/main/AndroidManifest.xml` | BUILT, NOT TESTED (`69e7ca3`) |
+| `FOREGROUND_SERVICE` manifest se hata di (`tools:node="remove"`), kyunki PLAN: foreground service kabhi nahi | `app/src/main/AndroidManifest.xml` | BUILT, NOT TESTED (`69e7ca3`, Build step `06fac09` par success) |
 | `WAKE_LOCK` allow (owner ka faisla): allowed list aur PERMISSIONS.md mein row | `scripts/allowed_permissions.txt`, `docs/PERMISSIONS.md` | BUILT, NOT TESTED |
 | Docs: ROADMAP, UNTESTED, DECISIONS (size measured, permission faisla) | `docs/` | updated |
 
@@ -20,7 +20,7 @@ Antigravity ke measured numbers: `english_rwwad` 1.0.22 = 114 files, 5,492,721 b
 - **UNVERIFIED:** `WAKE_LOCK` hatane par WorkManager ka kya hota (try nahi kiya); QuranEnc ke terms (bulk fetch); dusri translations ka size.
 
 ## 3. Aage kya karenge (Next)
-- Antigravity ka permission recheck. Clean aane par search (slice 3).
+- Antigravity ka permission recheck (tested commit `06fac09`). Clean aane par search (slice 3).
 - Owner se chahiye: QuranEnc terms padho (item 11 bhi isi par); real phone ki haan; Hindi reader.
 
 ## 4. Antigravity se kya karwana hai
