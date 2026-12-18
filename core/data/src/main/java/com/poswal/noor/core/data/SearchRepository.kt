@@ -11,6 +11,8 @@ import com.poswal.noor.core.model.QuranIndex
 import com.poswal.noor.core.model.SearchQuery
 import com.poswal.noor.core.model.SearchText
 import com.poswal.noor.core.model.Translation
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** One found ayah, with its text exactly as the source sent it. */
 data class SearchHit(val ref: AyahRef, val arabic: String, val translation: String)
@@ -40,9 +42,10 @@ class SearchRepository internal constructor(
 ) {
     /**
      * Puts every saved surah that is not yet indexed into the index. Safe to call again at any time.
-     * [onProgress] gets the number of surahs looked at so far (of 114). Throws [SQLiteException] if the index cannot be written.
+     * Runs off the main thread. [onProgress] gets the number of surahs looked at so far (of 114), from that background thread.
+     * Throws [SQLiteException] if the index cannot be written.
      */
-    suspend fun sync(translation: Translation, onProgress: (Int) -> Unit = {}): IndexReport {
+    suspend fun sync(translation: Translation, onProgress: (Int) -> Unit = {}): IndexReport = withContext(Dispatchers.Default) {
         dao.dropOtherVersions(translation.key, translation.version)
         val done = dao.indexedSurahs(translation.key, translation.version).toMutableSet()
         for (surah in 1..QuranIndex.SURAH_COUNT) {
@@ -55,7 +58,7 @@ class SearchRepository internal constructor(
             }
             onProgress(surah)
         }
-        return IndexReport(saved = quran.cachedCount(translation), indexed = done.size)
+        IndexReport(saved = quran.cachedCount(translation), indexed = done.size)
     }
 
     suspend fun search(translation: Translation, input: String, limit: Int = RESULT_LIMIT): SearchResult {
