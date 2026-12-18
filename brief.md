@@ -1,6 +1,6 @@
 # brief.md  (ROADMAP item 10 slice 2: notes, ktlint fix round, 2026-12-18)
 
-Pehle briefs: `docs/briefs/` (purana notes brief: `brief_2026-12-17_notes.md`). Antigravity ki pichhli report: tested commit `f98cbb1`, report commit `d71e637`, verdict "Ready: NO" sirf ktlint ki wajah se. Plain markdown.
+Pehle briefs: `docs/briefs/` (purana notes brief: `brief_2026-12-17_notes.md`). Antigravity ki taaza report (commit `33201e4`, `a040dd6` par): ktlintCheck 0 errors, 23/23 connected tests (teesri run mein), release (R8) APK par notes add/edit/restart/delete theek (debug key se sign ki hui copy), permissions/secrets/size theek. Verdict: slice 2 ke liye **YES**, poore v1.0 ke liye NO. Plain markdown.
 
 ## 1. Kya ho gaya (Done)
 Sab kuch: **BUILT, NOT TESTED**. Sirf itna pata hai: GitHub Actions ka Build step (`assembleDebug assembleRelease`) commit `a040dd6` par success hai. Test, lint, emulator ke results sirf `ANTIGRAVITY_REPORT.md` se liye.
@@ -46,3 +46,7 @@ Commands sirf likhe hain; Claude ne chalaye nahi. Test files Antigravity ke hain
 3. **Purane tests:** is round mein sirf do files ke formatting badle (koi logic, naam ya parameter nahi). `RoomNoteStoreTest`, `InMemoryNoteStoreTest` aur `NotesTest` par asar nahi hona chahiye; Antigravity ke tests Claude ne nahi chhue.
 4. **Backup:** `user.db-wal` ka backup mein aana verify nahi hua; recent notes kho sakte hain (`docs/UNTESTED.md`).
 5. Pichhle risks (real-phone TalkBack, Hindi strings, tafsir shape, Macrobenchmark) abhi bhi open hain.
+6. **Flaky UI tests:** Antigravity ke `a040dd6` round mein pehli 2 runs mein ek-ek Compose 1.13.1 crash aaya (`HomeDailyAyahTest` mein `SlotWriter.moveSlotGapTo`, `AppFlowTest` mein `performMeasureAndLayout called during measure layout`), teesri run 23/23. Wajah pata nahi (emulator SwiftShader ya Compose). Dobara aaye to report mein exact stack bhejo.
+
+## 8. Slice 3 (search) ke liye owner ke faisle chahiye
+`docs/DECISIONS.md` ("Search (slice 3), added 2026-12-18") dekho: (1) FTS4 (koi nayi library nahi) ya FTS5 (`sqlite-bundled` dependency, tumhari haan chahiye); (2) search kis text par chalega: abhi sirf wahi surahs local hain jo khuli hain, isliye offline download pehle ya search sirf cached surahs par.

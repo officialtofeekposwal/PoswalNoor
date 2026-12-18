@@ -118,3 +118,14 @@ Owner chose: Room 2.8.5, and adding the KSP plugin.
 - "Saved" screen in More listing bookmarks and notes, with export (Markdown, JSON) and "delete all".
 - Notes on hadith (after v1.1).
 - Backup: Room uses a write-ahead log, so recent notes may sit in `user.db-wal`; check what Auto Backup copies and checkpoint before backup.
+
+## Search (slice 3), added 2026-12-18
+Checked on 2026-12-18 (web, not run on a device):
+- Room docs now list `@Fts3`, `@Fts4` and `@Fts5` for FTS-backed entities. With `AndroidSQLiteDriver`, FTS3/4/5 depend on the phone's SDK; with `BundledSQLiteDriver` Room supports all FTS versions on every SDK. UNVERIFIED: that Room 2.8.5 (our version) already has `@Fts5`; the release notes page was too long to read fully.
+- CommonsWare says FTS5 is only likely on API 24+; an old SQLDelight issue reports "no such module: FTS5" on Android. The two sources disagree and neither is an official Android page. UNVERIFIED: FTS5 on the phone's own SQLite for API 24-33 (minSdk is 24).
+- FTS4 via `@Fts4` works since Room 2.1 and does not need a new library.
+
+| Open point | Options | Claude's lean (not decided) |
+| --- | --- | --- |
+| FTS type | (a) `@Fts4` + `unicode61`, no new dependency, works on minSdk 24, deviates from PLAN.md's FTS5. (b) `@Fts5` with `androidx.sqlite:sqlite-bundled`: a dependency outside the plan list, adds native libraries (APK size UNVERIFIED), needs the owner's "haan" | (a) |
+| What gets indexed | The Quran cache is files per surah and online-first, so today only surahs the user opened exist locally. Search before offline download finds only those. Options: (1) search the cached surahs only and say so on the screen; (2) do offline download (slice 4) first, then search over the full text | (2) |
