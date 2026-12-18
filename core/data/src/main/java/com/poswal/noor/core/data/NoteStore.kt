@@ -34,10 +34,7 @@ interface NoteStore {
 }
 
 /** The real store, in `user.db`. */
-class RoomNoteStore internal constructor(
-    private val dao: NoteDao,
-    private val now: () -> Long = System::currentTimeMillis
-) : NoteStore {
+class RoomNoteStore internal constructor(private val dao: NoteDao, private val now: () -> Long = System::currentTimeMillis) : NoteStore {
     override fun observeSurah(surah: Int): Flow<Map<Int, Note>> =
         dao.observe(QURAN, "$surah:").map { rows -> rows.mapNotNull { it.toNote() }.associateBy { it.ref.ayah } }
 
