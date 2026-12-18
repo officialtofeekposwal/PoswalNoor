@@ -28,6 +28,7 @@ dependencies {
     implementation(project(":core:network"))
     api(project(":core:prayer"))
     api(libs.datastore.preferences)
+    implementation(libs.work.runtime)
     coreLibraryDesugaring(libs.desugar)
     testImplementation(libs.junit)
 }

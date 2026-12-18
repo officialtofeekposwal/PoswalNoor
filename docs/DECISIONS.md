@@ -129,3 +129,6 @@ Checked on 2026-12-18 (web, not run on a device):
 | --- | --- | --- |
 | FTS type | (a) `@Fts4` + `unicode61`, no new dependency, works on minSdk 24, deviates from PLAN.md's FTS5. (b) `@Fts5` with `androidx.sqlite:sqlite-bundled`: a dependency outside the plan list, adds native libraries (APK size UNVERIFIED), needs the owner's "haan" | (a) |
 | What gets indexed | The Quran cache is files per surah and online-first, so today only surahs the user opened exist locally. Search before offline download finds only those. Options: (1) search the cached surahs only and say so on the screen; (2) do offline download (slice 4) first, then search over the full text | (2) |
+
+Owner decided 2026-12-18: (1) FTS type: `@Fts4` through Room with `unicode61`, no new library; this differs from PLAN.md's FTS5 and DECISIONS wins. (2) Order: offline download (slice 4, WorkManager 2.12.0, which is in the plan's list) comes first; search (slice 3) then runs over the full downloaded text. Slice numbers stay as in the 2026-12-17 order, but the work order is now 4, then 3.
+
