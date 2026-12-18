@@ -1,67 +1,70 @@
-# ANTIGRAVITY_REPORT.md
+# ANTIGRAVITY TEST REPORT
 
-**Repo:** `https://github.com/officialtofeekposwal/PoswalNoor-v3`  
-**App Branch / Commit Tested:** `claude/v1-app` (`a040dd6`, docs head `c577d1d`)  
-**Date:** 2026-12-18  
-
----
-
-## Summary: Ready for Next Phase?
-**YES for Slice 2 (Notes + Room + R8 + ktlint); NO for full v1.0 release.**
-
-- All **4 tasks** of this round **PASS**:
-  1. `ktlintCheck`: **0 errors** (including `NoteStore.kt` 137-char line and `NoteEntity.kt`).
-  2. `connectedDebugAndroidTest`: **23/23 PASS** on `poswalnoor_api34` (after 2 intermittent Compose 1.13.1 runtime crashes on earlier runs — documented below).
-  3. **Release (R8) Notes check (`app-release-debugsigned.apk`):** Installed, zero R8/Room crashes, note **add -> edit -> `am force-stop` restart persist -> delete** all verified end-to-end.
-  4. **Permissions / Secrets / Repo / APK Size:** **PASS** (5 allowed permissions, 0 `USE_EXACT_ALARM`, 0 secrets in repo and 2 DEX files, 0 forbidden files, `2,098,744` bytes).
-- **Still "Not run" (open gates for full v1.0):** Macrobenchmark on 2 low-end physical phones, real-phone TalkBack walkthrough, Hindi string review, and `bmgr` backup test.
+- **Tested App Commit:** `e18d713` (branch `claude/v1-app`, docs commit `2da7cfa` on top)
+- **Round:** Offline download, part 1 (WorkManager 2.12.0, `ACCESS_NETWORK_STATE`, `QuranDownloader`, `DownloadCard`, `DownloadSection`)
+- **Device:** Android Emulator `poswalnoor_api34` (`sdk_gphone64_x86_64`, Android 14 / API 34, RAM `2,534,124 kB` / ~2.42 GB)
 
 ---
 
-## Device / Emulator Used
-- **Emulator:** `poswalnoor_api34` (`emulator-5554`, `sdk_gphone64_x86_64`, `system-images;android-34;google_apis;x86_64`)
-- **Android Version:** 14 (API 34)
-- **RAM:** `2534120 kB` (~2.42 GB)
-- **Host:** Windows 10.0.26300, OpenJDK 21.0.12.1
+## Summary Table
+
+| Task | Status | Measured vs Target |
+| --- | --- | --- |
+| 1. Build + lint + unit + ktlint | **PASS** | `assembleDebug`, `assembleRelease`, `test` (71/71: 65 existing + 6 new, 0 fail, 0 skip), `ktlintCheck` (0 errors), `lintDebug` (0 errors) |
+| 2. Release APK permissions | **FAIL** | 2 extra permissions merged by WorkManager 2.12.0 (`WAKE_LOCK`, `FOREGROUND_SERVICE`) vs `scripts/allowed_permissions.txt`; `USE_EXACT_ALARM = 0` |
+| 3. `QuranDownloaderTest` (unit) | **PASS** | 5/5 tests pass (114 save, skip cached, 1 fail->pass, 3 fail->`IOException` + saved kept, `onProgress` sequence, cancellation, fake `pause`) |
+| 4. `DownloadCardTest` (unit) | **PASS** | 1/1 test passes (`Saved`, `Progress` running/waiting, `Stopped`, `Offer` idle & with saved count) |
+| 5. Download block UI test | **PASS** | `offer -> status/progress -> cancel -> offer` verified in Compose test + real-network 114 -> `Saved for offline use` |
+| 6. Full download size, time & offline reader | **PASS** | `english_rwwad` `1.0.22`: 114 files, `5,492,721` bytes (`5.24 MiB` / `5.49 MB`, `du -sk = 6052` KB), `< 90s` active download; Surah 2 & Surah 114 open in Airplane Mode |
+| 7. `am force-stop` mid-download & resume | **PASS** | Force-stopped at 17 files; relaunched -> WorkManager resumed (`40 of 114`); canceled at 51 -> Offer showed `51 of 114 surahs saved`; resumed to 114/114 |
+| 8. Light/Dark, 200% font, RTL, 48dp touch | **PASS** | `OfflineDownloadTest`: 200% font + RTL + Dark = 0 clipped text; `touchBoundsInRoot.height >= 48dp` for Offer & Cancel (M3 `Button` visual height is 40dp, touch target 48dp) |
+| 9. TalkBack semantics | **PASS** | Non-empty `SemanticsProperties.Text` verified on `quran_download_offer`, `quran_download_status`, `quran_download_cancel`, `quran_download_saved` |
+| 10. Release (R8) APK download | **PASS** | `app-release-debugsigned.apk` installed & ran download (`Downloading… 5 of 114 surahs saved`); `AndroidRuntime:E` = 0 |
+| 11. Connected regression + new UI tests | **PASS** | 25/25 pass (`AppFlowTest` 4, `HomeDailyAyahTest` 3, `NotesTest` 2, `OfflineDownloadTest` 2, `PrayerAlarmsClockTest` 2, `QuranJuzReaderTest` 3, `RenderingTest` 6, `RoomNoteStoreTest` 3) |
+| 12. Secrets, repo hygiene & release APK size | **PASS** | `FORBIDDEN_FILES=0`, `REPO_SECRETS=0`, `DEX_COUNT=2`, `APK_SECRETS=0`; `app-release-unsigned.apk` = `2,202,432` bytes (~2.10 MB < `31,457,280` bytes) |
 
 ---
 
-## Test Results Table (Tasks 1–4)
+## Failures
 
-| # | Task | Status | Measured Value | Target | Notes |
-| --- | --- | --- | --- | --- | --- |
-| 1 | `.\gradlew.bat ktlintCheck --console=plain` | **PASS** | **0 errors**, 0 warnings (including `NoteStore.kt` 137-char line and `NoteEntity.kt`) | 0 errors | Ran together with `assembleRelease` (`BUILD SUCCESSFUL in 7m 38s`) |
-| 2 | `.\gradlew.bat connectedDebugAndroidTest --console=plain` | **PASS (23/23)** | `AppFlowTest`: 4/4 (55.627s), `HomeDailyAyahTest`: 3/3 (9.679s), `NotesTest`: 2/2 (20.009s), `PrayerAlarmsClockTest`: 2/2 (2.408s), `QuranJuzReaderTest`: 3/3 (16.891s), `RenderingTest`: 6/6 (12.305s), `RoomNoteStoreTest`: 3/3 (0.633s) | 23/23 PASS | Note: 2 intermittent Compose 1.13.1 crashes occurred on earlier runs before clean 23/23 pass (see below) |
-| 3 | Release (R8) Notes check (`app-release-debugsigned.apk`) | **PASS** | Signed with `D:\Android\user-home\debug.keystore`; `adb install -r` Success; `ADDED_VISIBLE=True`, `EDITED_VISIBLE=True`, `PERSISTED_AFTER_RESTART=True` (after `am force-stop com.poswal.noor`), `DELETED_GONE=True`; `AndroidRuntime:E` = **0 crashes** | Install ok, 0 R8 crashes, notes persist across restart | Tested via `uiautomator dump` + `adb shell input` on `com.poswal.noor/.MainActivity` |
-| 4 | Permission, secret, repo, APK size (`app-release-unsigned.apk`) | **PASS** | 5 allowed permissions (`INTERNET`, `ACCESS_COARSE_LOCATION`, `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`) + `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`; 0 `USE_EXACT_ALARM`; 0 repo secrets; 0 secrets in 2 DEX files; 0 forbidden files; APK **2,098,744 bytes** (~2.00 MB) | 0 extra permissions, 0 `USE_EXACT_ALARM`, 0 secrets, APK < 31,457,280 bytes | Measured via `aapt2.exe` and DEX regex scan |
-
----
-
-## Intermittent Observations (Non-blocking / Compose 1.13.1)
-During the first two `connectedDebugAndroidTest` attempts on `poswalnoor_api34` (SwiftShader GPU), two different Compose runtime exceptions occurred, and the third run passed **23/23** cleanly:
-1. Run 1: `HomeDailyAyahTest#longAyah2_282At200PercentFontAndRtlDoesNotClipAndShareIs48dp` — `java.lang.ArrayIndexOutOfBoundsException: length=2560; index=-86` in `SlotWriter.moveSlotGapTo` (`WrappedComposition.dispose` during Activity teardown). Severity: Minor/Flaky (Compose `1.13.1` runtime).
-2. Run 2: `AppFlowTest#themeChoiceAndLocationRemovalInMore` — `java.lang.IllegalArgumentException: performMeasureAndLayout called during measure layout` in `MeasureAndLayoutDelegate.measureAndLayout`. Severity: Minor/Flaky (Compose `1.13.1` runtime).
+### Task 2 — Extra Permissions Merged in Release APK (`WAKE_LOCK`, `FOREGROUND_SERVICE`)
+- **Severity:** Blocker
+- **Steps to Reproduce:**
+  1. Run `.\gradlew.bat assembleRelease --console=plain`
+  2. Run `D:\Android\Sdk\build-tools\36.0.0\aapt2.exe dump permissions app\build\outputs\apk\release\app-release-unsigned.apk`
+  3. Compare output against `scripts/allowed_permissions.txt`
+- **Observed Merged Permissions:**
+  - `android.permission.INTERNET`
+  - `android.permission.ACCESS_NETWORK_STATE`
+  - `android.permission.ACCESS_COARSE_LOCATION`
+  - `android.permission.POST_NOTIFICATIONS`
+  - `android.permission.SCHEDULE_EXACT_ALARM`
+  - `android.permission.RECEIVE_BOOT_COMPLETED`
+  - `android.permission.WAKE_LOCK` *(NOT in `scripts/allowed_permissions.txt`)*
+  - `android.permission.FOREGROUND_SERVICE` *(NOT in `scripts/allowed_permissions.txt`)*
+  - `com.poswal.noor.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`
+  - `USE_EXACT_ALARM`: `0`
+- **Suspected File:** `app/src/main/AndroidManifest.xml` / WorkManager 2.12.0 manifest merger (`androidx.work:work-runtime-ktx`). Needs `tools:node="remove"` (if unused) or owner sign-off to update `scripts/allowed_permissions.txt` and privacy docs.
 
 ---
 
 ## Commands Actually Run
+
 ```powershell
-Set-Location "D:\Desktop\PoswalNoor\PoswalNoor-v3"
-git checkout claude/v1-app; git pull --rebase
-.\gradlew.bat ktlintCheck assembleRelease --console=plain
-D:\Android\Sdk\build-tools\36.0.0\aapt2.exe dump permissions "app\build\outputs\apk\release\app-release-unsigned.apk"
+git pull --rebase
+.\gradlew.bat assembleDebug assembleRelease test ktlintCheck lintDebug --console=plain
+D:\Android\Sdk\build-tools\36.0.0\aapt2.exe dump permissions app\build\outputs\apk\release\app-release-unsigned.apk
 .\gradlew.bat connectedDebugAndroidTest --console=plain
-D:\Android\Sdk\build-tools\36.0.0\zipalign.exe -f 4 "app\build\outputs\apk\release\app-release-unsigned.apk" "app\build\outputs\apk\release\app-release-aligned.apk"
-D:\Android\Sdk\build-tools\36.0.0\apksigner.bat sign --ks "D:\Android\user-home\debug.keystore" --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out "app\build\outputs\apk\release\app-release-debugsigned.apk" "app\build\outputs\apk\release\app-release-aligned.apk"
-D:\Android\Sdk\build-tools\36.0.0\apksigner.bat verify "app\build\outputs\apk\release\app-release-debugsigned.apk"
-adb install -r "app\build\outputs\apk\release\app-release-debugsigned.apk"
-adb shell am start -W -S -n com.poswal.noor/.MainActivity
-adb shell am force-stop com.poswal.noor
-adb logcat -d -s AndroidRuntime:E
+.\gradlew.bat ktlintCheck --console=plain
+D:\Android\Sdk\build-tools\36.0.0\apksigner.bat sign --ks D:\Android\user-home\debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out app\build\outputs\apk\release\app-release-debugsigned.apk app\build\outputs\apk\release\app-release-unsigned.apk
+D:\Android\Sdk\platform-tools\adb.exe -s emulator-5554 install -r app\build\outputs\apk\release\app-release-debugsigned.apk
+D:\Android\Sdk\platform-tools\adb.exe -s emulator-5554 logcat -d -s AndroidRuntime:E
 ```
 
-### Not Run (kept open per instructions)
-- **Macrobenchmark** on 2 low-end physical phones
-- **Real-phone TalkBack** walkthrough
-- **Hindi string review** by a second reader
-- **`bmgr` backup test** (`Backup Manager currently disabled` on `poswalnoor_api34`)
+## Not Run (with Reason)
+- **Macrobenchmark, real-phone TalkBack, Hindi review, `bmgr`:** Kept as "Not run" per round instructions.
+
+---
+
+## Summary
+- **Ready for next phase:** **NO** (Blocked by Task 2: WorkManager 2.12.0 merged `WAKE_LOCK` and `FOREGROUND_SERVICE` into the release APK manifest outside `scripts/allowed_permissions.txt`).
