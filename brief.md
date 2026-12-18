@@ -3,7 +3,7 @@
 Pehle briefs: `docs/briefs/` (purana: `brief_2026-12-18_ktlint_round.md`). Antigravity ki taaza report (`33201e4`, `a040dd6` par): ktlintCheck 0 errors, 23/23 connected tests (teesri run), release (R8) notes theek, permissions/secrets/size theek; slice 2 ke liye YES. Plain markdown.
 
 ## 1. Kya ho gaya (Done)
-Sab kuch: **BUILT, NOT TESTED**. Sirf itna pata hai: GitHub Actions ka Build step (`assembleDebug assembleRelease`) data layer ke commit `7acc52f` par success hai (WorkManager 2.12.0 compile hua). Owner ke faisle (2026-12-18): search ke liye `@Fts4` (koi nayi library nahi), aur pehle offline download, phir search.
+Sab kuch: **BUILT, NOT TESTED**. Sirf itna pata hai: GitHub Actions ka Build step (`assembleDebug assembleRelease`) commits `7acc52f` (data layer) aur `e18d713` (UI) par success hai (WorkManager 2.12.0 compile hua). Owner ke faisle (2026-12-18): search ke liye `@Fts4` (koi nayi library nahi), aur pehle offline download, phir search.
 
 | Feature | Files | Status |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Sab kuch: **BUILT, NOT TESTED**. Sirf itna pata hai: GitHub Actions ka Build ste
 | `OfflineDownloads` (start, cancel, state as Flow), `DownloadWorker` (Wi-Fi only, backoff 30 s, 4 runs) | `core/data/.../OfflineDownloads.kt` | BUILT, NOT TESTED |
 | `QuranRepository.isCached`, `cachedCount` (sirf file check) | `core/data/.../QuranRepository.kt` | BUILT, NOT TESTED |
 | Permission `ACCESS_NETWORK_STATE` (PERMISSIONS.md mein "planned" thi) | `app/src/main/AndroidManifest.xml`, `scripts/allowed_permissions.txt`, `docs/PERMISSIONS.md` | BUILT, NOT TESTED |
-| Quran list par download block: Offer, Waiting/Running (progress + Cancel), Stopped (Retry), Saved; en + hi strings; testtags | `feature/quran/.../DownloadCard.kt` (pure logic), `DownloadSection.kt`, `QuranListScreen.kt`, `QuranTab.kt`, `strings.xml`, `docs/TESTTAGS.md` | UI commit abhi push hona hai; Build step ka result neeche "Next" mein |
+| Quran list par download block: Offer, Waiting/Running (progress + Cancel), Stopped (Retry), Saved; en + hi strings; testtags | `feature/quran/.../DownloadCard.kt` (pure logic), `DownloadSection.kt`, `QuranListScreen.kt`, `QuranTab.kt`, `strings.xml`, `docs/TESTTAGS.md` | BUILT, NOT TESTED (Build step commit `e18d713` par success) |
 | Docs: DECISIONS (search faisle, offline download), ROADMAP, UNTESTED, PERMISSIONS | `docs/` | updated |
 
 ## 2. Kya abhi nahi hua / adhoora
@@ -22,7 +22,7 @@ Sab kuch: **BUILT, NOT TESTED**. Sirf itna pata hai: GitHub Actions ka Build ste
 - **UNVERIFIED:** WorkManager 2.12.0 apne manifest se kaun si permissions merge karta hai (AAR is workspace se padh nahi sakte); QuranEnc ke terms: 114 requests har phone se; ek translation ka size aur download ka time.
 
 ## 3. Aage kya karenge (Next)
-- UI commit ka Build step padhna; phir Antigravity ki report.
+- Antigravity ki report (tested commit `e18d713`).
 - Owner se chahiye: (a) QuranEnc terms padho (bulk fetch theek hai ya nahi); ye item 11 (starter bundle, proxy) ko bhi decide karta hai; (b) real low-end phone, Macrobenchmark ki haan; (c) Hindi reader.
 - Antigravity ka clean report aane par: search slice 3 (`@Fts4`, Arabic harakat hata ke alag column, `unicode61`).
 
