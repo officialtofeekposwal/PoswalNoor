@@ -8,9 +8,10 @@
 | SCHEDULE_EXACT_ALARM | Alerts on time; without it they are inexact and Home warns | The user taps "Allow exact alarms" |
 | RECEIVE_BOOT_COMPLETED | Set alarms again after a restart | Install time |
 | ACCESS_NETWORK_STATE | Download the Quran for offline use on Wi-Fi only | Install time |
+| WAKE_LOCK | WorkManager keeps the phone awake for a moment while the offline download runs. Added by WorkManager; the owner allowed it on 2026-12-18 | Install time |
 
 Planned: VIBRATE (v1.1).
 
-UNVERIFIED (2026-12-18): WorkManager 2.12.0 merges its own permissions into the manifest (probably WAKE_LOCK, FOREGROUND_SERVICE and the two above). The AAR could not be read from this workspace (dl.google.com is blocked). If the CI permission check or the Antigravity report lists extras, remove them with `tools:node="remove"` or ask the owner. We never start a foreground service.
+WorkManager 2.12.0 merges `WAKE_LOCK` and `FOREGROUND_SERVICE` into the manifest (seen in the Antigravity report of 2026-12-18). `FOREGROUND_SERVICE` is removed in `AndroidManifest.xml` with `tools:node="remove"`, because we never start a foreground service. `WAKE_LOCK` stays, owner decision 2026-12-18. UNVERIFIED: that removing `WAKE_LOCK` would crash WorkManager; it was not tried.
 
 Never: USE_EXACT_ALARM, fine or background location, contacts, phone state, broad storage, advertising ID.

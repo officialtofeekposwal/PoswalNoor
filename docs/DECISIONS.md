@@ -145,6 +145,7 @@ Owner decided 2026-12-18: (1) FTS type: `@Fts4` through Room with `unicode61`, n
 | UI | One block under the translation button on the Quran list: offer, waiting/running with progress and cancel, stopped with Retry, saved | PLAN.md: progress and storage size shown |
 
 UNVERIFIED: QuranEnc's terms for fetching all 114 surahs of a translation from every phone (rate limits, bulk use). The owner should read the terms; this also decides item 11 (starter bundle and proxy).
-UNVERIFIED: the size of one downloaded translation on the phone. Antigravity should measure `files/quran/<key>/<version>/`.
+Measured by Antigravity 2026-12-18: `english_rwwad` 1.0.22 is 114 files, 5,492,721 bytes (5.24 MiB), under 90 s on the emulator's network. Other translations not measured.
+Owner decided 2026-12-18: `WAKE_LOCK` (merged by WorkManager) is allowed; `FOREGROUND_SERVICE` is removed in the manifest.
 Later (scope freeze): a "use mobile data" choice; delete a download; storage size on a Downloads screen; downloading the tafsir; Quran text in the Arabic column for search.
 
