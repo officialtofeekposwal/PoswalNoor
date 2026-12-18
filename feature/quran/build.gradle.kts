@@ -36,4 +36,5 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.activity.compose)
     coreLibraryDesugaring(libs.desugar)
+    testImplementation(libs.junit)
 }
