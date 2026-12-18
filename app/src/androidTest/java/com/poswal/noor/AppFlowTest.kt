@@ -91,6 +91,7 @@ class AppFlowTest {
     @Test
     fun openAlFatihahFromTheLiveSource() {
         startIfWelcome()
+        waitForText(text(QuranR.string.quran))
         compose.onNodeWithText(text(QuranR.string.quran)).performClick()
         waitForText(text(QuranR.string.surahs))
         compose.onNodeWithTag("surah-1").performClick()
