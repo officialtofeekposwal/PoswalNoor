@@ -31,6 +31,7 @@ class QuranDownloader(
             fetch(translation, surah)
             saved++
             onProgress(saved)
+            pause(POLITE_PAUSE_MS)
         }
         return saved
     }
@@ -52,5 +53,8 @@ class QuranDownloader(
     companion object {
         const val DEFAULT_ATTEMPTS = 3
         private const val RETRY_PAUSE_MS = 2_000L
+
+        /** A short rest after each surah, so 114 requests do not hit the source at full speed. */
+        private const val POLITE_PAUSE_MS = 250L
     }
 }

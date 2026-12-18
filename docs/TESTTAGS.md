@@ -59,3 +59,14 @@ The reference label "S:A" has contentDescription "Daily ayah, S:A".
 
 ## Not yet tagged
 Home, Prayer times, Settings, Location, Welcome and More screens were written before this scheme. Older tests find them by text.
+
+## Quran list: offline download (`DownloadSection.kt`)
+| Tag | What |
+| --- | --- |
+| `quran_download_offer` | Button "Download for offline (Wi-Fi)". Starts the background download |
+| `quran_download_status` | Text: "N of 114 surahs saved", waiting, running or stopped line |
+| `quran_download_progress` | Progress bar, N / 114 |
+| `quran_download_cancel` | Button "Cancel download" (while waiting or running) |
+| `quran_download_retry` | Button "Retry" (after the download stopped) |
+| `quran_download_saved` | Text "Saved for offline use" (all 114 surahs are on the phone) |
+

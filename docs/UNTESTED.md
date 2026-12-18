@@ -32,3 +32,9 @@
 | Release APK (R8) signing | The debug-signed copy was tested on 2026-12-18. The real release has no `signingConfig`; the owner decides the key (see DECISIONS: Play v2.0.0 question) |
 
 | Compose 1.13.1 crashes in UI tests | Antigravity 2026-12-18: two earlier runs on `a040dd6` failed once each (`SlotWriter.moveSlotGapTo` index out of bounds in `HomeDailyAyahTest`; `performMeasureAndLayout called during measure layout` in `AppFlowTest`), the third run passed 23/23. Cause unknown; may be the emulator (SwiftShader) or Compose. Watch for repeats |
+| Offline download of a whole translation (`QuranDownloader`, `OfflineDownloads`, `DownloadWorker`, download block on the Quran list) | Built 2026-12-18, not tested. The CI Build step compiled it with WorkManager 2.12.0. Nothing run: resume after a stop, 3 tries and job retries, Wi-Fi-only wait, cancel, progress count, a full 114-surah download, reading offline afterwards, restart/reboot while downloading, storage full, Doze |
+| Permissions merged in by WorkManager | UNVERIFIED. The AAR manifest could not be read here (dl.google.com is blocked). `ACCESS_NETWORK_STATE` was added on purpose; extras (for example `WAKE_LOCK`, `FOREGROUND_SERVICE`) would break the permission rule |
+| Size of one downloaded translation, and the time a full download takes | UNVERIFIED, not measured |
+| QuranEnc terms for fetching all surahs from every phone | UNVERIFIED. Owner to read the terms |
+| Hindi strings of the download block | Not reviewed by a second person |
+| Quran list with the new download block | Existing tests find `surah-1` and `quran_chooseTranslation`; the block adds height above the list. Not run |

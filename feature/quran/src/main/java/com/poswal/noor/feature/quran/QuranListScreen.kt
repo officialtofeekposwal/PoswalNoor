@@ -33,7 +33,8 @@ fun QuranListScreen(
     onChooseTranslation: () -> Unit,
     showJuz: Boolean,
     onShowJuz: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    downloadSection: (@Composable () -> Unit)? = null
 ) {
     LazyColumn(modifier = modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         item {
@@ -42,6 +43,7 @@ fun QuranListScreen(
                 TextButton(onClick = onChooseTranslation, modifier = Modifier.testTag("quran_chooseTranslation")) {
                     Text(reading.translation?.title ?: stringResource(R.string.choose_translation))
                 }
+                downloadSection?.invoke()
                 reading.lastRead?.let { ref ->
                     TextButton(onClick = { onOpen(ref) }, modifier = Modifier.testTag("quran_continueReading")) {
                         Text(stringResource(R.string.continue_reading, ref.surah, ref.ayah))

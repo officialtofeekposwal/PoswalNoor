@@ -119,6 +119,10 @@ fun QuranTab(modifier: Modifier = Modifier) {
     }
 
     val translation = reading.translation
+    val downloadSection: (@Composable () -> Unit)? = translation?.let { chosen ->
+        val section: @Composable () -> Unit = { DownloadSection(chosen, repository) }
+        section
+    }
     when {
         choosing -> {
             val choices = load(chooserLanguage, attempt) { repository.translations(chooserLanguage) }
@@ -154,7 +158,8 @@ fun QuranTab(modifier: Modifier = Modifier) {
             onChooseTranslation = { choosing = true },
             showJuz = showJuz,
             onShowJuz = { showJuz = it },
-            modifier = modifier
+            modifier = modifier,
+            downloadSection = downloadSection
         )
         else -> {
             val surah = openSurah

@@ -35,4 +35,11 @@
     <string name="note_delete">Delete note</string>
     <string name="note_cancel">Cancel</string>
     <string name="note_label">Note: %1$s</string>
+    <string name="download_offer">Download for offline (Wi-Fi)</string>
+    <string name="download_saved_count">%1$d of %2$d surahs saved</string>
+    <string name="download_waiting">Waiting for Wi-Fi… %1$d of %2$d surahs saved</string>
+    <string name="download_running">Downloading… %1$d of %2$d surahs saved</string>
+    <string name="download_cancel">Cancel download</string>
+    <string name="download_stopped">Download stopped. %1$d of %2$d surahs saved</string>
+    <string name="download_done">Saved for offline use</string>
 </resources>

@@ -35,4 +35,11 @@
     <string name="note_delete">नोट हटाएँ</string>
     <string name="note_cancel">रद्द करें</string>
     <string name="note_label">नोट: %1$s</string>
+    <string name="download_offer">ऑफ़लाइन के लिए डाउनलोड करें (Wi-Fi)</string>
+    <string name="download_saved_count">%1$d / %2$d सूरतें सेव हैं</string>
+    <string name="download_waiting">Wi-Fi का इंतज़ार… %1$d / %2$d सूरतें सेव हैं</string>
+    <string name="download_running">डाउनलोड हो रहा है… %1$d / %2$d सूरतें सेव हैं</string>
+    <string name="download_cancel">डाउनलोड रद्द करें</string>
+    <string name="download_stopped">डाउनलोड रुक गया। %1$d / %2$d सूरतें सेव हैं</string>
+    <string name="download_done">ऑफ़लाइन पढ़ने के लिए सेव है</string>
 </resources>

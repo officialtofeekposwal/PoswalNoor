@@ -132,3 +132,19 @@ Checked on 2026-12-18 (web, not run on a device):
 
 Owner decided 2026-12-18: (1) FTS type: `@Fts4` through Room with `unicode61`, no new library; this differs from PLAN.md's FTS5 and DECISIONS wins. (2) Order: offline download (slice 4, WorkManager 2.12.0, which is in the plan's list) comes first; search (slice 3) then runs over the full downloaded text. Slice numbers stay as in the 2026-12-17 order, but the work order is now 4, then 3.
 
+
+
+## Offline download (slice 4, first part), added 2026-12-18
+| Topic | Decision | Why |
+| --- | --- | --- |
+| What is downloaded | All 114 surahs of the chosen translation version, saved by `QuranRepository` as the same cache files the reader already uses | No second copy of the text; the reader and search read one place |
+| Resume | Skip surahs already saved; a stopped job continues after the last saved surah. 3 tries per surah, then WorkManager retries the job (4 runs in all, exponential backoff from 30 s) | PLAN.md: resume, 3 retries, then a Retry button |
+| Network | Wi-Fi only (`NetworkType.UNMETERED`), fixed in this part | PLAN.md: Wi-Fi only is the default. Later: a "use mobile data" choice, which needs replace-not-keep work |
+| Progress | Counted from the files on the phone plus the job's own progress; no `download_job` table | A table would be a Room migration (version 2) for little gain; revisit if the Downloads screen needs history |
+| Pace | 250 ms rest after each surah | Be gentle with the source |
+| UI | One block under the translation button on the Quran list: offer, waiting/running with progress and cancel, stopped with Retry, saved | PLAN.md: progress and storage size shown |
+
+UNVERIFIED: QuranEnc's terms for fetching all 114 surahs of a translation from every phone (rate limits, bulk use). The owner should read the terms; this also decides item 11 (starter bundle and proxy).
+UNVERIFIED: the size of one downloaded translation on the phone. Antigravity should measure `files/quran/<key>/<version>/`.
+Later (scope freeze): a "use mobile data" choice; delete a download; storage size on a Downloads screen; downloading the tafsir; Quran text in the Arabic column for search.
+
