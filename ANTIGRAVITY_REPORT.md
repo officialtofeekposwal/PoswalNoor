@@ -1,6 +1,6 @@
 # ANTIGRAVITY_REPORT.md
 
-- **Tested commit:** `f2a1ae3` (app code `313cc35` + optional release signing from env vars)
+- **Tested commit:** `e26bf94` (app code `313cc35` + optional release signing + docs + `LICENSE`)
 - **Branch:** `claude/v1-app`
 - **Repository:** `officialtofeekposwal/PoswalNoor-v3`
 - **Date:** 2026-12-19
@@ -9,68 +9,73 @@
 
 | # | Task | Status | Measured vs Target |
 |---|------|--------|--------------------|
-| 1 | Signed `assembleRelease` + `apksigner verify --print-certs` | Not Run (waiting for keystore) | Env vars `POSWALNOOR_KEYSTORE`, `POSWALNOOR_STORE_PASSWORD`, `POSWALNOOR_KEY_ALIAS`, `POSWALNOOR_KEY_PASSWORD` are all unset (`False`). Unsigned `:app:assembleRelease` passed (`BUILD SUCCESSFUL in 2m 8s`, `2,236,068` bytes, SHA-256 `56FD0C76AA5434A9848E775D1470EEE03157163DFA109C797ECB326DA43868E3`). |
-| 2 | Install signed release APK on emulator + About screen + `AndroidRuntime:E = 0` | Not Run (blocked by Task 1) | Waiting for signed `app-release.apk`. |
-| 3 | Gate 1 re-run: wipe-data emulator + `-dns-server 103.212.157.21` + `:app:connectedDebugAndroidTest` | **PASS** | **33/33 PASS, 0 fail, 0 error, 0 skip** (target: 33/33). `AppFlowTest` (4/4, live `quranenc.com` worked), `SearchScreenTest` (2/2). Early `+10s` post-boot ping failed before Wi-Fi settled (`Network is unreachable`). |
-| 3b | GitHub CI (`f2a1ae3`) | **PASS** | Run `50496601885`: **success** (5m9s). |
-| 4 | Release steps on `officialtofeekposwal/PoswalNoor` | Paused (owner decision) | Waiting for owner confirmation on: (1) keystore path + local env vars, (2) `LICENSE` file (`Test-Path LICENSE = False`), (3) reusing existing `v3.0.0` release (`assets: []`). |
+| 1 | `LICENSE` vs `https://www.gnu.org/licenses/gpl-3.0.txt` (ignore line endings) | **PASS (minor URL diff)** | Only 4 URL lines differ (`http://` legacy URLs in repo vs `https://` on `gnu.org`); 0 legal-text differences across 674 lines. Exact diff below. |
+| 2 | Keystore env vars + signed `assembleRelease` + `apksigner verify` | **Not Run (stopped)** | All 4 env vars are **unset** (`False`) in Process, User, and Machine scopes: `POSWALNOOR_KEYSTORE=False`, `POSWALNOOR_STORE_PASSWORD=False`, `POSWALNOOR_KEY_ALIAS=False`, `POSWALNOOR_KEY_PASSWORD=False`. Stopped here per instructions. |
+| 3 | Install signed release APK on emulator + More -> About + `AndroidRuntime:E = 0` | **Not Run** | Blocked by Task 2 (no signed APK yet). |
+| 4 | GitHub CI on `e26bf94` | `in_progress` | Run `50499407708` (`docs: add GPL-3.0 LICENSE and README licence section`) was still `in_progress` at report time. Prior run `50498611449` (`a62e6f6`) = **success** (4m56s); `50496601885` (`f2a1ae3`) = **success** (5m9s). |
+| 5 | Release on `officialtofeekposwal/PoswalNoor` | **Not Run (stopped after read-only check)** | Blocked by Task 2 (and note tag `v3.0.0` details below — moving it to a new commit would require a force-move). |
 
-## Per-Suite Connected Results (Task 3: `33/33 PASS`)
+## Task 1: `LICENSE` Diff Details
 
-| Suite | Passed / Total | Failures | Errors | Time |
-|-------|----------------|----------|--------|------|
-| `com.poswal.noor.AppFlowTest` | 4 / 4 | 0 | 0 | 46.729s |
-| `com.poswal.noor.DownloadManageTest` | 3 / 3 | 0 | 0 | 9.811s |
-| `com.poswal.noor.HomeDailyAyahTest` | 3 / 3 | 0 | 0 | 8.784s |
-| `com.poswal.noor.NotesTest` | 2 / 2 | 0 | 0 | 83.368s |
-| `com.poswal.noor.OfflineDownloadTest` | 2 / 2 | 0 | 0 | 10.891s |
-| `com.poswal.noor.PrayerAlarmsClockTest` | 2 / 2 | 0 | 0 | 2.443s |
-| `com.poswal.noor.QuranJuzReaderTest` | 3 / 3 | 0 | 0 | 19.621s |
-| `com.poswal.noor.RenderingTest` | 6 / 6 | 0 | 0 | 13.761s |
-| `com.poswal.noor.RoomNoteStoreTest` | 3 / 3 | 0 | 0 | 0.392s |
-| `com.poswal.noor.SearchDatabaseTest` | 3 / 3 | 0 | 0 | 0.984s |
-| `com.poswal.noor.SearchScreenTest` | 2 / 2 | 0 | 0 | 7.775s |
-| **Total** | **33 / 33** | **0** | **0** | — |
+Only 4 lines differ between `https://www.gnu.org/licenses/gpl-3.0.txt` and `LICENSE` (line endings normalized to LF):
 
-## Failures
+```diff
+@@ -3,3 +3,3 @@
+- Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
++ Copyright (C) 2007 Free Software Foundation, Inc. <http://fsf.org/>
+@@ -647,3 +647,3 @@
+-    along with this program.  If not, see <https://www.gnu.org/licenses/>.
++    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+@@ -666,3 +666,3 @@
+-<https://www.gnu.org/licenses/>.
++<http://www.gnu.org/licenses/>.
+@@ -673,2 +673,2 @@
+-<https://www.gnu.org/licenses/why-not-lgpl.html>.
++<http://www.gnu.org/philosophy/why-not-lgpl.html>.
+```
 
-None in Gate 1 (`33/33 PASS`) and none in CI (`50496601885`).
+Note: Line 4 (`http://fsf.org/`) is in the header just before the Preamble; lines 648, 667, and 674 are inside "How to Apply These Terms to Your New Programs". No substantive wording changes.
+
+## Task 5: Existing `PoswalNoor` `v3.0.0` Release (Read-Only Inspection)
+
+- **URL:** `https://github.com/officialtofeekposwal/PoswalNoor/releases/tag/v3.0.0`
+- **Tag:** `v3.0.0` (annotated tag SHA `b1812223726c5495711ee7533216a499e8698340`) -> points to commit **`4aabc2b0c6713a5191856d4507e2e8ddb7b45874`** (same as `refs/heads/main`)
+- **Author / tagger:** `officialtofeekposwal`
+- **isDraft:** `false`
+- **isPrerelease:** `false`
+- **publishedAt:** `2026-12-19T09:23:42Z`
+- **assets:** `[]` (empty — no APK attached)
+- **Current body summary:** Documents `applicationId = com.poswal.noor`, `versionCode = 4`, `versionName = 3.0.0`, unsigned APK size `2,236,068` bytes, prayer times/alerts, Quran reader, offline download, search, notes, More/credits, minimal permissions, QuranEnc UNVERIFIED live API notice, and notes real phone / TalkBack / Macrobenchmark / license selection still open (needs updating for GPL-3.0 + signed APK).
+- **Important tag note:** Because `v3.0.0` is already on commit `4aabc2b`, pointing `v3.0.0` at a new commit with `LICENSE` + signing changes would require **force-moving** the tag. Per instructions, do **not** force-move tags without owner confirmation (alternatives: keep tag at `4aabc2b` and only attach the signed APK + update release notes, or confirm creating `v3.0.1`).
 
 ## Device Used
 
-- **Emulator:** `poswalnoor_api34` (Android 14 / API 34, 2560 MB RAM, `swiftshader_indirect`, `-wipe-data -dns-server 103.212.157.21`).
-- **Real phone (Samsung Galaxy M36 5G):** Not connected during this run.
+- Not launched this round (stopped at Task 2 because keystore env vars are unset).
 
 ## Commands Run
 
 ```powershell
 git pull --rebase origin claude/v1-app
 git rev-parse --short HEAD
-Test-Path LICENSE
-gh run list --repo officialtofeekposwal/PoswalNoor-v3 --limit 3
-.\gradlew.bat :app:assembleRelease --console=plain
-D:\Android\Sdk\emulator\emulator.exe -avd poswalnoor_api34 -wipe-data -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -dns-server 103.212.157.21
-adb -s emulator-5554 shell getprop net.dns1
-adb -s emulator-5554 shell ping -c 2 8.8.8.8
-adb -s emulator-5554 shell ping -c 3 quranenc.com
-$env:ANDROID_SERIAL='emulator-5554'; .\gradlew.bat :app:connectedDebugAndroidTest --console=plain
-adb -s emulator-5554 emu kill
-Get-FileHash app\build\outputs\apk\release\app-release-unsigned.apk -Algorithm SHA256
+# Checked bool existence only (no values printed) in Process, User, and Machine scopes:
+# POSWALNOOR_KEYSTORE, POSWALNOOR_STORE_PASSWORD, POSWALNOOR_KEY_ALIAS, POSWALNOOR_KEY_PASSWORD
+curl.exe -fsSL --max-time 15 https://www.gnu.org/licenses/gpl-3.0.txt -o official_curl.txt
+git diff --no-index --unified=1 official_norm.txt local_norm.txt
+gh run list --repo officialtofeekposwal/PoswalNoor-v3 --limit 5
+gh run view 50499407708 --repo officialtofeekposwal/PoswalNoor-v3 --json status,conclusion,displayTitle,headSha
+gh release view v3.0.0 --repo officialtofeekposwal/PoswalNoor --json tagName,targetCommitish,author,isDraft,isPrerelease,publishedAt,url,assets,body
+gh api repos/officialtofeekposwal/PoswalNoor/git/ref/tags/v3.0.0
+gh api repos/officialtofeekposwal/PoswalNoor/git/tags/b1812223726c5495711ee7533216a499e8698340
+gh api repos/officialtofeekposwal/PoswalNoor/git/ref/heads/main
 ```
 
 ## Not Run (with Reasons)
 
-- **Task 1 (signed `app-release.apk` + `apksigner verify`):** Signing env vars are not set on this PC yet; owner has not supplied the keystore path.
-- **Task 2 (signed APK emulator install + About screen):** Depends on Task 1.
-- **Task 4 (`PoswalNoor` release update / APK attach):** Paused for owner decision on reusing the existing `v3.0.0` release (`assets: []`) and adding the `LICENSE` file.
+- **Task 2 (`assembleRelease` signed + `apksigner verify`):** All 4 keystore env vars are unset (`False`) in Process, User, and Machine environments on this PC.
+- **Task 3 (emulator install of signed APK + About + `AndroidRuntime:E`):** Blocked by Task 2.
+- **Task 5 (merge/tag/release update on `PoswalNoor`):** Blocked by Task 2, and moving existing tag `v3.0.0` off `4aabc2b` would require a force-move (needs owner decision).
 - **Real phone (M36 5G), live TalkBack, Macrobenchmark, Hindi review, `bmgr`, `ocr`, `mobile-agent-testers`:** Remain open per project instructions.
-
-## Open Questions for Owner
-
-1. Keystore file path on this PC (and set `POSWALNOOR_KEYSTORE`, `POSWALNOOR_STORE_PASSWORD`, `POSWALNOOR_KEY_ALIAS`, `POSWALNOOR_KEY_PASSWORD` in your local shell — never paste passwords in chat/repo).
-2. `officialtofeekposwal/PoswalNoor` already has a `v3.0.0` release (`https://github.com/officialtofeekposwal/PoswalNoor/releases/tag/v3.0.0`, `assets: []`). Reuse it to attach the signed APK, or replace/re-tag?
-3. `LICENSE` file is still missing (`Test-Path LICENSE = False`). Add it before finalizing the release?
 
 ## Ready
 
-**Ready: YES for Gate 1 & CI (33/33 PASS, CI green)** — Waiting only on the owner's keystore env vars and `LICENSE` / existing `v3.0.0` release decision to build, verify, and attach the signed `app-release.apk`.
+**Ready: NO (waiting on keystore env vars & tag decision)** — `LICENSE` matches GPL-3.0 except for 4 legacy `http://` URLs. Once the owner sets the 4 `POSWALNOOR_*` env vars on this PC and confirms whether to (a) keep tag `v3.0.0` on `4aabc2b` and attach the signed APK, or (b) bump to `v3.0.1` without force-moving any tag, Tasks 2, 3, and 5 can finish immediately.
