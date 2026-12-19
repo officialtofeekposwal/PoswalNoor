@@ -141,6 +141,9 @@ class OfflineDownloadTest {
             compose.onAllNodesWithTag("quran_download_saved").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithTag("quran_download_saved").assertIsDisplayed()
+        assertTrue(compose.onAllNodesWithTag("quran_download_mobile").fetchSemanticsNodes().isEmpty())
+        compose.onNodeWithTag("quran_download_size").assertIsDisplayed()
+        compose.onNodeWithTag("quran_download_delete").assertIsDisplayed()
         assertNoSideClipping()
     }
 }
