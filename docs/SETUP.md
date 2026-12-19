@@ -16,4 +16,12 @@ Every CI run uploads `poswalnoor-debug-apk`. Open the run in the GitHub Actions 
 Each CI run signs with a new debug key, so uninstall the previous debug build first.
 
 ## Keys
-None are needed yet. When they are, put them in `local.properties` (gitignored).
+Debug builds need none. A signed release APK needs a keystore that lives only on the owner's machine (`*.jks` and `*.keystore` are gitignored).
+`:app` signs the release build only when all four environment variables are set; otherwise the release APK stays unsigned (CI does this):
+
+    POSWALNOOR_KEYSTORE        full path to the .jks file
+    POSWALNOOR_STORE_PASSWORD
+    POSWALNOOR_KEY_ALIAS
+    POSWALNOOR_KEY_PASSWORD
+
+Then `./gradlew assembleRelease` writes `app-release.apk`. Keep the keystore and its passwords backed up outside the repo: if the key is lost, updates cannot be signed with the same key. Never paste passwords into chat; if one leaks, change it.

@@ -21,7 +21,7 @@ In the app now:
 | Resource | Used for | Licence |
 | --- | --- | --- |
 | QuranEnc.com | Quran text, translations, tafsir | Terms above |
-| Adhan (adhan2, `com.batoulapps.adhan`) | Prayer times | UNVERIFIED (not read yet) |
+| Adhan (adhan2, `com.batoulapps.adhan`) | Prayer times | MIT per the GitHub repo page (batoulapps/adhan-kotlin). The LICENSE file text itself was not read: UNVERIFIED until the owner or Antigravity opens it |
 | Umm al-Qura calendar (Java `HijrahDate`) | Hijri date | Platform |
 | Wikipedia Juz, alquran.cloud/juzs | Reading only, for juz start positions | UNVERIFIED; no file copied |
 | Kotlin, kotlinx.serialization, AndroidX (Compose, Material 3, Room, WorkManager, DataStore, Activity) | Build and runtime | Apache-2.0 (UNVERIFIED per artefact, check before release) |

@@ -217,3 +217,11 @@ UNVERIFIED: that `pruneWork()` clears the card in time on all devices (the card 
 
 Later (scope freeze): total storage line on the More screen (Quran text + search index + notes); delete only the search index; per-translation list of downloads; ask before downloading on a metered network.
 
+
+## Release signing (2026-12-19)
+| Topic | Decision | Why |
+| --- | --- | --- |
+| Where keys live | Keystore and passwords only on the owner's PC, read from four environment variables (`POSWALNOOR_KEYSTORE`, `POSWALNOOR_STORE_PASSWORD`, `POSWALNOOR_KEY_ALIAS`, `POSWALNOOR_KEY_PASSWORD`) | No secret in repo or APK |
+| No variables set | Release APK stays unsigned; CI Build step is unchanged | Clean-clone builds keep working |
+
+UNVERIFIED: that the signed release APK installs and runs (built, not tested); Antigravity must check `apksigner verify` once the owner creates the keystore. Adhan licence is MIT per the repo page only; the file text was not read. Release `v3.0.0` already exists on the old PoswalNoor repo with no assets (reported by Antigravity); who made it and whether it can be reused is an owner question.
