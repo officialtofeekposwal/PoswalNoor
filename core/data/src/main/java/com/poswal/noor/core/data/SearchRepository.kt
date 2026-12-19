@@ -83,8 +83,8 @@ class SearchRepository internal constructor(
             translationVersion = translation.version,
             surah = surah,
             ayah = it.ayah,
-            arabicNorm = SearchText.normalize(it.arabic),
-            translationNorm = SearchText.normalize(it.translation)
+            arabicNorm = SearchText.forIndex(it.arabic),
+            translationNorm = SearchText.forIndex(it.translation)
         )
     }
 
