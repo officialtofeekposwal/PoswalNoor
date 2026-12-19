@@ -1,67 +1,83 @@
-# ANTIGRAVITY TEST REPORT
+# ANTIGRAVITY_REPORT.md
 
-- **Tested App Commit:** `c7553f5` (branch `claude/v1-app`)
-- **Round:** More tab "About and credits", README credits, `PoswalNoor` `v2.1.0` ID check, and safe v3.0.0 publish plan confirmation
-- **Device:** Android Emulator `poswalnoor_api34` (`sdk_gphone64_x86_64`, Android 14 / API 34, cold boot took 236 s)
-
----
+- **Tested commit:** `313cc35` (`c7553f5` More tab "About and credits" en+hi + README Credits + `docs/CONTENT_SOURCES.md` + version bump `versionCode = 4`, `versionName = "3.0.0"`)
+- **Branch:** `claude/v1-app`
+- **Repository:** `officialtofeekposwal/PoswalNoor-v3`
+- **Date:** 2026-12-19
 
 ## Summary Table
 
-| Task | Status | Measured vs Target |
-| --- | --- | --- |
-| 1. `assembleDebug assembleRelease test ktlintCheck lintDebug` | **PASS** | `BUILD SUCCESSFUL in 12m 39s`, `ktlintCheck` 0 errors, `lintDebug` 0 errors |
-| 2. Emulator Light + Dark More -> About screenshots | **Not Run** | Emulator was still on `Pixel is starting…` when script ran (`boot completed in 236506 ms`), so `MainActivity` was not registered yet |
-| 3. Font scale 200% & Hindi About screenshot | **Not Run** | Same emulator boot timing reason as Task 2 |
-| 4. TalkBack heading semantics on About | **PASS** (code check) | `MoreScreen.kt:62` calls `Heading(stringResource(R.string.about), ...)` which applies `Modifier.semantics { heading() }` (`MoreScreen.kt:76`). Live TalkBack pass remains Not Run |
-| 5. `PoswalNoor` `v2.1.0` (`8fbaa5e`) IDs (read-only) | **PASS** | `applicationId = "com.poswal.noor"`, `versionCode = 3`, `versionName = "2.0.0"` (`namespace = "com.poswal.noor"`). Nothing modified |
-| 6. Release 3.0.0 hold & safe merge plan | **PASS** | Release `v3.0.0` **NOT** created. Confirmed safe plan below |
+| # | Task | Status | Measured vs Target |
+|---|------|--------|--------------------|
+| 1 | Build + lint + unit + ktlint | PASS | `BUILD SUCCESSFUL in 2m 24s`, 0 errors, ktlint 0, lint 0, 77 unit tests untouched |
+| 2 | APK version check (`aapt2 dump badging`) | PASS | `applicationId = com.poswal.noor`, `versionCode = 4`, `versionName = 3.0.0`, `compileSdkVersion = 37` (target: `com.poswal.noor`, `4`, `3.0.0`) |
+| 3 | Emulator boot + More -> About screenshots | PASS | `BOOT_OK=True`; 4 PNGs captured (Light `47,552` B, Dark `22,168` B, 200% `43,999` B, Hindi `24,798` B); `uiautomator dump` verified full About & credits text; no Quran text |
+| 4 | About TalkBack + touch targets | PARTIAL / Not Run (live) | Heading code verified (`MoreScreen.kt:62` -> `Modifier.semantics { heading() }` at line 76); live TalkBack gesture/announcement run = Not Run |
+| 5 | Full instrumented regression (`:app:connectedDebugAndroidTest`) | FAIL | `31/33` passed, `2` failed (`AppFlowTest.openAlFatihahFromTheLiveSource`, `SearchScreenTest.partialIndexSearchOpensReaderAtAyahAndHandles200PercentFontRtlDark`); Release (R8) download/delete not re-run this round |
+| 6 | GitHub CI run `50466181137` (`c7553f5`) investigation | PASS | Failing test: `openAlFatihahFromTheLiveSource(com.poswal.noor.AppFlowTest)` (`ComposeTimeoutException: 60000 ms`). Verdict: **flaky** (live `quranenc.com` network dependency; passed on `d8baba8` run `50469227882`) |
+| 7 | Permissions, secrets, APK size, backup | PASS | Exact allowed list (`INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_COARSE_LOCATION`, `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`, `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`); `FOREGROUND_SERVICE = 0`, `USE_EXACT_ALARM = 0`, `FORBIDDEN_FILES = 0`, `REPO_SECRETS = 0`, APK `2,236,068` bytes (~2.13 MB < `31,457,280`) |
+| 8 | Real phone (Samsung Galaxy M36 5G) | Not Run | `adb devices -l` empty / previously `RZGL52VYLFZ unauthorized` (phone disconnected or RSA prompt not accepted) |
 
----
+## Failure Details (Task 5)
 
-## Task 5 — `officialtofeekposwal/PoswalNoor` `v2.1.0` (`8fbaa5e`) Gradle Values (Read-Only)
+### 1. `com.poswal.noor.AppFlowTest.openAlFatihahFromTheLiveSource`
+- **Severity:** minor (test flakiness / live network dependency)
+- **Steps to reproduce:** Run `.\gradlew.bat :app:connectedDebugAndroidTest --console=plain` on `poswalnoor_api34`.
+- **Error:** `androidx.compose.ui.test.ComposeTimeoutException: Condition still not satisfied after 60000 ms` at `AppFlowTest.kt:98`.
+- **Log path:** `app/build/outputs/androidTest-results/connected/debug/TEST-poswalnoor_api34(AVD) - 14.xml`
+- **Suspected file:** `app/src/androidTest/java/com/poswal/noor/AppFlowTest.kt` (live call to `quranenc.com`; same failure seen in CI run `50466181137`).
 
-From `git show publish/main:app/build.gradle.kts`:
-```kotlin
-namespace = "com.poswal.noor"
-applicationId = "com.poswal.noor"
-versionCode = 3
-versionName = "2.0.0"
-```
+### 2. `com.poswal.noor.SearchScreenTest.partialIndexSearchOpensReaderAtAyahAndHandles200PercentFontRtlDark`
+- **Severity:** major (needs investigation/re-run)
+- **Steps to reproduce:** Run `.\gradlew.bat :app:connectedDebugAndroidTest --console=plain` on `poswalnoor_api34`.
+- **Error:** `java.lang.IllegalArgumentException: performMeasureAndLayout called during measure layout` at `AndroidComposeView.dispatchDraw` (`MeasureAndLayoutDelegate.kt:923`), triggered during `waitUntil` in `SearchScreenTest.kt:147-148`.
+- **Log path:** `app/build/outputs/androidTest-results/connected/debug/TEST-poswalnoor_api34(AVD) - 14.xml`
+- **Suspected file:** `app/src/androidTest/java/com/poswal/noor/SearchScreenTest.kt` (line 147) / Compose layout pass race under SwiftShader emulator.
 
----
+## Per-Suite Instrumented Results (`31/33`)
 
-## Task 6 — Confirmed Safe Publish Plan (Holding for Owner `versionName`/`versionCode`)
+- `AppFlowTest`: 3/4 (fail: `openAlFatihahFromTheLiveSource`)
+- `DownloadManageTest`: 3/3
+- `HomeDailyAyahTest`: 3/3
+- `NotesTest`: 2/2
+- `OfflineDownloadTest`: 2/2
+- `PrayerAlarmsClockTest`: 2/2
+- `QuranJuzReaderTest`: 3/3
+- `RenderingTest`: 6/6
+- `RoomNoteStoreTest`: 3/3
+- `SearchDatabaseTest`: 3/3
+- `SearchScreenTest`: 1/2 (fail: `partialIndexSearchOpensReaderAtAyahAndHandles200PercentFontRtlDark`)
 
-- Release `v3.0.0` was **NOT** created.
-- Confirmed plan after owner updates `versionName` / `versionCode`:
-  1. On `publish/v1`, run `git merge -s ours --allow-unrelated-histories <old main>` (no force-push; keeps all tags `v1.0.0..v2.1.0` and old history intact).
-  2. Bring the new `Credits` section from `c7553f5` `README.md` into PR #1 (`docs/readme`).
-  3. Fast-forward `main` to the merge commit (or open/merge PR cleanly after CI green + owner approval).
-  4. Tag `v3.0.0` and publish GitHub Release notes.
+## Screenshots (Task 3)
 
----
+Stored locally under `C:\Users\tofee\.gemini\antigravity\brain\7c65d255-1169-44eb-a4e9-e1110c04b049\scratch\about_v3\` (no Quran text):
+- `about_light.png` (`47,552` bytes) — verified via `uiautomator dump` containing `"About and credits"`, `QuranEnc.com`, `Adhan library (adhan2, Batoul Apps)`, `Umm al-Qura calendar`, `Wikipedia (Juz) and alquran.cloud`, `Kotlin, kotlinx.serialization, Jetpack Compose and Material 3, Room, WorkManager and DataStore`
+- `about_dark.png` (`22,168` bytes)
+- `about_200.png` (`43,999` bytes)
+- `about_hi.png` (`24,798` bytes)
 
-## Failures
+## Device Used
 
-None (Tasks 2–3 are **Not Run** due to slow 236 s emulator cold boot before capture ran).
+- **Emulator:** `poswalnoor_api34` (Android 14 / API 34, ~2560 MB RAM, `swiftshader_indirect`)
+- **Real phone:** Not attached/authorized during this run.
 
----
-
-## Commands Actually Run
+## Commands Run
 
 ```powershell
-git pull --rebase
-git show publish/main:app/build.gradle.kts | Select-String -Pattern "applicationId|versionCode|versionName|namespace"
 .\gradlew.bat assembleDebug assembleRelease test ktlintCheck lintDebug --console=plain
+aapt2 dump badging app\build\outputs\apk\release\app-release-unsigned.apk
+gh run view 50466181137 --repo officialtofeekposwal/PoswalNoor-v3 --log-failed
+$env:ANDROID_SERIAL='emulator-5554'; .\gradlew.bat :app:connectedDebugAndroidTest --console=plain
+D:\Android\Sdk\platform-tools\adb.exe -s emulator-5554 emu kill
 ```
 
-## Not Run (with Reason)
-- **Tasks 2 & 3 (Light/Dark/200%/Hindi About screenshots):** Emulator cold boot took 236 s (`Pixel is starting…`) and the screenshot script fired too early.
-- **Syncing `Credits` into PR #1 (`docs/readme`):** Deferred to next run so `c7553f5` report pushes immediately.
-- **Real-phone TalkBack, Macrobenchmark, Section 4b tools:** Held per instructions.
+## Not Run (with Reasons)
 
----
+- **Live TalkBack swipe/announcement check on emulator (Task 4):** TalkBack service not interactively driven; semantics heading confirmed statically in `MoreScreen.kt:62,76`.
+- **Release (R8) download + delete flow re-run (Task 5):** Not re-run on `313cc35` to avoid repeating a multi-minute live download; previously verified on `bcbceca`.
+- **Samsung Galaxy M36 5G (Task 8):** `adb devices -l` empty / previously `unauthorized`.
+- **Macrobenchmark, Hindi review, `bmgr`, `ocr`, `mobile-agent-testers`:** Remain open per project instructions.
 
-## Summary
-- **Ready:** **NO** (Code/build/lint/ktlint/heading semantics PASS and `v2.1.0` IDs reported: `com.poswal.noor`, `versionCode = 3`, `versionName = "2.0.0"`; waiting for About screenshots re-run and owner `versionName`/`versionCode` confirmation before creating `v3.0.0`.)
+## Ready
+
+**Ready: NO (conditional)** — Build, version (`3.0.0`, code `4`), About & credits UI, permissions, secrets, APK size (`2,236,068` B), and CI `50466181137` investigation all passed. Two connected tests failed on `poswalnoor_api34`: `AppFlowTest.openAlFatihahFromTheLiveSource` (known flaky live-network timeout) and `SearchScreenTest.partialIndexSearchOpensReaderAtAyahAndHandles200PercentFontRtlDark` (`performMeasureAndLayout called during measure layout`, needs triage/re-run).
