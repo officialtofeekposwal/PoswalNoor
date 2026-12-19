@@ -2,7 +2,7 @@
 
 A free, open-source, online-first Android Islamic app. No ads, no analytics, no account.
 
-**Status:** early development. Prayer times with alerts and a basic Quran reader work in emulator tests. Not ready for release.
+**Status:** version 3.0.1, built for the first public release. Prayer times with alerts, a Quran reader with translations, offline download, search, notes and a daily ayah are in the app. It was tested on an Android emulator only: it has not yet been tested on a real phone, with real TalkBack or with a Macrobenchmark.
 
 Setup: [docs/SETUP.md](docs/SETUP.md). Plan: [docs/PLAN.md](docs/PLAN.md).
 

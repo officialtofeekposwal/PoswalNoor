@@ -233,3 +233,7 @@ UNVERIFIED: that the signed release APK installs and runs (built, not tested); A
 | Content | Not covered. Quran and other text keep their sources' own terms | The repo holds no source data files |
 
 `LICENSE` was compared with gnu.org/licenses/gpl-3.0.txt by Antigravity (report 24f96c4): only 4 `http://` vs `https://` URL lines differed, and those were then aligned. Dependencies are MIT (Adhan, per repo page) and Apache-2.0 (AndroidX, Kotlin; UNVERIFIED per artefact): both are normally one-way compatible with GPL-3.0, but the owner should confirm before a Play Store release (store terms and GPL can conflict; not checked).
+
+## QuranEnc terms (2026-12-19)
+Owner says: the only thing the QuranEnc terms need from this project is a credit in the README saying whose resources are used. The README Credits section and More > About and credits already name QuranEnc.com, and the reader shows the translation name and version with the text unchanged.
+UNVERIFIED: this is the owner's statement; Claude has not read the full terms text. Rate limits or bulk-use rules for fetching all 114 surahs from every phone (114 requests per phone, 250 ms gap) are not confirmed either way. This still decides item 11 (starter bundle and proxy).
