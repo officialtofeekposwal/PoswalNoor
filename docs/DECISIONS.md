@@ -225,3 +225,11 @@ Later (scope freeze): total storage line on the More screen (Quran text + search
 | No variables set | Release APK stays unsigned; CI Build step is unchanged | Clean-clone builds keep working |
 
 UNVERIFIED: that the signed release APK installs and runs (built, not tested); Antigravity must check `apksigner verify` once the owner creates the keystore. Adhan licence is MIT per the repo page only; the file text was not read. Release `v3.0.0` already exists on the old PoswalNoor repo with no assets (reported by Antigravity); who made it and whether it can be reused is an owner question.
+
+## Licence (2026-12-19)
+| Topic | Decision | Why |
+| --- | --- | --- |
+| Code licence | GPL-3.0, chosen by the owner | Owner's choice; derived apps must stay open |
+| Content | Not covered. Quran and other text keep their sources' own terms | The repo holds no source data files |
+
+UNVERIFIED: `LICENSE` text was taken from a GitHub licence-template copy of the FSF text (35,157 bytes), with its template placeholder in the "How to Apply" appendix replaced by the FSF wording. It was not compared byte by byte with gnu.org. Dependencies are MIT (Adhan, per repo page) and Apache-2.0 (AndroidX, Kotlin; UNVERIFIED per artefact): both are normally one-way compatible with GPL-3.0, but the owner should confirm before a Play Store release (store terms and GPL can conflict; not checked).

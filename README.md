@@ -15,4 +15,7 @@ Setup: [docs/SETUP.md](docs/SETUP.md). Plan: [docs/PLAN.md](docs/PLAN.md).
 
 Full list with licence status: [docs/CONTENT_SOURCES.md](docs/CONTENT_SOURCES.md).
 
-No open-source licence has been chosen yet.
+## Licence
+The app's source code is licensed under the GNU General Public License v3.0 (GPL-3.0). See [LICENSE](LICENSE).
+
+This covers the code only. Quran text, translations and other content come from the sources listed above and stay under their own terms (see `docs/CONTENT_SOURCES.md`); they are not relicensed by this repository.
