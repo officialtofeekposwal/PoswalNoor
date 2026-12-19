@@ -1,0 +1,158 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "1acc12c0059233062bb55fa236b95b35",
+    "entities": [
+      {
+        "tableName": "search_ayah",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `translation_key` TEXT NOT NULL, `translation_version` TEXT NOT NULL, `surah` INTEGER NOT NULL, `ayah` INTEGER NOT NULL, `arabic_norm` TEXT NOT NULL, `translation_norm` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "translationKey",
+            "columnName": "translation_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "translationVersion",
+            "columnName": "translation_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "surah",
+            "columnName": "surah",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ayah",
+            "columnName": "ayah",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "arabicNorm",
+            "columnName": "arabic_norm",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "translationNorm",
+            "columnName": "translation_norm",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_search_ayah_translation_key_translation_version_surah_ayah",
+            "unique": true,
+            "columnNames": [
+              "translation_key",
+              "translation_version",
+              "surah",
+              "ayah"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_search_ayah_translation_key_translation_version_surah_ayah` ON `${TABLE_NAME}` (`translation_key`, `translation_version`, `surah`, `ayah`)"
+          }
+        ]
+      },
+      {
+        "tableName": "search_ayah_fts",
+        "createSql": "CREATE VIRTUAL TABLE IF NOT EXISTS `${TABLE_NAME}` USING FTS4(`arabic_norm` TEXT NOT NULL, `translation_norm` TEXT NOT NULL, tokenize=unicode61, content=`search_ayah`)",
+        "fields": [
+          {
+            "fieldPath": "arabicNorm",
+            "columnName": "arabic_norm",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "translationNorm",
+            "columnName": "translation_norm",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": []
+        },
+        "ftsVersion": "FTS4",
+        "ftsOptions": {
+          "tokenizer": "unicode61",
+          "tokenizerArgs": [],
+          "contentTable": "search_ayah",
+          "languageIdColumnName": "",
+          "matchInfo": "FTS4",
+          "notIndexedColumns": [],
+          "prefixSizes": [],
+          "preferredOrder": "ASC"
+        },
+        "contentSyncTriggers": [
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_search_ayah_fts_BEFORE_UPDATE BEFORE UPDATE ON `search_ayah` BEGIN DELETE FROM `search_ayah_fts` WHERE `docid`=OLD.`rowid`; END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_search_ayah_fts_BEFORE_DELETE BEFORE DELETE ON `search_ayah` BEGIN DELETE FROM `search_ayah_fts` WHERE `docid`=OLD.`rowid`; END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_search_ayah_fts_AFTER_UPDATE AFTER UPDATE ON `search_ayah` BEGIN INSERT INTO `search_ayah_fts`(`docid`, `arabic_norm`, `translation_norm`) VALUES (NEW.`rowid`, NEW.`arabic_norm`, NEW.`translation_norm`); END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_search_ayah_fts_AFTER_INSERT AFTER INSERT ON `search_ayah` BEGIN INSERT INTO `search_ayah_fts`(`docid`, `arabic_norm`, `translation_norm`) VALUES (NEW.`rowid`, NEW.`arabic_norm`, NEW.`translation_norm`); END"
+        ]
+      },
+      {
+        "tableName": "search_indexed",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`translation_key` TEXT NOT NULL, `translation_version` TEXT NOT NULL, `surah` INTEGER NOT NULL, `indexed_at` INTEGER NOT NULL, PRIMARY KEY(`translation_key`, `translation_version`, `surah`))",
+        "fields": [
+          {
+            "fieldPath": "translationKey",
+            "columnName": "translation_key",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "translationVersion",
+            "columnName": "translation_version",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "surah",
+            "columnName": "surah",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "indexedAt",
+            "columnName": "indexed_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "translation_key",
+            "translation_version",
+            "surah"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '1acc12c0059233062bb55fa236b95b35')"
+    ]
+  }
+}
