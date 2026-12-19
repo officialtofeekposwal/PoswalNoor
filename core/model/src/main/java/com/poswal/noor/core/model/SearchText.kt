@@ -31,9 +31,13 @@ object SearchText {
         }
     }
 
-    private fun isIndicMark(c: Char): Boolean = c in INDIC_START..INDIC_END &&
-        (c.category == CharCategory.NON_SPACING_MARK || c.category == CharCategory.COMBINING_SPACING_MARK ||
-            c.category == CharCategory.ENCLOSING_MARK)
+    private fun isIndicMark(c: Char): Boolean {
+        if (c !in INDIC_START..INDIC_END) return false
+        return when (c.category) {
+            CharCategory.NON_SPACING_MARK, CharCategory.COMBINING_SPACING_MARK, CharCategory.ENCLOSING_MARK -> true
+            else -> false
+        }
+    }
 }
 
 /** Turns what the person typed into an FTS4 MATCH expression, so odd characters can never break the query. */
