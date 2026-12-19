@@ -1,6 +1,10 @@
-# brief.md  (search fix round, 2026-12-19)
+# brief.md  (end of search, slice 3, 2026-12-19)
 
-Pehla brief: `docs/briefs/brief_2026-12-19_search_round1.md`. Antigravity report `4327ef3` (tested `887fbab`): Ready NO. Plain markdown.
+Pehle briefs: `docs/briefs/brief_2026-12-19_search_round1.md`, `docs/briefs/brief_2026-12-19_search_fix_round.md`. Antigravity ki aakhri report `02497fc` (tested `3912f6e`): code, CI aur correctness ke liye **Ready YES**. Search (slice 3) code ke hisaab se band. Plain markdown.
+
+## 0. Aakhri result (3912f6e)
+76 unit, 30/30 emulator, ktlint 0, lint 0; EN "merc*" 252 hits; Hindi "कृपा" 8 hits 5/5 exact; Urdu theek; permissions, secrets, APK 2,226,108 bytes theek. **Ek chhoti baat khuli hai:** emulator ke `sqlite3` 3.39.2 par 3 translations ke saath median 347 ms (target 300 ms). Code abhi nahi badla; asli phone par naapna hai (`docs/DECISIONS.md`).
+
 
 ## 1. Kya ho gaya (Done)
 Sab kuch: **BUILT, NOT TESTED**. Sirf itna pata hai: GitHub Actions Build step app commit `a51b26d` par success.
