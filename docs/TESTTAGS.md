@@ -80,4 +80,9 @@ Home, Prayer times, Settings, Location, Welcome and More screens were written be
 | `quran_download_cancel` | Button "Cancel download" (while waiting or running) |
 | `quran_download_retry` | Button "Retry" (after the download stopped) |
 | `quran_download_saved` | Text "Saved for offline use" (all 114 surahs are on the phone) |
+| `quran_download_mobile` | Whole row is one switch (48 dp tall): "Also download on mobile data". Shown until all 114 surahs are saved. Off = Wi-Fi only (default). Turning it on or off while a download waits or runs restarts the job with the new rule |
+| `quran_download_size` | Text "Saved text uses X on this phone." (only when at least 1 surah is saved) |
+| `quran_download_delete` | Button "Delete saved surahs" (when something is saved and no download is waiting or running). Opens the confirm dialog |
+| `quran_download_delete_confirm` | Dialog button "Delete" |
+| `quran_download_delete_keep` | Dialog button "Keep" |
 

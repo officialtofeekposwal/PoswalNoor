@@ -20,7 +20,9 @@ data class UserSettings(
     /** null follows the phone until the user picks Light or Dark. */
     val darkTheme: Boolean? = null,
     val onboarded: Boolean = false,
-    val alertsPrompted: Boolean = false
+    val alertsPrompted: Boolean = false,
+    /** Offline download may also use mobile data. Off means Wi-Fi (unmetered) only. */
+    val allowMobileData: Boolean = false
 ) {
     fun prayerSettings(): PrayerSettings? = place?.let { PrayerSettings(it.latitude, it.longitude, method, asrSchool, adjustmentMinutes) }
 }

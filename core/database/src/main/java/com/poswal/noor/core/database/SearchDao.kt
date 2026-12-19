@@ -47,6 +47,19 @@ abstract class SearchDao {
         markIndexed(SearchIndexedEntity(key, version, surah, indexedAt))
     }
 
+    @Query("DELETE FROM search_ayah WHERE translation_key = :key AND translation_version = :version")
+    abstract suspend fun deleteTranslationRows(key: String, version: String)
+
+    @Query("DELETE FROM search_indexed WHERE translation_key = :key AND translation_version = :version")
+    abstract suspend fun deleteTranslationMarks(key: String, version: String)
+
+    /** The person deleted this download: its search rows go too. */
+    @Transaction
+    open suspend fun deleteTranslation(key: String, version: String) {
+        deleteTranslationRows(key, version)
+        deleteTranslationMarks(key, version)
+    }
+
     /** An older version of a translation is no longer searched, so its rows are removed. */
     @Transaction
     open suspend fun dropOtherVersions(key: String, version: String) {

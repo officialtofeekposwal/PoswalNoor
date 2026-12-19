@@ -43,7 +43,11 @@ private const val MAX_RUNS = 4
 object OfflineDownloads {
     private fun workName(translation: Translation) = "quran_download_${translation.key}_${translation.version}"
 
-    fun start(context: Context, translation: Translation, wifiOnly: Boolean = true) {
+    /**
+     * [replace] starts the job again with the new network rule even if one is already waiting or running.
+     * Safe because the download skips surahs that are already saved.
+     */
+    fun start(context: Context, translation: Translation, wifiOnly: Boolean = true, replace: Boolean = false) {
         val network = if (wifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED
         val request = OneTimeWorkRequestBuilder<DownloadWorker>()
             .setInputData(
@@ -58,11 +62,19 @@ object OfflineDownloads {
             .setConstraints(Constraints.Builder().setRequiredNetworkType(network).build())
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)
             .build()
-        WorkManager.getInstance(context).enqueueUniqueWork(workName(translation), ExistingWorkPolicy.KEEP, request)
+        val policy = if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP
+        WorkManager.getInstance(context).enqueueUniqueWork(workName(translation), policy, request)
     }
 
     fun cancel(context: Context, translation: Translation) {
         WorkManager.getInstance(context).cancelUniqueWork(workName(translation))
+    }
+
+    /** Cancels the job and removes its finished record, so the Quran list shows what the files on the phone really are. */
+    fun forget(context: Context, translation: Translation) {
+        val work = WorkManager.getInstance(context)
+        work.cancelUniqueWork(workName(translation))
+        work.pruneWork()
     }
 
     /** Changes whenever the background job changes. The count of saved surahs comes from the job's own progress. */

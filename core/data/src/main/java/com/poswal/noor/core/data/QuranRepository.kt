@@ -61,6 +61,18 @@ class QuranRepository(
     /** How many of the 114 surahs of this translation version are saved on the phone. */
     fun cachedCount(translation: Translation): Int = (1..QuranIndex.SURAH_COUNT).count { isCached(translation, it) }
 
+    /** Bytes used on the phone by the saved surah files of this translation version (0 if none). */
+    fun cachedBytes(translation: Translation): Long = versionDir(translation).walkTopDown().filter { it.isFile }.sumOf { it.length() }
+
+    /**
+     * Removes the saved surah files of this translation version. Other translations, the translation list and the
+     * surah names stay. Returns false if a file could not be removed.
+     */
+    suspend fun deleteCached(translation: Translation): Boolean =
+        withContext(Dispatchers.IO) { versionDir(translation).deleteRecursively() }
+
+    private fun versionDir(translation: Translation): File = File(directory, "${safe(translation.key)}/${safe(translation.version)}")
+
     private fun surahFileName(translation: Translation, surah: Int): String =
         "${safe(translation.key)}/${safe(translation.version)}/$surah.json"
 

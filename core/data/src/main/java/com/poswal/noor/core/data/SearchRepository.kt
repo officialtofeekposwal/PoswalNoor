@@ -61,6 +61,9 @@ class SearchRepository internal constructor(
         IndexReport(saved = quran.cachedCount(translation), indexed = done.size)
     }
 
+    /** Removes the search rows of this translation (used when its download is deleted). Throws [SQLiteException] on failure. */
+    suspend fun forget(translation: Translation) = dao.deleteTranslation(translation.key, translation.version)
+
     suspend fun search(translation: Translation, input: String, limit: Int = RESULT_LIMIT): SearchResult {
         val match = SearchQuery.match(input) ?: return SearchResult.TooShort
         return try {

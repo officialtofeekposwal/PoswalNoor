@@ -42,6 +42,15 @@
     <string name="download_cancel">डाउनलोड रद्द करें</string>
     <string name="download_stopped">डाउनलोड रुक गया। %1$d / %2$d सूरतें सेव हैं</string>
     <string name="download_done">ऑफ़लाइन पढ़ने के लिए सेव है</string>
+    <string name="download_offer_any">ऑफ़लाइन के लिए डाउनलोड करें</string>
+    <string name="download_waiting_network">नेटवर्क का इंतज़ार… %1$d / %2$d सूरतें सेव हैं</string>
+    <string name="download_mobile">मोबाइल डेटा पर भी डाउनलोड करें</string>
+    <string name="download_size">सेव किया गया टेक्स्ट इस फ़ोन पर %1$s लेता है।</string>
+    <string name="download_delete">सेव की हुई सूरतें हटाएँ</string>
+    <string name="download_delete_title">यह डाउनलोड हटाएँ?</string>
+    <string name="download_delete_message">इस अनुवाद की सेव की हुई सूरतें इस फ़ोन से हट जाएँगी। आप इन्हें बाद में फिर डाउनलोड कर सकते हैं। जो सूरह आप खोलेंगे, वो ऑनलाइन से आएगी।</string>
+    <string name="download_delete_confirm">हटाएँ</string>
+    <string name="download_delete_keep">रहने दें</string>
     <string name="search">खोजें</string>
     <string name="search_title">क़ुरआन में खोजें</string>
     <string name="search_hint">अरबी शब्द या अनुवाद</string>

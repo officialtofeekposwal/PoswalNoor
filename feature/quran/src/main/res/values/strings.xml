@@ -42,6 +42,15 @@
     <string name="download_cancel">Cancel download</string>
     <string name="download_stopped">Download stopped. %1$d of %2$d surahs saved</string>
     <string name="download_done">Saved for offline use</string>
+    <string name="download_offer_any">Download for offline</string>
+    <string name="download_waiting_network">Waiting for a network… %1$d of %2$d surahs saved</string>
+    <string name="download_mobile">Also download on mobile data</string>
+    <string name="download_size">Saved text uses %1$s on this phone.</string>
+    <string name="download_delete">Delete saved surahs</string>
+    <string name="download_delete_title">Delete this download?</string>
+    <string name="download_delete_message">The saved surahs of this translation are removed from this phone. You can download them again later. A surah you open is fetched online.</string>
+    <string name="download_delete_confirm">Delete</string>
+    <string name="download_delete_keep">Keep</string>
     <string name="search">Search</string>
     <string name="search_title">Search the Quran</string>
     <string name="search_hint">Arabic word or translation</string>

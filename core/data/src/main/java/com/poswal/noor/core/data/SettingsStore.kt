@@ -50,7 +50,8 @@ class SettingsStore(context: Context) {
             darkTheme = prefs[DARK],
             // People who set a place before this setting existed have already started.
             onboarded = prefs[ONBOARDED] ?: (latitude != null),
-            alertsPrompted = prefs[ALERTS_PROMPTED] ?: false
+            alertsPrompted = prefs[ALERTS_PROMPTED] ?: false,
+            allowMobileData = prefs[MOBILE_DATA] ?: false
         )
     }
 
@@ -72,6 +73,7 @@ class SettingsStore(context: Context) {
         if (value.darkTheme == null) prefs.remove(DARK) else prefs[DARK] = value.darkTheme
         prefs[ONBOARDED] = value.onboarded
         prefs[ALERTS_PROMPTED] = value.alertsPrompted
+        prefs[MOBILE_DATA] = value.allowMobileData
     }
 
     private companion object {
@@ -87,5 +89,6 @@ class SettingsStore(context: Context) {
         val DARK = booleanPreferencesKey("dark")
         val ONBOARDED = booleanPreferencesKey("onboarded")
         val ALERTS_PROMPTED = booleanPreferencesKey("alerts_prompted")
+        val MOBILE_DATA = booleanPreferencesKey("mobile_data")
     }
 }

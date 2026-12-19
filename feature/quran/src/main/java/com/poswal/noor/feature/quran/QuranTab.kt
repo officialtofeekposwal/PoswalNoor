@@ -129,7 +129,7 @@ fun QuranTab(modifier: Modifier = Modifier) {
 
     val translation = reading.translation
     val downloadSection: (@Composable () -> Unit)? = translation?.let { chosen ->
-        val section: @Composable () -> Unit = { DownloadSection(chosen, repository) }
+        val section: @Composable () -> Unit = { DownloadSection(chosen, repository, search = searchRepository) }
         section
     }
     when {
