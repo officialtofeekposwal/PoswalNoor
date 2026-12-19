@@ -58,6 +58,16 @@ fun MoreScreen(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
+
+        Heading(stringResource(R.string.about), MaterialTheme.typography.titleMedium)
+        listOf(
+            R.string.about_body,
+            R.string.about_quran,
+            R.string.about_prayer,
+            R.string.about_juz,
+            R.string.about_libs,
+            R.string.about_errors
+        ).forEach { Text(text = stringResource(it), style = MaterialTheme.typography.bodyMedium) }
     }
 }
 

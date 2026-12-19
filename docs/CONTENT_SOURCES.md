@@ -13,3 +13,19 @@ The owner holds written permission by email from IslamHouse (13 Dec 2026).
 
 ## Not chosen yet
 Fonts (licences UNVERIFIED), hizb data, Home artwork.
+
+## Credits shown to users (README and More > About and credits)
+Rule: a resource is credited in both places when the app uses it. Update this list and the strings `about_*` together.
+
+In the app now:
+| Resource | Used for | Licence |
+| --- | --- | --- |
+| QuranEnc.com | Quran text, translations, tafsir | Terms above |
+| Adhan (adhan2, `com.batoulapps.adhan`) | Prayer times | UNVERIFIED (not read yet) |
+| Umm al-Qura calendar (Java `HijrahDate`) | Hijri date | Platform |
+| Wikipedia Juz, alquran.cloud/juzs | Reading only, for juz start positions | UNVERIFIED; no file copied |
+| Kotlin, kotlinx.serialization, AndroidX (Compose, Material 3, Room, WorkManager, DataStore, Activity) | Build and runtime | Apache-2.0 (UNVERIFIED per artefact, check before release) |
+| Android desugar_jdk_libs | Java time on API 24 | UNVERIFIED |
+
+Planned, not in the app yet (do not credit in About until used): HadeethEnc.com, IslamHouse.com.
+Fonts: none bundled, so none credited. Add a row when a font is added.

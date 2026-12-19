@@ -10,4 +10,11 @@
     <string name="sources">स्रोत</string>
     <string name="sources_body">क़ुरआन का पाठ और अनुवाद: QuranEnc.com। हर कार्ड पर अनुवाद का नाम और संस्करण दिखता है। पाठ जैसा मिला वैसा ही दिखाया जाता है।</string>
     <string name="hijri_note">हिजरी तारीख़ गणना से बनती है और स्थानीय चाँद दिखने से एक दिन अलग हो सकती है।</string>
+    <string name="about">परिचय और आभार</string>
+    <string name="about_body">PoswalNoor एक मुफ़्त, ओपन-सोर्स इस्लामी ऐप है। कोई विज्ञापन नहीं, कोई एनालिटिक्स नहीं, कोई अकाउंट नहीं।</string>
+    <string name="about_quran">क़ुरआन का पाठ, अनुवाद और तफ़सीर: QuranEnc.com। पाठ बिना बदलाव दिखाया जाता है, अनुवाद के नाम और संस्करण के साथ।</string>
+    <string name="about_prayer">नमाज़ के समय: ओपन-सोर्स Adhan लाइब्रेरी (adhan2, Batoul Apps)। हिजरी तारीख़ Android और Java प्लेटफ़ॉर्म के उम्म अल-क़ुरा कैलेंडर से बनती है।</string>
+    <string name="about_juz">पारे की शुरुआती जगहें: Wikipedia (Juz) और alquran.cloud पढ़कर हाथ से लिखी गईं। कोई डेटा फ़ाइल कॉपी नहीं की गई।</string>
+    <string name="about_libs">ओपन-सोर्स सॉफ़्टवेयर से बना: Kotlin, kotlinx.serialization, Jetpack Compose और Material 3, AndroidX के Room, WorkManager और DataStore।</string>
+    <string name="about_errors">पाठ में कोई ग़लती मिले तो कार्ड पर लिखे स्रोत को बताएँ।</string>
 </resources>

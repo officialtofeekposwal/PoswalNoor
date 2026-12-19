@@ -10,4 +10,11 @@
     <string name="sources">Sources</string>
     <string name="sources_body">Quran text and translations: QuranEnc.com. Each card shows the translation name and version. Text is shown exactly as received.</string>
     <string name="hijri_note">The Hijri date is calculated and can differ by a day from local moon sighting.</string>
+    <string name="about">About and credits</string>
+    <string name="about_body">PoswalNoor is a free, open-source Islamic app with no ads, no analytics and no account.</string>
+    <string name="about_quran">Quran text, translations and tafsir: QuranEnc.com. Text is shown unchanged, with the translation name and version.</string>
+    <string name="about_prayer">Prayer times: the open-source Adhan library (adhan2, Batoul Apps). The Hijri date uses the Umm al-Qura calendar from the Android and Java platform.</string>
+    <string name="about_juz">Juz start positions: typed by hand after reading Wikipedia (Juz) and alquran.cloud. No data file was copied.</string>
+    <string name="about_libs">Built with open-source software: Kotlin, kotlinx.serialization, Jetpack Compose and Material 3, Room, WorkManager and DataStore from AndroidX.</string>
+    <string name="about_errors">Found a mistake in the text? Please report it to the source named on the card.</string>
 </resources>
