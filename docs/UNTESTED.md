@@ -42,4 +42,5 @@
 | Arabic search matching | Now built: the search column drops harakat; typing plain Arabic should find Uthmani text. Not tested |
 | Hindi strings of the search screen | Not reviewed by a second person |
 | `content.db` schema JSON | Not generated here. Must be committed after a build |
-
+| Search fix round (`a51b26d`): `"word*"` prefix syntax, `SearchText.forIndex` (Indic marks as `q`+hex) | Built 2026-12-19, not tested. Not known: that Hindi words now stay whole (कृपा), Urdu on real data, search on an API 24-33 SQLite (only API 34 was used), index size growth, that old `content.db` rows from `887fbab` are cleared |
+| Addendum 2 tools (`ocr`, mobile-agent-testers) | Not run. Waiting for the owner's "go" and cost approval; see `docs/DECISIONS.md` |
