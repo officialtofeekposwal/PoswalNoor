@@ -22,8 +22,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Task 3: ContentDatabase (in-memory, FTS4 triggers) and SearchRepository (temp cache dir)
- * instrumented tests using made-up placeholder text only.
+ * Task 2: ContentDatabase (in-memory, FTS4 triggers, Indic vowel signs) and SearchRepository
+ * (temp cache dir) instrumented tests using made-up placeholder text only.
  */
 @RunWith(AndroidJUnit4::class)
 class SearchDatabaseTest {
@@ -52,7 +52,7 @@ class SearchDatabaseTest {
             val s1Rows = (1..QuranIndex.ayahCount(1)).map { aya ->
                 val ar = if (aya == 1) "ٱلرَّحْمَـٰنِ" else "عَامٌ $aya"
                 val tr = if (aya == 1) "alpha mercy light" else "sample oldword $aya"
-                SearchAyahEntity(0, key, v1, 1, aya, SearchText.normalize(ar), SearchText.normalize(tr))
+                SearchAyahEntity(0, key, v1, 1, aya, SearchText.forIndex(ar), SearchText.forIndex(tr))
             }
             dao.replaceSurah(key, v1, 1, s1Rows, 100L)
 
@@ -84,6 +84,35 @@ class SearchDatabaseTest {
                 val q = SearchQuery.match(raw)
                 if (q != null) dao.search(key, v2, q, 10)
             }
+        } finally {
+            db.close()
+        }
+    }
+
+    @Test
+    fun inMemoryHindiIndicMarksPreventSplitFalseHitsAndSupportPrefix() = runBlocking {
+        val db = Room.inMemoryDatabaseBuilder(context, ContentDatabase::class.java).allowMainThreadQueries().build()
+        try {
+            val dao = db.search()
+            val key = "placeholder_hi"
+            val ver = "1.0"
+            val texts = listOf(
+                "कृपा और शांति",
+                "सब की प्रशंसा यहाँ है",
+                "दया का सागर",
+                "अल्लाह सबसे बड़ा",
+                "क्षमा मांगना उत्तम"
+            )
+            val rows = texts.mapIndexed { idx, text ->
+                SearchAyahEntity(0, key, ver, 1, idx + 1, "نور", SearchText.forIndex(text))
+            }
+            dao.replaceSurah(key, ver, 1, rows, 100L)
+
+            assertEquals(listOf(1), dao.search(key, ver, SearchQuery.match("कृपा")!!, 10).map { it.ayah })
+            assertEquals(listOf(1), dao.search(key, ver, SearchQuery.match("कृ")!!, 10).map { it.ayah })
+            assertEquals(listOf(3), dao.search(key, ver, SearchQuery.match("दया")!!, 10).map { it.ayah })
+            assertEquals(listOf(4), dao.search(key, ver, SearchQuery.match("अल्लाह")!!, 10).map { it.ayah })
+            assertEquals(listOf(5), dao.search(key, ver, SearchQuery.match("क्षमा")!!, 10).map { it.ayah })
         } finally {
             db.close()
         }

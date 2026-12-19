@@ -2,9 +2,10 @@ package com.poswal.noor.core.model
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Test
 
-/** Task 2: Pure Kotlin unit tests for SearchText.normalize and SearchQuery.match. */
+/** Tasks 1 & 2: Pure Kotlin unit tests for SearchText.normalize, SearchText.forIndex, and SearchQuery.match. */
 class SearchTextTest {
     @Test
     fun normalizeStripsHarakatAndUnifiesArabicAndUrduLetters() {
@@ -21,15 +22,27 @@ class SearchTextTest {
     }
 
     @Test
-    fun queryMatchBuildsQuotedPrefixPhrasesAndLimitsWords() {
-        assertEquals("\"mercy\"*", SearchQuery.match("mercy"))
-        assertEquals("\"mercy\"* \"guide\"*", SearchQuery.match("  mercy   guide  "))
-        assertEquals("\"mercy\"*", SearchQuery.match("\"mercy\""))
+    fun forIndexEncodesIndicCombiningMarksAndLeavesOtherTextUnchanged() {
+        assertEquals("कq043पq03e", SearchText.forIndex("कृपा"))
+        assertEquals("q043", SearchText.forIndex("\u0943"))
+        assertEquals("Mercy 123!", SearchText.forIndex("Mercy 123!"))
+        assertEquals("الرحمن", SearchText.forIndex("ٱلرَّحْمَـٰنِ"))
+        val plain = "plain ascii 42"
+        assertSame(plain, SearchText.forIndex(plain))
+    }
+
+    @Test
+    fun queryMatchBuildsFts4QuotedPrefixPhrasesAndLimitsWords() {
+        assertEquals("\"mercy*\"", SearchQuery.match("mercy"))
+        assertEquals("\"mercy*\" \"guide*\"", SearchQuery.match("  mercy   guide  "))
+        assertEquals("\"mercy*\"", SearchQuery.match("\"mercy\""))
+        assertEquals("\"mercy*\"", SearchQuery.match("mercy*"))
         assertEquals(
-            "\"w1\"* \"w2\"* \"w3\"* \"w4\"* \"w5\"* \"w6\"* \"w7\"* \"w8\"*",
+            "\"w1*\" \"w2*\" \"w3*\" \"w4*\" \"w5*\" \"w6*\" \"w7*\" \"w8*\"",
             SearchQuery.match("w1 w2 w3 w4 w5 w6 w7 w8 w9")
         )
-        assertEquals("\"الرحمن\"*", SearchQuery.match("ٱلرَّحْمَـٰنِ"))
+        assertEquals("\"الرحمن*\"", SearchQuery.match("ٱلرَّحْمَـٰنِ"))
+        assertEquals("\"कq043पq03e*\"", SearchQuery.match("कृपा"))
     }
 
     @Test
@@ -39,5 +52,6 @@ class SearchTextTest {
         assertNull(SearchQuery.match("a"))
         assertNull(SearchQuery.match("!!!"))
         assertNull(SearchQuery.match("\"\"\""))
+        assertNull(SearchQuery.match("***"))
     }
 }
