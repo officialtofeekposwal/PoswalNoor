@@ -73,13 +73,15 @@ Captured on the Android API 34 emulator (`poswalnoor_api34`, 320×640, commit `d
 
 ---
 
-## Data Sources
+## Credits & Data Sources
 
-No Quran, translation, tafsir, or hadith data files are bundled in this repository. Text is fetched at runtime over HTTPS from public APIs (terms review status noted in [docs/CONTENT_SOURCES.md](docs/CONTENT_SOURCES.md)):
+No Quran, translation, tafsir, or hadith data files are bundled in this repository. Text is fetched at runtime over HTTPS from public APIs (full list with licence status in [docs/CONTENT_SOURCES.md](docs/CONTENT_SOURCES.md)):
 
-- [QuranEnc.com](https://quranenc.com/en/home/api) — Arabic text, translations, and tafsir (terms summary read; live API terms marked **UNVERIFIED**).
-- [HadeethEnc.com](https://hadeethenc.com) — planned for v1.1 (terms **UNVERIFIED**).
-- [IslamHouse.com](https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub) — planned for v1.2 (terms **UNVERIFIED**).
+- Quran text, translations and tafsir: [QuranEnc.com](https://quranenc.com/en/home/api). Text is shown unchanged with the translation name and version (live API terms **UNVERIFIED**).
+- Prayer times: the open-source Adhan library (`adhan2`, Batoul Apps). Hijri date: Umm al-Qura calendar from the Java platform.
+- Juz start positions: typed by hand after reading [Wikipedia: Juz'](https://en.wikipedia.org/wiki/Juz%27) and [alquran.cloud/juzs](https://alquran.cloud/juzs). No data file was copied.
+- Built with Kotlin, `kotlinx.serialization`, Jetpack Compose, Material 3, Room, WorkManager, and DataStore.
+- Planned, not in the app yet: [HadeethEnc.com](https://hadeethenc.com) (v1.1) and [IslamHouse.com](https://github.com/IslamHouse-API/multilingual-quran-hadith-islamic-content-database-api-hub) (v1.2; the owner holds written permission from IslamHouse).
 
 ---
 
